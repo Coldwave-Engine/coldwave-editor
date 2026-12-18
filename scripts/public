@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""The gate's `public` stage: nothing that must stay private is written in this repository.
+
+    scripts/public             the tracked files, and each commit since origin/main
+
+It fails on:
+
+- a machine path: the home folder of whoever runs it, by its path or its user's name in
+  any home (`/Users/NAME`, `/home/NAME`, `C:\\Users\\NAME`), or a temporary folder of the
+  system's (`/private/tmp/`, `/private/var/folders/`, `/var/folders/`). The made-up homes of
+  tests and docs (`/Users/me`, `/home/user`) name no machine and pass;
+- a private address: a claude.ai artifact, chat or project, or a repository of the
+  company's that is not public (any `github.com/joydle/` but PUBLIC_REPOS; the engine and the
+  editor are public at `github.com/Coldwave-Engine`, and an address of theirs passes);
+- a private name: each line of the list of names kept outside every repository, in
+  `~/.config/coldwave/private-names` (or the file `COLDWAVE_PRIVATE_NAMES` names), so the
+  names are never written here. A line is a regular expression, matched without regard to
+  case, then optionally a tab and the path prefixes where that name may be written (a game
+  shown on the site, in the pages that show it). `#` starts a comment;
+- an issue of the company's tracker, which no reader outside it can open: `#` and a number
+  (`(#480)`), "issue 480" or "issues 480 and 481", `coldwave#480` or a link to one of the
+  company's issues. A sentence says what was decided, not where. `#123` is the made-up one
+  and passes; so do a colour (`#000;`, `#555 40%`), a number another program printed
+  (`version #26`), another project's issue (`owner/repo#480`) and every file of a folder that
+  carries its own licence or a `VENDORED` file (another project's text, kept as it wrote it).
+  Only the files are read for it: an old commit's message may name one.
+
+A file another project wrote and this one carries as it wrote it (a fork's: the paths the fork
+tool lists in `.coldwave/upstream-paths.txt`) is public already: its temporary folders are its
+own made-up ones and are not counted; everything else is. Without the list it checks paths
+and addresses only, and says so. This file is not read: it spells the patterns. It reads each tracked
+file's name and text (`git grep`, binary files by their names) and each new commit's
+message and added lines, and builds nothing: well under a second.
+"""
+import getpass
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+# The company's repositories that are public, or will be on the day this repository is.
+PUBLIC_REPOS = {"winit", "homebrew-tap", "android-activity"}
+TEMPORARY = re.compile(r"(?<![\w.-])(?:/private/tmp/|/private/var/folders/|/var/folders/\w\w/)")
+TRACKER = re.compile(
+    r"(?<![\w&/#.-])(?<!version )(?<!version is )(?<!line )(?<!Lab issue )(?<!Hub issue )(?!(?:(?<=: )|(?<=:)|(?<=solid ))#\d+[;}])#(?!123\b)\d{2,4}(?![\w%])(?!\.\d|:\d|\"|'|\)?\s+\d+%)"
+    r"|(?<![/\w])(?<!Lab )(?<!Hub )[Ii]ssues? #?(?!123\b)\d{2,4}\b|\bcoldwave(?:-studio)?#\d+|github\.com/joydle/[\w.-]+/(?:issues|pull)/\d+"
+)
+# A folder with one of these is another project's: its issues are its own.
+OTHERS = re.compile(r"(?:^|/)(?:LICEN[CS]E|COPYING|VENDORED)[^/]*$")
+ADDRESS = re.compile(
+    r"claude\.ai/(?:code/)?(?:artifact|chat|project)s?/[\w-]+"
+    r"|github\.com[/:]joydle/([\w.-]+)"
+)
+# What `git grep` is asked for besides the names: a superset, so Python reads only these lines.
+WIDE = [r"/private/", r"/var/folders/", r"claude\.ai/", r"github\.com", r"#\d\d", r"[Ii]ssues? #?\d\d"]
+
+
+def git(*args):
+    done = subprocess.run(["git", *args], capture_output=True, text=True, errors="replace")
+    return done.stdout
+
+
+def names_list():
+    """The private names, each (pattern, path prefixes where it may be written), or None."""
+    where = os.environ.get("COLDWAVE_PRIVATE_NAMES") or os.path.expanduser("~/.config/coldwave/private-names")
+    try:
+        lines = Path(where).read_text().splitlines()
+    except OSError:
+        return None
+    names = []
+    for line in lines:
+        line = line.split("#", 1)[0].rstrip()
+        if line.strip():
+            pattern, _, allowed = line.partition("\t")
+            names.append((pattern.strip(), tuple(allowed.split())))
+    return names
+
+
+def reasons(text, path, names, home, theirs=frozenset()):
+    """What in one line must not be written here."""
+    said = []
+    if (TEMPORARY.search(text) and path not in theirs) or (home and home.search(text)):
+        said.append("a machine path")
+    for match in ADDRESS.finditer(text):
+        if match.group(1) is None or match.group(1).removesuffix(".git") not in PUBLIC_REPOS:
+            said.append(f"a private address ({match.group(0)})")
+    for pattern, allowed in names:
+        if re.search(pattern, text, re.I) and not (allowed and path.startswith(allowed)):
+            said.append("a private name")
+    return said
+
+
+def main():
+    os.chdir(git("rev-parse", "--show-toplevel").strip() or ".")
+    names = names_list()
+    user = re.escape(getpass.getuser())
+    home = rf"(?:/Users/|/home/|Users\\{{1,2}}){user}(?![\w.-])"
+    every = names or []
+    patterns = WIDE + [pattern for pattern, _ in every] + [home]
+    home = re.compile(home, re.I)
+    upstream = Path(".coldwave/upstream-paths.txt")
+    theirs = frozenset(upstream.read_text().splitlines()) if upstream.is_file() else frozenset()
+    bad = []
+    files = git("ls-files", ":!scripts/public").splitlines()
+    for path in files:
+        bad += [f"{path}: its name: {why}" for why in reasons(path, path, every, home)]
+    others = tuple(path[: path.rindex("/") + 1] for path in files if OTHERS.search(path) and "/" in path)
+    # One pattern: git grep is several times slower given many.
+    pattern = "(?i)(?:" + "|".join(patterns) + ")"
+    for line in git("grep", "-I", "-n", "-P", "--no-color", "-e", pattern, "--", ".", ":!scripts/public").splitlines():
+        path, number, text = line.split(":", 2)
+        bad += [f"{path}:{number}: {why}" for why in reasons(text, path, every, home, theirs)]
+        if path not in theirs and not path.startswith(others):
+            bad += [f"{path}:{number}: an issue of the tracker ({match.group(0)})" for match in TRACKER.finditer(text)]
+    # Each commit since this branch left origin/main: its message and the lines it adds.
+    base = git("merge-base", "HEAD", "origin/main").strip()
+    log = git("log", "--format=@@commit %h%n%B", "-p", "--no-color", "--no-ext-diff", f"{base}..HEAD") if base else ""
+    commit, path, body = "", "", True
+    for line in log.splitlines():
+        if line.startswith("@@commit "):
+            commit, path, body = line.split()[1], "", True
+        elif line.startswith("diff --git"):
+            body = False
+        elif line.startswith("+++ "):
+            path = line[6:]
+        elif body or (line.startswith("+") and not line.startswith("+++") and path != "scripts/public"):
+            text = line if body else line[1:]
+            where = f"commit {commit}" + (f" {path}" if not body else "")
+            bad += [f"{where}: {why}" for why in reasons(text, path if not body else "", every, home)]
+    bad = list(dict.fromkeys(bad))
+    for line in bad:
+        print(line)
+    if names is None:
+        print("no list of private names (~/.config/coldwave/private-names): checked machine paths and addresses only")
+    if bad:
+        print(f"{len(bad)} things that must stay private are written here: take each out, or write it as a made-up one")
+    return 1 if bad else 0
+
+
+sys.exit(main())

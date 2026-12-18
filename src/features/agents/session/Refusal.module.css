@@ -1,0 +1,19 @@
+/* A planning agent's refused step (planRefusal.ts): a red x where the step's kind is. The game's
+   layout draws a step's marks in the third ink (Session.module.css, `.tool > svg`); the refused
+   mark is the one exception, so it is named twice to outweigh that rule. */
+.mark {
+  flex-shrink: 0;
+}
+:global(:root[data-studio-layout]) svg.mark.mark,
+svg.mark {
+  color: var(--red, var(--danger));
+}
+
+/* The mode that refused it, where a step's place stands: plain words in the third ink. */
+.mode {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--ink3, var(--fg-subtle));
+  font-size: inherit;
+  white-space: nowrap;
+}

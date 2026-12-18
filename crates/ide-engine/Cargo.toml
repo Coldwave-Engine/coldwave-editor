@@ -1,0 +1,28 @@
+[package]
+name = "ide-engine"
+description = "The Coldwave engine as a child process: finding `frost`, detecting a game project, serving it and speaking its protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ide-core.workspace = true
+# A made game's folder resolved as the host resolves a project it opens (`Host::open_project`).
+dunce.workspace = true
+# The SDK's adb and emulator, found as the Android tools find them, for a game played on a phone.
+ide-android = { path = "../ide-android" }
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# The engine says what it wrote with the SHA-256 of the bytes; the kept copy takes a file only while it still is that.
+sha2 = "0.10"
+specta.workspace = true
+toml.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# A run of the tool nobody watches (the game's test) is set to a lower priority than the game on screen.
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1", features = ["process"] }

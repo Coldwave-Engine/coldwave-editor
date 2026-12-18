@@ -1,0 +1,38 @@
+/* What the tab strip says at its end (CodeTabSays.tsx): 12 on 16 in the third ink, what
+   counts in the first; the steps are the kit's marks of 24, then a line before the strip's own. */
+.says {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3em;
+  margin-right: var(--space-2);
+  color: var(--ink3);
+  font: 400 12px/16px var(--ui);
+  white-space: nowrap;
+}
+
+.says b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Held at a line: the stop's sign, the failure's colour. */
+.square {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: var(--space-1);
+  background: var(--red);
+}
+
+.says + button[data-up] svg {
+  transform: rotate(180deg);
+}
+
+.sep {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  margin: 0 10px 0 8px;
+  background: var(--ln);
+}

@@ -1,0 +1,232 @@
+/* Make by hand (Gen frame 13): the ways in, what came in with its cells and colours, and the
+   drawing board. The same quiet rows as the ask; one primary button, Keep or Done. */
+.pane {
+  display: flex;
+  grid-column: 2 / -1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 10px 14px;
+  overflow-y: auto;
+}
+
+.head {
+  margin: 0;
+  color: var(--ink);
+  font: 500 13px/18px var(--ui);
+}
+
+.small {
+  margin: 0;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.ways {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.ways[data-quiet] {
+  padding: 10px 14px 0;
+  border-top: 1px solid var(--ln2);
+  margin-top: 6px;
+}
+
+.row,
+.cameHead,
+.inks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.row > button,
+.cameHead > button,
+.rubber {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s1);
+  color: var(--ink);
+  font: 400 12px/22px var(--ui);
+  white-space: nowrap;
+}
+
+.row > button[data-recording] {
+  border-color: var(--ink);
+}
+
+.cameHead > button[data-primary]:not(:disabled) {
+  background: var(--ink);
+  color: var(--s0);
+}
+
+.cameHead > button:disabled {
+  color: var(--ink4);
+}
+
+.cameHead > b {
+  color: var(--ink);
+  font: 500 12.5px/18px var(--ui);
+}
+
+.quiet {
+  color: var(--ink3);
+  font-size: 12px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.came {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.board {
+  position: relative;
+  flex: none;
+  background-color: var(--s2);
+  background-image:
+    linear-gradient(45deg, var(--s3) 25%, transparent 25%, transparent 75%, var(--s3) 75%),
+    linear-gradient(45deg, var(--s3) 25%, transparent 25%, transparent 75%, var(--s3) 75%);
+  background-position:
+    0 0,
+    4px 4px;
+  background-size: 8px 8px;
+}
+
+.whole,
+.board > canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.board > canvas {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* A frame's border on the board: where one cell ends and the next begins. */
+.board::after {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, var(--ln3) 1px, transparent 1px);
+  background-size: var(--cell) 100%;
+  content: "";
+  pointer-events: none;
+}
+
+/* A sheet's cells side by side, each its own tile, as the gaps cut them. */
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tile {
+  flex: none;
+  background-color: var(--s2);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.whole {
+  align-self: flex-start;
+  background: var(--s2);
+}
+
+.chip {
+  padding: 0 6px;
+  border: 1px solid var(--ln3);
+  border-radius: 4px;
+  color: var(--ink2);
+  font: 400 11px/18px var(--mn);
+}
+
+.place {
+  color: var(--ink);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: var(--space-1-5) var(--space-2);
+  margin: 0;
+  font-size: 12px;
+}
+
+.facts > dt {
+  color: var(--ink3);
+}
+
+.facts > dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin: 0;
+  color: var(--ink2);
+}
+
+.mono,
+.names {
+  font: 400 11px/16px var(--mn);
+}
+
+.names {
+  color: var(--ink3);
+}
+
+.line {
+  width: 160px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s1);
+  color: var(--ink);
+  font: 400 12px/20px var(--ui);
+}
+
+.swatches {
+  display: flex;
+  gap: 1px;
+}
+
+.swatches > i {
+  width: 9px;
+  height: 14px;
+}
+
+.ink {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--ln3);
+  border-radius: 4px;
+}
+
+.ink[aria-checked="true"],
+.rubber[aria-checked="true"] {
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.said {
+  margin: 0;
+  color: var(--ink2);
+  font-size: 12px;
+}
+
+.problem {
+  margin: 0;
+  color: var(--ink2);
+  font-size: 12px;
+}

@@ -1,0 +1,100 @@
+{
+  "retrieved": "2026-11-14",
+  "excalidrawVersion": "0.18.0",
+  "excalidrawCommit": "817d8c553c3389650f8b4503984a6d4a5d2f0c11",
+  "notices": [
+    {
+      "file": "Excalidraw-MIT.txt",
+      "source": "https://raw.githubusercontent.com/excalidraw/excalidraw/817d8c553c3389650f8b4503984a6d4a5d2f0c11/LICENSE",
+      "sha256": "1352d204fdb90d5e482c13139d848bc2c9300a9a7de358a0a558a23e72d0d8be",
+      "treatment": "Unmodified upstream notice"
+    },
+    {
+      "file": "Assistant-OFL.txt",
+      "source": "https://raw.githubusercontent.com/TypeNetwork/Assistant/2b5ffdccb0216ccbdbdc8a623f3b935fc5b5e04a/OFL.txt",
+      "sha256": "7eaf6282cfab122b99ffd62a122fc27b6c3c8f2c65b56ff9b3a25badbc64887d",
+      "treatment": "Unmodified upstream notice"
+    },
+    {
+      "file": "Cascadia-OFL.txt",
+      "source": "https://raw.githubusercontent.com/microsoft/cascadia-code/v2005.15/LICENSE",
+      "sha256": "51882cd3cdba4e16f220f44ddb08a635c38c44ea6e0975db2574f4be6f958238",
+      "treatment": "Unmodified upstream notice"
+    },
+    {
+      "file": "Lilita-OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/90abd17b4f97671435798b6147b698aa9087612f/ofl/lilitaone/OFL.txt",
+      "sha256": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
+      "treatment": "Unmodified upstream notice"
+    },
+    {
+      "file": "Nunito-OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/a5bd0ea86b2576f86672aab557a6024d272187a5/ofl/nunito/OFL.txt",
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+      "treatment": "Unmodified upstream notice"
+    },
+    {
+      "file": "Virgil-OFL.txt",
+      "source": "https://raw.githubusercontent.com/excalidraw/virgil/3d4c829dc85b455d4646631ac52bc1517df04217/LICENSE.md",
+      "sha256": "a3ac9cdc65ef304ffb095d8cc877ee93bf1bffa88269693cd42ddf001650ffd0",
+      "treatment": "Unmodified upstream notice"
+    },
+    {
+      "file": "Excalifont-upstream-metadata.txt",
+      "source": "https://raw.githubusercontent.com/excalidraw/excalidraw/817d8c553c3389650f8b4503984a6d4a5d2f0c11/packages/excalidraw/fonts/Excalifont/index.ts",
+      "sourceSha256": "db994e57791014204ba89e7ff902f2409b46ace3cd53907c3b4ac0e88d8e18c9",
+      "sha256": "ca267eddaf13148544bbb8d0c8941260a2c352c54a6beee2ffc9e42b203ab598",
+      "treatment": "Verbatim generated metadata comment extracted from pinned upstream TypeScript; surrounding code omitted"
+    },
+    {
+      "file": "Xiaolai-upstream-metadata.txt",
+      "source": "https://raw.githubusercontent.com/excalidraw/excalidraw/817d8c553c3389650f8b4503984a6d4a5d2f0c11/packages/excalidraw/fonts/Xiaolai/index.ts",
+      "sourceSha256": "c2cbbbfa669404795527e06cf596ab4b1b851f9bb993c608c8ab9c3c2aabe9d3",
+      "sha256": "aaadec14a783ae1e30164d65dcf1d9685ffbded68e0ac78a011340b2d0efe5f9",
+      "treatment": "Verbatim generated metadata comment extracted from pinned upstream TypeScript; surrounding code omitted"
+    },
+    {
+      "file": "ComicShanns-upstream-metadata.txt",
+      "source": "https://raw.githubusercontent.com/excalidraw/excalidraw/817d8c553c3389650f8b4503984a6d4a5d2f0c11/packages/excalidraw/fonts/ComicShanns/index.ts",
+      "sourceSha256": "43742ce64655de872db8eeaaab9c12a665fb0b333114ae59283714848b988bec",
+      "sha256": "7a40b90c6f43f0e2db4ffe45252dfa8f3178955a9b2207c480568406a42c8cef",
+      "treatment": "Verbatim generated metadata comment extracted from pinned upstream TypeScript; surrounding code omitted"
+    },
+    {
+      "file": "react-MIT.txt",
+      "source": "react@19.1.0/LICENSE (installed package pinned by spike/pnpm-lock.yaml)",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "treatment": "Unmodified installed package notice"
+    },
+    {
+      "file": "react-dom-MIT.txt",
+      "source": "react-dom@19.1.0/LICENSE (installed package pinned by spike/pnpm-lock.yaml)",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "treatment": "Unmodified installed package notice"
+    },
+    {
+      "file": "Xiaolai-OFL.txt",
+      "source": "https://raw.githubusercontent.com/lxgw/kose-font/172d9dbe94ade82b5316e0989e3aa286b7041baf/OFL.txt",
+      "sha256": "0df7e09be4c2c850a48bd8beb9cd64b343aad49cd5d3f6cfb2ad2e3d28a56ca4",
+      "treatment": "Unmodified author notice; supplemental full OFL text. Exact 2020 font copyright/license declaration remains in Xiaolai-upstream-metadata.txt."
+    },
+    {
+      "file": "ComicShanns-MIT.txt",
+      "source": "Exact name table from installed @excalidraw/excalidraw@0.18.0 dist/prod/fonts/ComicShanns; see font-metadata.json and font-assets.json",
+      "sha256": "e001cdb75c49d99c5f4f35381e71fe2a60c88d5afe49da5cbd8fd1c7a34cc432",
+      "treatment": "Verbatim metadata string; extracted offline with extract-font-metadata.mjs"
+    },
+    {
+      "file": "Virgil-embedded-OFL.txt",
+      "source": "Exact name table from installed @excalidraw/excalidraw@0.18.0 dist/prod/fonts/Virgil; see font-metadata.json and font-assets.json",
+      "sha256": "697383c6addd5dd14d7e1ff053aaa44520ce86a58589eef1f9985ab66e08db08",
+      "treatment": "Verbatim metadata string; extracted offline with extract-font-metadata.mjs"
+    },
+    {
+      "file": "Cascadia-embedded-license.txt",
+      "source": "Exact name table from installed @excalidraw/excalidraw@0.18.0 dist/prod/fonts/Cascadia; see font-metadata.json and font-assets.json",
+      "sha256": "fcdd5d36646ea6d75436c9fb8c309b89fd3856df917158859462c31fed228800",
+      "treatment": "Verbatim metadata string; extracted offline with extract-font-metadata.mjs"
+    }
+  ]
+}

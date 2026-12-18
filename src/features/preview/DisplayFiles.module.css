@@ -1,0 +1,42 @@
+.section {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+  margin-top: var(--space-3);
+  font: var(--fs-small) var(--font-ui);
+}
+.section header,
+.section li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.section h3 {
+  flex: 1;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+}
+.section p,
+.section small {
+  color: var(--fg-muted);
+}
+.section ul {
+  list-style: none;
+  padding: 0;
+  max-height: 240px;
+  overflow: auto;
+}
+.section li {
+  margin-block: var(--space-2);
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.section small {
+  flex-basis: 100%;
+}

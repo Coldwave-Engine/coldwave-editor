@@ -1,0 +1,62 @@
+/*
+ * The dock line's right end, as the frame spaces it: the line, then the counts 8 past a rule.
+ */
+.end {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tail {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: calc(var(--space-2) - var(--space-4));
+}
+
+/* The counts stand beside every line the dock says, as every frame draws them: where both do not
+   fit the line is cut, never the counts. Of the pace's line the quiet words give way, never its
+   last. Under a picture column of 700 (the frame's fold) the counts go and the line stays. */
+.end > :not(.tail) {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* A button in the line (the stop's Ask) is never cut: the words before it are. */
+.end > button:not(.tail) {
+  flex: none;
+}
+
+[data-tight] .tail {
+  display: none;
+}
+
+/* Beside the pace's line the frame keeps the step's time and its draws. */
+.end:has([data-whole]) [data-stat="things"] {
+  display: none;
+}
+
+/* "· behind", which the words before it give way to. */
+.last {
+  flex: none;
+  margin-left: calc(0px - var(--space-1-5));
+  white-space: pre;
+}
+
+/* The mark a line is about ("+ adds to …"), in the line's brighter ink as rest frame 2's. */
+.mark {
+  color: var(--ink2);
+  font-weight: 500;
+}
+
+/* The tab in use while no panel is open (Output): the frame's second ink, in its medium. */
+button.rest,
+button.rest:hover {
+  color: var(--ink2);
+  font-weight: 500;
+}

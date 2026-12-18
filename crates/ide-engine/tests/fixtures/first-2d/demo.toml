@@ -1,0 +1,46 @@
+# The first 2D fixture: a square runs along a ground line, jumps onto a platform,
+# collects five notes, and ends with a hop back up onto the platform. Units are pixels on
+# a 960 by 540 frame, with y pointing up.
+#
+# `Player`, `Solid` and `Note` are declared by the project file beside this scene,
+# `game.toml`, which also names the script that moves them and the recorded input.
+
+[ground]
+Transform = { x = 480, y = 98 }
+Rect = { w = 960, h = 4, color = 0x2b2f38 }
+Solid = {}
+
+[platform]
+Transform = { x = 640, y = 172 }
+Rect = { w = 200, h = 12, color = 0x5d616b }
+Solid = {}
+
+[player]
+Transform = { x = 120, y = 118 }
+Rect = { w = 36, h = 36, color = 0xf2364b, layer = 2 }
+Player = {}
+
+[note_1]
+Transform = { x = 260, y = 118 }
+Rect = { w = 14, h = 14, color = 0xd9b98a, layer = 1 }
+Note = {}
+
+[note_2]
+Transform = { x = 400, y = 200 }
+Rect = { w = 14, h = 14, color = 0xd9b98a, layer = 1 }
+Note = {}
+
+[note_3]
+Transform = { x = 600, y = 222 }
+Rect = { w = 14, h = 14, color = 0xd9b98a, layer = 1 }
+Note = {}
+
+[note_4]
+Transform = { x = 720, y = 292 }
+Rect = { w = 14, h = 14, color = 0xd9b98a, layer = 1 }
+Note = {}
+
+[note_5]
+Transform = { x = 880, y = 118 }
+Rect = { w = 14, h = 14, color = 0xd9b98a, layer = 1 }
+Note = {}

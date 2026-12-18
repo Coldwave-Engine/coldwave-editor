@@ -1,0 +1,203 @@
+/* "The editor's own speed": four columns, each led by its one number (the Profiler's head and
+   type, Surface.module.css .profiler*), then a few ranked rows. Read at a glance: the number
+   first, the places after, amber only for what is slow or growing; the startup on one line. */
+
+.columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 0;
+  overflow: auto;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 6px 12px 4px;
+  border-left: 1px solid var(--ln2);
+}
+
+.column:first-child {
+  border-left: 0;
+}
+
+.figure {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-1-5);
+  margin-bottom: 4px;
+}
+
+.big {
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: 17px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink2);
+  font-size: 11.5px;
+}
+
+.more {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.label {
+  margin: 2px 0 1px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.rank,
+.fact,
+.memory {
+  display: grid;
+  align-items: center;
+  gap: var(--space-2);
+  height: 16px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.rank > span,
+.fact > span,
+.memory > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rank {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  font-size: 11.5px;
+}
+
+.rank > span:not(:first-child) {
+  font-family: var(--mn);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.code {
+  color: var(--ink3);
+  font-family: var(--mn);
+  font-size: 10.5px;
+}
+
+.plain {
+  margin: 2px 0 1px;
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink2);
+}
+
+.fact {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.fact > span:last-child {
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.memory {
+  grid-template-columns: minmax(0, 1fr) 44px 34px 52px;
+  gap: var(--space-1-5);
+}
+
+.mono {
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: 11px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiet {
+  color: var(--ink3);
+  font-family: var(--mn);
+  font-size: 11px;
+  text-align: right;
+}
+
+.fact > span[data-slow],
+.quiet[data-slow] {
+  color: var(--amb);
+}
+
+.spark {
+  width: 44px;
+  height: 16px;
+  color: var(--ink3);
+}
+
+.spark polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.none {
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.after {
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink3);
+  font-family: var(--mn);
+  font-size: 10.5px;
+}
+
+.slowed {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--amb);
+  font-size: 11px;
+}
+
+.startup {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  height: 22px;
+  padding: 0 12px;
+  border-top: 1px solid var(--ln2);
+  color: var(--ink3);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.phases {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink2);
+  font-family: var(--mn);
+  font-variant-numeric: tabular-nums;
+}

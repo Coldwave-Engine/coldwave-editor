@@ -1,0 +1,12 @@
+{
+  "args": [
+    "skills",
+    "--list",
+    "--json",
+    "--page",
+    "2"
+  ],
+  "exit": 2,
+  "stdout": "",
+  "stderr": "frost skills: E0501: Unknown or repeated skills option.\nDiscovery: --list --json [--port] [--out DIR]; search WORDS; add NAME [--json]; remove NAME [--json]; --index DIR. Add/remove accept --port and --out DIR.\nUsage: frost skills [--out DIR | --here | --port [--all | --engine ENGINE] [--out DIR]]\n\nWrites reference skills to DIR (default: .claude/skills).\n--here also installs .mcp.json and AGENTS.md beside game.toml.\n--port detects Unity, Godot, Defold or Unreal and writes its port skill.\n--all writes all four; --engine selects one when detection is ambiguous.\nFor a port: run it in that game's project (Codex: --port --out .agents/skills).\nUpdates only files equal to the previous installation; reports preserved edits.\nKeep .frost-skills.json (.frost-port-skills.json) with the generated files so later\nversions can compare them.\n"
+}

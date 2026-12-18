@@ -1,0 +1,8 @@
+{
+  "args": [
+    "--version"
+  ],
+  "exit": 0,
+  "stdout": "frost 0.0.1 r375 (commit 1dcd3778bd7d, source 249895a72be34f15)\n",
+  "stderr": ""
+}

@@ -1,0 +1,10 @@
+# A lamp by a wall, under a sun, for the editor's time of day: scrubbed to noon the sun lights
+# everything and the lamp is out; to nine at night the sun is out and the lamp's pool of light
+# is on the wall and the ground in front of it.
+#
+# Run it with no window:
+#   frost run --headless --steps 1 --shot night.png game.toml
+
+scene = "night.toml"
+space = "3d"
+title = "Lamp"

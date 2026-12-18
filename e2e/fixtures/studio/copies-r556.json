@@ -1,0 +1,1854 @@
+{
+  "engine": "frost 0.5.0 r556 (commit 72e3d52d8764, source c6147a1ccfceb6c5) +csharp +dotnet",
+  "made": "scripts/record_copies.py --recipe copies: first-2d with its run recorded; lip last-note width 16, paint platform colour 0x7d816b, wider last-note width 18 for copies only. Copies have agent-a/b/c hands. Repeats the r198 request sequence over stdio with real join files; copies joins agent-a and plays 360, copies-keep steps 30, parks, wakes, gives to c2, lands and restarts. Root replaced by {root}; copy.give join file omitted; copy.wake reduced to step.",
+  "steps": [
+    {
+      "method": "change.test",
+      "params": {
+        "says": [
+          "Rect"
+        ],
+        "copy": "lip"
+      },
+      "answer": {
+        "baseline": "as served",
+        "differs": null,
+        "differs_all": [],
+        "game": "{root}/game.toml",
+        "hands": [
+          {
+            "copy": "lip",
+            "lines": [
+              {
+                "from": 45,
+                "path": "demo.toml",
+                "to": 45
+              }
+            ],
+            "who": "agent-a"
+          }
+        ],
+        "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+        "ms": 11.304625,
+        "next": [
+          {
+            "args": {
+              "copy": "lip",
+              "says": [
+                "Rect"
+              ]
+            },
+            "tool": "copy_land",
+            "why": "it holds: land it (the landing reuses this test)"
+          }
+        ],
+        "on": {
+          "landing": 0,
+          "with": []
+        },
+        "passes": true,
+        "said": [
+          {
+            "first_differs": 0,
+            "from": 0,
+            "part": "Rect"
+          }
+        ],
+        "saved": [],
+        "says": "Rect",
+        "shots": [],
+        "stages": [
+          {
+            "line": "the change loads",
+            "name": "loads",
+            "passes": true
+          },
+          {
+            "line": "360 steps, none failed",
+            "name": "plays",
+            "passes": true
+          },
+          {
+            "line": "it differs only where it said",
+            "name": "said",
+            "passes": true
+          },
+          {
+            "line": "0 shots, each as said",
+            "name": "pictures",
+            "passes": true
+          },
+          {
+            "line": "steps 0 to 60 played twice, put back at step 0 between: the same",
+            "name": "put_back",
+            "passes": true
+          },
+          {
+            "line": "no saved test of the game",
+            "name": "tests",
+            "passes": true
+          }
+        ],
+        "steps": 360,
+        "warnings": []
+      }
+    },
+    {
+      "method": "change.test",
+      "params": {
+        "says": [
+          "Rect"
+        ],
+        "copy": "paint",
+        "with": [
+          {
+            "copy": "lip"
+          }
+        ]
+      },
+      "answer": {
+        "baseline": "as served",
+        "differs": null,
+        "differs_all": [],
+        "game": "{root}/game.toml",
+        "hands": [
+          {
+            "copy": "lip",
+            "lines": [
+              {
+                "from": 45,
+                "path": "demo.toml",
+                "to": 45
+              }
+            ],
+            "who": "agent-a"
+          },
+          {
+            "copy": "paint",
+            "lines": [
+              {
+                "from": 15,
+                "path": "demo.toml",
+                "to": 45
+              }
+            ],
+            "who": "agent-b"
+          }
+        ],
+        "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+        "ms": 10.419291000000001,
+        "next": [
+          {
+            "args": {
+              "copy": "paint",
+              "says": [
+                "Rect"
+              ]
+            },
+            "tool": "copy_land",
+            "why": "it holds: land it (the landing reuses this test)"
+          }
+        ],
+        "on": {
+          "landing": 0,
+          "with": [
+            "lip"
+          ]
+        },
+        "passes": true,
+        "said": [
+          {
+            "first_differs": 0,
+            "from": 0,
+            "part": "Rect"
+          }
+        ],
+        "says": "Rect",
+        "shots": [],
+        "stages": [
+          {
+            "line": "the change loads",
+            "name": "loads",
+            "passes": true
+          },
+          {
+            "line": "360 steps, none failed",
+            "name": "plays",
+            "passes": true
+          },
+          {
+            "line": "it differs only where it said",
+            "name": "said",
+            "passes": true
+          },
+          {
+            "line": "0 shots, each as said",
+            "name": "pictures",
+            "passes": true
+          },
+          {
+            "line": "steps 0 to 60 played twice, put back at step 0 between: the same",
+            "name": "put_back",
+            "passes": true
+          }
+        ],
+        "steps": 360,
+        "warnings": []
+      }
+    },
+    {
+      "method": "copy.list",
+      "params": {},
+      "answer": {
+        "copies": [
+          {
+            "about": "A wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "ac2aeba9492cfbfc",
+            "claims": null,
+            "copy": "lip",
+            "files": [
+              {
+                "added": 1,
+                "line": 45,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/lip",
+            "hand": 1,
+            "held": null,
+            "idle_s": 0.027994458,
+            "last_change": {
+              "error": null,
+              "line": 45,
+              "n": 1,
+              "name": "demo.toml",
+              "step": 0,
+              "what": "file"
+            },
+            "last_run": {
+              "checksum": "ac2aeba9492cfbfc",
+              "n": 2,
+              "to_step": 360
+            },
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 360,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+              "n": 3,
+              "on": {
+                "landing": 0,
+                "with": []
+              },
+              "passes": true
+            },
+            "tests": {
+              "failed": 0,
+              "run": 1
+            },
+            "who": "agent-a"
+          },
+          {
+            "about": "Paint the platform",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "paint",
+            "files": [
+              {
+                "added": 1,
+                "line": 15,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/paint",
+            "hand": 2,
+            "held": null,
+            "idle_s": 0.03801525,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+              "n": 1,
+              "on": {
+                "landing": 0,
+                "with": [
+                  "lip"
+                ]
+              },
+              "passes": true
+            },
+            "tests": {
+              "failed": 0,
+              "run": 1
+            },
+            "who": "agent-b"
+          },
+          {
+            "about": "An even wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "wider",
+            "files": [
+              {
+                "added": 1,
+                "line": 45,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/wider",
+            "hand": 3,
+            "held": null,
+            "idle_s": 0.036405709,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": null,
+            "tests": {
+              "failed": 0,
+              "run": 0
+            },
+            "who": "agent-c"
+          }
+        ],
+        "landing": 0,
+        "next": null,
+        "queued": []
+      }
+    },
+    {
+      "method": "copy.landed",
+      "params": {},
+      "answer": {
+        "entries": [],
+        "landing": 0
+      }
+    },
+    {
+      "method": "copy.land",
+      "params": {
+        "copy": "lip",
+        "says": [
+          "Rect"
+        ]
+      },
+      "answer": {
+        "change": 1,
+        "claimed": [],
+        "landed": true,
+        "landing": 1,
+        "line": "Landed as landing 1: 2 files written as change 1, which project.undo takes back. A copy plays it once it asks (copy.rebase); copy.list says how far behind each is.",
+        "ms": 12.055916,
+        "next": [
+          {
+            "args": null,
+            "tool": null,
+            "why": "landed: project_undo takes it back; `frost test` holds the game to its run"
+          }
+        ],
+        "problem": null,
+        "reloaded": true,
+        "test": {
+          "baseline": "as served",
+          "differs": null,
+          "differs_all": [],
+          "game": "{root}/game.toml",
+          "hands": [
+            {
+              "copy": "lip",
+              "lines": [
+                {
+                  "from": 45,
+                  "path": "demo.toml",
+                  "to": 45
+                }
+              ],
+              "who": "agent-a"
+            }
+          ],
+          "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+          "on": {
+            "landing": 0,
+            "with": []
+          },
+          "passes": true,
+          "said": [
+            {
+              "first_differs": 0,
+              "from": 0,
+              "part": "Rect"
+            }
+          ],
+          "saved": [],
+          "says": "Rect",
+          "shots": [],
+          "stages": [
+            {
+              "line": "the change loads",
+              "name": "loads",
+              "passes": true
+            },
+            {
+              "line": "360 steps, none failed",
+              "name": "plays",
+              "passes": true
+            },
+            {
+              "line": "it differs only where it said",
+              "name": "said",
+              "passes": true
+            },
+            {
+              "line": "0 shots, each as said",
+              "name": "pictures",
+              "passes": true
+            },
+            {
+              "line": "steps 0 to 60 played twice, put back at step 0 between: the same",
+              "name": "put_back",
+              "passes": true
+            },
+            {
+              "line": "no saved test of the game",
+              "name": "tests",
+              "passes": true
+            }
+          ],
+          "steps": 360,
+          "warnings": []
+        },
+        "waits": null,
+        "wrote": [
+          {
+            "path": "demo.toml",
+            "sha256": "a30d4899af23c0c1e39f0ce8152c2258ae3ca3e2643092653a3c4e5c2e5eef0a"
+          },
+          {
+            "path": "game.toml",
+            "sha256": "be38cb33d1594080051a303a53d8016e12b31d51a6dc48a1fd9e38fd41ef33ce"
+          }
+        ]
+      }
+    },
+    {
+      "method": "copy.list",
+      "params": {},
+      "answer": {
+        "copies": [
+          {
+            "about": "A wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "ac2aeba9492cfbfc",
+            "claims": null,
+            "copy": "lip",
+            "files": [],
+            "folder": "{root}/.frost/copies/lip",
+            "hand": 1,
+            "held": null,
+            "idle_s": 0.040534583,
+            "last_change": {
+              "error": null,
+              "line": 45,
+              "n": 1,
+              "name": "demo.toml",
+              "step": 0,
+              "what": "file"
+            },
+            "last_run": {
+              "checksum": "ac2aeba9492cfbfc",
+              "n": 2,
+              "to_step": 360
+            },
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 360,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+              "n": 4,
+              "on": {
+                "landing": 0,
+                "with": []
+              },
+              "passes": true
+            },
+            "tests": {
+              "failed": 0,
+              "run": 2
+            },
+            "who": "agent-a"
+          },
+          {
+            "about": "Paint the platform",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 1,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "paint",
+            "files": [
+              {
+                "added": 1,
+                "line": 15,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/paint",
+            "hand": 2,
+            "held": null,
+            "idle_s": 0.050559042,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+              "n": 1,
+              "on": {
+                "landing": 0,
+                "with": [
+                  "lip"
+                ]
+              },
+              "passes": true
+            },
+            "tests": {
+              "failed": 0,
+              "run": 1
+            },
+            "who": "agent-b"
+          },
+          {
+            "about": "An even wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 1,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "wider",
+            "files": [
+              {
+                "added": 1,
+                "line": 45,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/wider",
+            "hand": 3,
+            "held": null,
+            "idle_s": 0.04885425,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": null,
+            "tests": {
+              "failed": 0,
+              "run": 0
+            },
+            "who": "agent-c"
+          }
+        ],
+        "landing": 1,
+        "next": null,
+        "queued": []
+      }
+    },
+    {
+      "method": "copy.landed",
+      "params": {},
+      "answer": {
+        "entries": [
+          {
+            "about": "A wider last note",
+            "at": 1797388890,
+            "by": "the person",
+            "change": 1,
+            "copy": "lip",
+            "files": [
+              {
+                "added": 1,
+                "from": 45,
+                "path": "demo.toml",
+                "removed": 1,
+                "to": 45
+              }
+            ],
+            "first": [
+              {
+                "part": "Rect",
+                "step": 0
+              }
+            ],
+            "landing": 1,
+            "line": "Landed as landing 1: 2 files written as change 1, which project.undo takes back. A copy plays it once it asks (copy.rebase); copy.list says how far behind each is.",
+            "n": 1,
+            "says": [
+              "Rect"
+            ],
+            "stages": [
+              {
+                "line": "the change loads",
+                "name": "loads",
+                "passes": true
+              },
+              {
+                "line": "360 steps, none failed",
+                "name": "plays",
+                "passes": true
+              },
+              {
+                "line": "it differs only where it said",
+                "name": "said",
+                "passes": true
+              },
+              {
+                "line": "0 shots, each as said",
+                "name": "pictures",
+                "passes": true
+              },
+              {
+                "line": "steps 0 to 60 played twice, put back at step 0 between: the same",
+                "name": "put_back",
+                "passes": true
+              },
+              {
+                "line": "no saved test of the game",
+                "name": "tests",
+                "passes": true
+              }
+            ],
+            "tests": {
+              "failed": 0,
+              "run": 2
+            },
+            "undone": false,
+            "verdict": "landed",
+            "who": "agent-a"
+          }
+        ],
+        "landing": 1
+      }
+    },
+    {
+      "method": "copy.land",
+      "params": {
+        "copy": "paint",
+        "says": [
+          "Rect"
+        ]
+      },
+      "answer": {
+        "change": null,
+        "landed": false,
+        "landing": null,
+        "line": "Not landed: on top of landing 1 (agent-a, demo.toml:45), at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone. copy.rebase puts this copy on landing 1, and the change is played alone there.",
+        "ms": 3.549417,
+        "next": [
+          {
+            "args": {
+              "copy": "paint",
+              "says": [
+                "Rect"
+              ]
+            },
+            "tool": "change_prove",
+            "why": "every part the change moved, and how the run's ending changed"
+          }
+        ],
+        "test": {
+          "baseline": "as served",
+          "differs": {
+            "component": "Rect",
+            "entity": "note_5",
+            "field": "w",
+            "step": 0,
+            "value": 16.0,
+            "was": 14.0,
+            "writer": "scene demo.toml:45"
+          },
+          "differs_all": [],
+          "game": "{root}/game.toml",
+          "hands": [
+            {
+              "copy": "paint",
+              "lines": [
+                {
+                  "from": 15,
+                  "path": "demo.toml",
+                  "to": 15
+                }
+              ],
+              "who": "agent-b"
+            }
+          ],
+          "line": "at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone.",
+          "on": {
+            "landing": 1,
+            "with": []
+          },
+          "passes": false,
+          "said": [
+            {
+              "first_differs": 0,
+              "from": 0,
+              "part": "Rect"
+            }
+          ],
+          "saved": [],
+          "says": "Rect",
+          "shots": [],
+          "stages": [
+            {
+              "line": "the change loads",
+              "name": "loads",
+              "passes": true
+            },
+            {
+              "line": "at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone.",
+              "name": "plays",
+              "passes": false
+            },
+            {
+              "line": null,
+              "name": "said",
+              "passes": null
+            },
+            {
+              "line": null,
+              "name": "pictures",
+              "passes": null
+            },
+            {
+              "line": null,
+              "name": "put_back",
+              "passes": null
+            },
+            {
+              "line": null,
+              "name": "tests",
+              "passes": null
+            }
+          ],
+          "steps": 360,
+          "warnings": []
+        },
+        "waits": null,
+        "wrote": []
+      }
+    },
+    {
+      "method": "copy.list",
+      "params": {},
+      "answer": {
+        "copies": [
+          {
+            "about": "A wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "ac2aeba9492cfbfc",
+            "claims": null,
+            "copy": "lip",
+            "files": [],
+            "folder": "{root}/.frost/copies/lip",
+            "hand": 1,
+            "held": null,
+            "idle_s": 0.044386208,
+            "last_change": {
+              "error": null,
+              "line": 45,
+              "n": 1,
+              "name": "demo.toml",
+              "step": 0,
+              "what": "file"
+            },
+            "last_run": {
+              "checksum": "ac2aeba9492cfbfc",
+              "n": 2,
+              "to_step": 360
+            },
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 360,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+              "n": 4,
+              "on": {
+                "landing": 0,
+                "with": []
+              },
+              "passes": true
+            },
+            "tests": {
+              "failed": 0,
+              "run": 2
+            },
+            "who": "agent-a"
+          },
+          {
+            "about": "Paint the platform",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 1,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "paint",
+            "files": [
+              {
+                "added": 1,
+                "line": 15,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/paint",
+            "hand": 2,
+            "held": null,
+            "idle_s": 0.054406292,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone.",
+              "n": 2,
+              "on": {
+                "landing": 1,
+                "with": []
+              },
+              "passes": false
+            },
+            "tests": {
+              "failed": 1,
+              "run": 2
+            },
+            "who": "agent-b"
+          },
+          {
+            "about": "An even wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 1,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "wider",
+            "files": [
+              {
+                "added": 1,
+                "line": 45,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/wider",
+            "hand": 3,
+            "held": null,
+            "idle_s": 0.052699042,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": null,
+            "tests": {
+              "failed": 0,
+              "run": 0
+            },
+            "who": "agent-c"
+          }
+        ],
+        "landing": 1,
+        "next": null,
+        "queued": []
+      }
+    },
+    {
+      "method": "copy.landed",
+      "params": {},
+      "answer": {
+        "entries": [
+          {
+            "about": "A wider last note",
+            "at": 1797388890,
+            "by": "the person",
+            "change": 1,
+            "copy": "lip",
+            "files": [
+              {
+                "added": 1,
+                "from": 45,
+                "path": "demo.toml",
+                "removed": 1,
+                "to": 45
+              }
+            ],
+            "first": [
+              {
+                "part": "Rect",
+                "step": 0
+              }
+            ],
+            "landing": 1,
+            "line": "Landed as landing 1: 2 files written as change 1, which project.undo takes back. A copy plays it once it asks (copy.rebase); copy.list says how far behind each is.",
+            "n": 1,
+            "says": [
+              "Rect"
+            ],
+            "stages": [
+              {
+                "line": "the change loads",
+                "name": "loads",
+                "passes": true
+              },
+              {
+                "line": "360 steps, none failed",
+                "name": "plays",
+                "passes": true
+              },
+              {
+                "line": "it differs only where it said",
+                "name": "said",
+                "passes": true
+              },
+              {
+                "line": "0 shots, each as said",
+                "name": "pictures",
+                "passes": true
+              },
+              {
+                "line": "steps 0 to 60 played twice, put back at step 0 between: the same",
+                "name": "put_back",
+                "passes": true
+              },
+              {
+                "line": "no saved test of the game",
+                "name": "tests",
+                "passes": true
+              }
+            ],
+            "tests": {
+              "failed": 0,
+              "run": 2
+            },
+            "undone": false,
+            "verdict": "landed",
+            "who": "agent-a"
+          },
+          {
+            "about": "Paint the platform",
+            "at": 1797388890,
+            "by": "the person",
+            "change": null,
+            "copy": "paint",
+            "files": [
+              {
+                "added": 1,
+                "from": 15,
+                "path": "demo.toml",
+                "removed": 1,
+                "to": 15
+              }
+            ],
+            "first": [
+              {
+                "part": "Rect",
+                "step": 0
+              }
+            ],
+            "landing": null,
+            "line": "Not landed: on top of landing 1 (agent-a, demo.toml:45), at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone. copy.rebase puts this copy on landing 1, and the change is played alone there.",
+            "n": 2,
+            "says": [
+              "Rect"
+            ],
+            "stages": [
+              {
+                "line": "the change loads",
+                "name": "loads",
+                "passes": true
+              },
+              {
+                "line": "at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone.",
+                "name": "plays",
+                "passes": false
+              },
+              {
+                "line": null,
+                "name": "said",
+                "passes": null
+              },
+              {
+                "line": null,
+                "name": "pictures",
+                "passes": null
+              },
+              {
+                "line": null,
+                "name": "put_back",
+                "passes": null
+              },
+              {
+                "line": null,
+                "name": "tests",
+                "passes": null
+              }
+            ],
+            "tests": {
+              "failed": 1,
+              "run": 2
+            },
+            "undone": false,
+            "verdict": "held",
+            "who": "agent-b"
+          }
+        ],
+        "landing": 1
+      }
+    },
+    {
+      "method": "copy.land",
+      "params": {
+        "copy": "wider",
+        "says": [
+          "Rect"
+        ]
+      },
+      "answer": {
+        "code": 1,
+        "data": {
+          "clashes": [
+            {
+              "base": "14",
+              "by": "by landing 1 (the copy \"lip\", agent-a)",
+              "field": "w",
+              "lines": {
+                "ours": 45,
+                "theirs": 45
+              },
+              "ours": "18",
+              "part": "Rect",
+              "path": "demo.toml",
+              "theirs": "16",
+              "thing": "note_5"
+            }
+          ],
+          "code": "E0477"
+        },
+        "message": "E0477: copy.land wrote nothing: demo.toml: note_5.Rect.w is 18 (line 45) in this copy and 16 (line 45) in the game as it is now, 14 at the copy's base, by landing 1 (the copy \"lip\", agent-a). To go on, put note_5.Rect.w in this copy back to the game's 16 and copy.rebase; to have 18 after all, change it again on top and land, saying note_5.Rect.w."
+      }
+    },
+    {
+      "method": "copy.rebase",
+      "params": {
+        "copy": "paint"
+      },
+      "answer": {
+        "base": {
+          "landing": 1
+        },
+        "copy": "paint",
+        "merged": [
+          "demo.toml",
+          "game.toml"
+        ],
+        "ms": 0.586958,
+        "untouched": []
+      }
+    },
+    {
+      "method": "copy.list",
+      "params": {},
+      "answer": {
+        "copies": [
+          {
+            "about": "A wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "ac2aeba9492cfbfc",
+            "claims": null,
+            "copy": "lip",
+            "files": [],
+            "folder": "{root}/.frost/copies/lip",
+            "hand": 1,
+            "held": null,
+            "idle_s": 0.045752583,
+            "last_change": {
+              "error": null,
+              "line": 45,
+              "n": 1,
+              "name": "demo.toml",
+              "step": 0,
+              "what": "file"
+            },
+            "last_run": {
+              "checksum": "ac2aeba9492cfbfc",
+              "n": 2,
+              "to_step": 360
+            },
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 360,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+              "n": 4,
+              "on": {
+                "landing": 0,
+                "with": []
+              },
+              "passes": true
+            },
+            "tests": {
+              "failed": 0,
+              "run": 2
+            },
+            "who": "agent-a"
+          },
+          {
+            "about": "Paint the platform",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 1,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5296,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "paint",
+            "files": [
+              {
+                "added": 1,
+                "line": 15,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/paint",
+            "hand": 2,
+            "held": null,
+            "idle_s": 0.055830584,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone.",
+              "n": 2,
+              "on": {
+                "landing": 1,
+                "with": []
+              },
+              "passes": false
+            },
+            "tests": {
+              "failed": 1,
+              "run": 2
+            },
+            "who": "agent-b"
+          },
+          {
+            "about": "An even wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 1,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "wider",
+            "files": [
+              {
+                "added": 1,
+                "line": 45,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/wider",
+            "hand": 3,
+            "held": null,
+            "idle_s": 0.054120584,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": null,
+            "tests": {
+              "failed": 0,
+              "run": 0
+            },
+            "who": "agent-c"
+          }
+        ],
+        "landing": 1,
+        "next": null,
+        "queued": []
+      }
+    },
+    {
+      "method": "project.undo",
+      "params": {
+        "change": 1
+      },
+      "answer": {
+        "change": 1,
+        "from": ".frost/copies/lip",
+        "moved": [],
+        "problem": null,
+        "reloaded": true,
+        "to": ".",
+        "wrote": [
+          "demo.toml",
+          "game.toml"
+        ]
+      }
+    },
+    {
+      "method": "copy.landed",
+      "params": {},
+      "answer": {
+        "entries": [
+          {
+            "about": "A wider last note",
+            "at": 1797388890,
+            "by": "the person",
+            "change": 1,
+            "copy": "lip",
+            "files": [
+              {
+                "added": 1,
+                "from": 45,
+                "path": "demo.toml",
+                "removed": 1,
+                "to": 45
+              }
+            ],
+            "first": [
+              {
+                "part": "Rect",
+                "step": 0
+              }
+            ],
+            "landing": 1,
+            "line": "Landed as landing 1: 2 files written as change 1, which project.undo takes back. A copy plays it once it asks (copy.rebase); copy.list says how far behind each is.",
+            "n": 1,
+            "says": [
+              "Rect"
+            ],
+            "stages": [
+              {
+                "line": "the change loads",
+                "name": "loads",
+                "passes": true
+              },
+              {
+                "line": "360 steps, none failed",
+                "name": "plays",
+                "passes": true
+              },
+              {
+                "line": "it differs only where it said",
+                "name": "said",
+                "passes": true
+              },
+              {
+                "line": "0 shots, each as said",
+                "name": "pictures",
+                "passes": true
+              },
+              {
+                "line": "steps 0 to 60 played twice, put back at step 0 between: the same",
+                "name": "put_back",
+                "passes": true
+              },
+              {
+                "line": "no saved test of the game",
+                "name": "tests",
+                "passes": true
+              }
+            ],
+            "tests": {
+              "failed": 0,
+              "run": 2
+            },
+            "undone": true,
+            "verdict": "landed",
+            "who": "agent-a"
+          },
+          {
+            "about": "Paint the platform",
+            "at": 1797388890,
+            "by": "the person",
+            "change": null,
+            "copy": "paint",
+            "files": [
+              {
+                "added": 1,
+                "from": 15,
+                "path": "demo.toml",
+                "removed": 1,
+                "to": 15
+              }
+            ],
+            "first": [
+              {
+                "part": "Rect",
+                "step": 0
+              }
+            ],
+            "landing": null,
+            "line": "Not landed: on top of landing 1 (agent-a, demo.toml:45), at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone. copy.rebase puts this copy on landing 1, and the change is played alone there.",
+            "n": 2,
+            "says": [
+              "Rect"
+            ],
+            "stages": [
+              {
+                "line": "the change loads",
+                "name": "loads",
+                "passes": true
+              },
+              {
+                "line": "at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone.",
+                "name": "plays",
+                "passes": false
+              },
+              {
+                "line": null,
+                "name": "said",
+                "passes": null
+              },
+              {
+                "line": null,
+                "name": "pictures",
+                "passes": null
+              },
+              {
+                "line": null,
+                "name": "put_back",
+                "passes": null
+              },
+              {
+                "line": null,
+                "name": "tests",
+                "passes": null
+              }
+            ],
+            "tests": {
+              "failed": 1,
+              "run": 2
+            },
+            "undone": false,
+            "verdict": "held",
+            "who": "agent-b"
+          }
+        ],
+        "landing": 1
+      }
+    },
+    {
+      "method": "copy.list",
+      "params": {},
+      "answer": {
+        "copies": [
+          {
+            "about": "A wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "ac2aeba9492cfbfc",
+            "claims": null,
+            "copy": "lip",
+            "files": [],
+            "folder": "{root}/.frost/copies/lip",
+            "hand": 1,
+            "held": null,
+            "idle_s": 0.046734875,
+            "last_change": {
+              "error": null,
+              "line": 45,
+              "n": 1,
+              "name": "demo.toml",
+              "step": 0,
+              "what": "file"
+            },
+            "last_run": {
+              "checksum": "ac2aeba9492cfbfc",
+              "n": 2,
+              "to_step": 360
+            },
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 360,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+              "n": 4,
+              "on": {
+                "landing": 0,
+                "with": []
+              },
+              "passes": true
+            },
+            "tests": {
+              "failed": 0,
+              "run": 2
+            },
+            "who": "agent-a"
+          },
+          {
+            "about": "Paint the platform",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 1,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5296,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "paint",
+            "files": [
+              {
+                "added": 1,
+                "line": 15,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/paint",
+            "hand": 2,
+            "held": null,
+            "idle_s": 0.056751042,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone.",
+              "n": 2,
+              "on": {
+                "landing": 1,
+                "with": []
+              },
+              "passes": false
+            },
+            "tests": {
+              "failed": 1,
+              "run": 2
+            },
+            "who": "agent-b"
+          },
+          {
+            "about": "An even wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 1,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "wider",
+            "files": [
+              {
+                "added": 1,
+                "line": 45,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/wider",
+            "hand": 3,
+            "held": null,
+            "idle_s": 0.05504075,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": null,
+            "tests": {
+              "failed": 0,
+              "run": 0
+            },
+            "who": "agent-c"
+          }
+        ],
+        "landing": 1,
+        "next": null,
+        "queued": []
+      }
+    },
+    {
+      "method": "copy.drop",
+      "params": {
+        "copy": "wider"
+      },
+      "answer": {
+        "busy": false,
+        "bytes": 5516,
+        "copies": 2,
+        "dropped": "wider",
+        "problem": null
+      }
+    },
+    {
+      "method": "copy.list",
+      "params": {},
+      "answer": {
+        "copies": [
+          {
+            "about": "A wider last note",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 0,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5516,
+            "checksum": "ac2aeba9492cfbfc",
+            "claims": null,
+            "copy": "lip",
+            "files": [],
+            "folder": "{root}/.frost/copies/lip",
+            "hand": 1,
+            "held": null,
+            "idle_s": 0.047410833,
+            "last_change": {
+              "error": null,
+              "line": 45,
+              "n": 1,
+              "name": "demo.toml",
+              "step": 0,
+              "what": "file"
+            },
+            "last_run": {
+              "checksum": "ac2aeba9492cfbfc",
+              "n": 2,
+              "to_step": 360
+            },
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 360,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "differs from the game as served only where it said: Rect (first at step 0); 360 steps, 0 shots",
+              "n": 4,
+              "on": {
+                "landing": 0,
+                "with": []
+              },
+              "passes": true
+            },
+            "tests": {
+              "failed": 0,
+              "run": 2
+            },
+            "who": "agent-a"
+          },
+          {
+            "about": "Paint the platform",
+            "base": {
+              "checksum": "e1aa154fa801bcbf",
+              "landing": 1,
+              "step": 0
+            },
+            "behind": 0,
+            "busy": false,
+            "bytes": 5296,
+            "checksum": "e1aa154fa801bcbf",
+            "claims": null,
+            "copy": "paint",
+            "files": [
+              {
+                "added": 1,
+                "line": 15,
+                "path": "demo.toml",
+                "removed": 1
+              }
+            ],
+            "folder": "{root}/.frost/copies/paint",
+            "hand": 2,
+            "held": null,
+            "idle_s": 0.057437167,
+            "last_change": null,
+            "last_run": null,
+            "mode": "trial",
+            "moment": null,
+            "of": null,
+            "says": [
+              "Rect"
+            ],
+            "shared": null,
+            "state": "live",
+            "step": 0,
+            "test": {
+              "first": [
+                {
+                  "part": "Rect",
+                  "step": 0
+                }
+              ],
+              "line": "at step 0 note_5.Rect.w is 16.0 and was 14.0 with the change alone; last written by scene demo.toml:45. It said Rect, and so did a change under it: together, that part is not what the change made it alone.",
+              "n": 2,
+              "on": {
+                "landing": 1,
+                "with": []
+              },
+              "passes": false
+            },
+            "tests": {
+              "failed": 1,
+              "run": 2
+            },
+            "who": "agent-b"
+          }
+        ],
+        "landing": 1,
+        "next": null,
+        "queued": []
+      }
+    }
+  ]
+}

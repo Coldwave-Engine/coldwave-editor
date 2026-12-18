@@ -1,0 +1,1654 @@
+{
+ "$comment": "Answers of the engine's profiler (r341, branch profiler) and of the pinned r336, recorded on a copy of Embers: 600 steps, then 300 of a step and a picture each. Long lists cut short.",
+ "r341": {
+  "empty": {
+   "profile.summary": {
+    "bound": null,
+    "counters": {},
+    "frame": null,
+    "frames": 0,
+    "from": 0,
+    "gpu_unavailable": null,
+    "spikes": 0,
+    "text": "No frame has ended yet: there is nothing to sum up.",
+    "to": 0,
+    "top": []
+   },
+   "profile.spikes": {
+    "count": 0,
+    "latest": 0,
+    "rule": {
+     "budget_ms": null,
+     "held_to_ms": 25.0,
+     "ratio": 2.0
+    },
+    "spikes": [],
+    "text": "No spike since frame 0."
+   },
+   "profile.frames": {
+    "from": 1,
+    "gpu": null,
+    "kept": 600,
+    "max_ms": 11.707,
+    "median_ms": 11.707,
+    "missed": 0,
+    "passes": [],
+    "present": null,
+    "spans": [
+     {
+      "frames": 1,
+      "max_ms": 0.631,
+      "median_ms": 0.631,
+      "name": "script main.luau"
+     }
+    ],
+    "to": 2
+   }
+  },
+  "profile.summary": {
+   "bound": "cpu",
+   "counters": {
+    "draw_calls": 81,
+    "levels": {
+     "gpu.buffer_bytes": 239824,
+     "gpu.target_bytes": 18985088,
+     "gpu.texture_bytes": 2554804
+    },
+    "script_work": 75,
+    "triangles": 23676
+   },
+   "frame": {
+    "cpu_ms": 11.501,
+    "gpu_ms": 1.369,
+    "max_ms": 3340.552,
+    "median_ms": 11.501,
+    "missed": 0,
+    "p99_ms": 28.661,
+    "period_ms": 16.666,
+    "present_ms": null
+   },
+   "frames": 600,
+   "from": 5,
+   "gpu_unavailable": null,
+   "spikes": 3,
+   "text": "Frames 5\u2013604 (600): median 11.5 ms, p99 28.7 ms, worst 3340.6 ms. CPU-bound: the processor takes 11.5 ms of the median frame, the graphics card 1.37 ms. The largest costs a frame: sky.slice 2.94 ms (26%, cpu), gpu.submit 2.67 ms (23%, cpu), bloom 1.03 ms (9%, gpu), soften 1.02 ms (9%, gpu). A median frame drawn: 81 draw calls, 23676 triangles; a median step: 75 script work. 3 spikes; the worst at frame 76 (step 636): 64.7 ms against a 11.7 ms median. The game did more: draw_calls 81 against a median of 0, triangles 23676 against a median of 0; gpu.submit took 39.7 ms against its 2.25 ms median.",
+   "to": 604,
+   "top": [
+    {
+     "at": null,
+     "kind": "cpu",
+     "ms": 2.944,
+     "name": "sky.slice",
+     "share": 0.256
+    },
+    {
+     "at": null,
+     "kind": "cpu",
+     "ms": 2.668,
+     "name": "gpu.submit",
+     "share": 0.232
+    },
+    {
+     "at": null,
+     "kind": "gpu",
+     "ms": 1.03,
+     "name": "bloom",
+     "share": 0.09
+    },
+    {
+     "at": null,
+     "kind": "gpu",
+     "ms": 1.023,
+     "name": "soften",
+     "share": 0.089
+    },
+    {
+     "at": null,
+     "kind": "gpu",
+     "ms": 1.017,
+     "name": "layers",
+     "share": 0.088
+    },
+    {
+     "at": null,
+     "kind": "gpu",
+     "ms": 0.982,
+     "name": "bright",
+     "share": 0.085
+    },
+    {
+     "at": null,
+     "kind": "gpu",
+     "ms": 0.957,
+     "name": "meshes",
+     "share": 0.083
+    },
+    {
+     "at": null,
+     "kind": "gpu",
+     "ms": 0.414,
+     "name": "ao_soften",
+     "share": 0.036
+    }
+   ]
+  },
+  "profile.spikes": {
+   "count": 3,
+   "latest": 603,
+   "rule": {
+    "budget_ms": null,
+    "held_to_ms": 25.0,
+    "ratio": 2.0
+   },
+   "spikes": [
+    {
+     "around": {
+      "from": 44,
+      "to": 107
+     },
+     "cause": "game_work",
+     "counters": {
+      "draw_calls": [
+       81,
+       0
+      ],
+      "script_work": [
+       0,
+       0
+      ],
+      "triangles": [
+       23676,
+       0
+      ]
+     },
+     "drew": 636,
+     "frame": 76,
+     "from": 74,
+     "gpu_median_ms": null,
+     "gpu_ms": 3.112,
+     "median_ms": 11.707,
+     "missed": 0,
+     "passes": [
+      {
+       "median_ms": 0.021,
+       "ms": 0.074,
+       "name": "shadow.spot"
+      },
+      {
+       "median_ms": 0.032,
+       "ms": 0.031,
+       "name": "sky"
+      },
+      {
+       "median_ms": 0.038,
+       "ms": 0.033,
+       "name": "ao_seen"
+      }
+     ],
+     "ratio": 5.53,
+     "spans": [
+      {
+       "at": null,
+       "depth": 0,
+       "median_ms": 2.251,
+       "ms": 39.739,
+       "name": "gpu.submit"
+      },
+      {
+       "at": null,
+       "depth": 0,
+       "median_ms": 5.454,
+       "ms": 11.201,
+       "name": "sky.slice"
+      },
+      {
+       "at": null,
+       "depth": 0,
+       "median_ms": 0.077,
+       "ms": 0.527,
+       "name": "render.build"
+      }
+     ],
+     "steps": null,
+     "total_ms": 64.684,
+     "until": 77,
+     "why": "The game did more: draw_calls 81 against a median of 0, triangles 23676 against a median of 0; gpu.submit took 39.7 ms against its 2.25 ms median."
+    },
+    {
+     "around": {
+      "from": 564,
+      "to": 605
+     },
+     "cause": "game_work",
+     "counters": {
+      "draw_calls": [
+       0,
+       0
+      ],
+      "script_work": [
+       84,
+       0
+      ],
+      "triangles": [
+       0,
+       0
+      ]
+     },
+     "drew": null,
+     "frame": 603,
+     "from": 594,
+     "gpu_median_ms": 1.368,
+     "gpu_ms": null,
+     "median_ms": 11.471,
+     "missed": 0,
+     "passes": [],
+     "ratio": 4.04,
+     "spans": [
+      {
+       "at": null,
+       "depth": 0,
+       "median_ms": 0.118,
+       "ms": 1.045,
+       "name": "step"
+      },
+      {
+       "at": null,
+       "depth": 1,
+       "median_ms": 0.048,
+       "ms": 0.883,
+       "name": "physics"
+      },
+      {
+       "at": null,
+       "depth": 2,
+       "median_ms": 0.023,
+       "ms": 0.836,
+       "name": "physics.movers"
+      }
+     ],
+     "steps": [
+      900,
+      900
+     ],
+     "total_ms": 46.362,
+     "until": 603,
+     "why": "The game did more: script_work 84 against a median of 0; physics.movers took 0.84 ms against its 0.02 ms median. Step 900 plays again exactly as it was: profile.frame {step: 900} has its parts."
+    },
+    {
+     "around": {
+      "from": 248,
+      "to": 308
+     },
+     "cause": "game_work",
+     "counters": {
+      "draw_calls": [
+       81,
+       0
+      ],
+      "script_work": [
+       0,
+       0
+      ],
+      "triangles": [
+       23676,
+       0
+      ]
+     },
+     "drew": 737,
+     "frame": 278,
+     "from": 278,
+     "gpu_median_ms": 0.967,
+     "gpu_ms": 1.287,
+     "median_ms": 11.471,
+     "missed": 0,
+     "passes": [
+      {
+       "median_ms": 0.021,
+       "ms": 0.026,
+       "name": "shadow.spot"
+      },
+      {
+       "median_ms": 0.035,
+       "ms": 0.04,
+       "name": "sky"
+      },
+      {
+       "median_ms": 0.041,
+       "ms": 0.045,
+       "name": "ao_seen"
+      }
+     ],
+     "ratio": 2.36,
+     "spans": [
+      {
+       "at": null,
+       "depth": 0,
+       "median_ms": 1.835,
+       "ms": 14.42,
+       "name": "gpu.submit"
+      },
+      {
+       "at": null,
+       "depth": 0,
+       "median_ms": 4.997,
+       "ms": 5.287,
+       "name": "sky.slice"
+      },
+      {
+       "at": null,
+       "depth": 0,
+       "median_ms": 0.065,
+       "ms": 0.064,
+       "name": "render.build"
+      }
+     ],
+     "steps": null,
+     "total_ms": 27.097,
+     "until": 278,
+     "why": "The game did more: draw_calls 81 against a median of 0, triangles 23676 against a median of 0; gpu.submit took 14.4 ms against its 1.84 ms median."
+    }
+   ],
+   "text": "3 spikes since frame 0; the worst at frame 76: 64.7 ms against a 11.7 ms median. The game did more: draw_calls 81 against a median of 0, triangles 23676 against a median of 0; gpu.submit took 39.7 ms against its 2.25 ms median."
+  },
+  "profile.frames": {
+   "from": 7,
+   "gpu": {
+    "frames": 297,
+    "max_ms": 5.595,
+    "median_ms": 1.368,
+    "name": "gpu"
+   },
+   "kept": 600,
+   "max_ms": 118.657,
+   "median_ms": 11.485,
+   "missed": 0,
+   "passes": [
+    {
+     "frames": 297,
+     "max_ms": 0.781,
+     "median_ms": 0.026,
+     "name": "shadow.spot"
+    },
+    {
+     "frames": 297,
+     "max_ms": 0.735,
+     "median_ms": 0.047,
+     "name": "sky"
+    },
+    {
+     "frames": 297,
+     "max_ms": 0.772,
+     "median_ms": 0.05,
+     "name": "ao_seen"
+    },
+    {
+     "frames": 297,
+     "max_ms": 1.194,
+     "median_ms": 0.175,
+     "name": "ao_occlude"
+    },
+    {
+     "frames": 297,
+     "max_ms": 1.622,
+     "median_ms": 0.414,
+     "name": "ao_soften"
+    },
+    {
+     "frames": 297,
+     "max_ms": 4.019,
+     "median_ms": 0.948,
+     "name": "meshes"
+    },
+    {
+     "frames": 297,
+     "max_ms": 4.388,
+     "median_ms": 0.982,
+     "name": "bright"
+    },
+    {
+     "frames": 297,
+     "max_ms": 4.868,
+     "median_ms": 1.023,
+     "name": "soften"
+    },
+    {
+     "frames": 297,
+     "max_ms": 4.893,
+     "median_ms": 1.03,
+     "name": "bloom"
+    },
+    {
+     "frames": 297,
+     "max_ms": 5.233,
+     "median_ms": 1.017,
+     "name": "layers"
+    }
+   ],
+   "present": null,
+   "spans": [
+    {
+     "frames": 299,
+     "max_ms": 1.183,
+     "median_ms": 0.118,
+     "name": "step"
+    },
+    {
+     "frames": 299,
+     "max_ms": 0.103,
+     "median_ms": 0.0,
+     "name": "input"
+    },
+    {
+     "frames": 299,
+     "max_ms": 0.0,
+     "median_ms": 0.0,
+     "name": "stream"
+    },
+    {
+     "frames": 299,
+     "max_ms": 0.102,
+     "median_ms": 0.007,
+     "name": "ui"
+    }
+   ],
+   "to": 606
+  },
+  "profile.frame": {
+   "counters": [
+    {
+     "name": "lights.used",
+     "value": 18
+    },
+    {
+     "name": "quads",
+     "value": 62
+    },
+    {
+     "name": "instance_bytes",
+     "value": 2728
+    },
+    {
+     "name": "instance_buffer_bytes",
+     "value": 11264
+    },
+    {
+     "name": "meshes",
+     "value": 109
+    },
+    {
+     "name": "triangles.shadow",
+     "value": 11820
+    },
+    {
+     "name": "triangles",
+     "value": 23676
+    },
+    {
+     "name": "draw_calls",
+     "value": 81
+    },
+    {
+     "name": "gpu.texture_bytes",
+     "value": 2554804
+    },
+    {
+     "name": "gpu.buffer_bytes",
+     "value": 239824
+    },
+    {
+     "name": "gpu.target_bytes",
+     "value": 18985088
+    }
+   ],
+   "frame": 604,
+   "gpu": null,
+   "spans": [
+    {
+     "count": 2,
+     "max_ms": 0.073,
+     "name": "render.build",
+     "total_ms": 0.111
+    },
+    {
+     "count": 1,
+     "max_ms": 6.76,
+     "name": "sky.slice",
+     "total_ms": 6.76
+    },
+    {
+     "count": 1,
+     "max_ms": 0.0,
+     "name": "render.meshes",
+     "total_ms": 0.0
+    },
+    {
+     "count": 1,
+     "max_ms": 5.164,
+     "name": "gpu.submit",
+     "total_ms": 5.164
+    },
+    {
+     "count": 3,
+     "max_ms": 0.042,
+     "name": "profile.gpu",
+     "total_ms": 0.045
+    }
+   ],
+   "step": 900,
+   "total_ms": 24.951
+  },
+  "render.passes": {
+   "culled": [],
+   "declared": true,
+   "passes": [
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.000958,
+     "depth": null,
+     "draw_calls": 1,
+     "draws": "sky",
+     "gpu_ms": 0.123,
+     "into": "scene",
+     "name": "sky",
+     "pipeline": 0,
+     "read": []
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.004333,
+     "depth": 5,
+     "draw_calls": 24,
+     "draws": "distance",
+     "gpu_ms": 0.134,
+     "into": "ao_distance",
+     "name": "ao_seen",
+     "pipeline": 3,
+     "read": []
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.006459,
+     "depth": null,
+     "draw_calls": 1,
+     "effect": "ao",
+     "gpu_ms": 0.281,
+     "into": "ao_rough",
+     "name": "ao_occlude",
+     "pipeline": 4,
+     "read": [
+      "ao_distance"
+     ],
+     "strength": 0.800000011920929,
+     "threshold": 1.2000000476837158
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.004459,
+     "depth": null,
+     "draw_calls": 1,
+     "effect": "ao_blur",
+     "gpu_ms": 0.7,
+     "into": "ao",
+     "name": "ao_soften",
+     "pipeline": 5,
+     "read": [
+      "ao_rough",
+      "ao_distance"
+     ],
+     "strength": 0.800000011920929,
+     "threshold": 1.2000000476837158
+    },
+    {
+     "bars": false,
+     "clears": false,
+     "cpu_ms": 0.883999,
+     "depth": 0,
+     "draw_calls": 49,
+     "draws": "meshes",
+     "gpu_ms": 1.449,
+     "into": "scene",
+     "name": "meshes",
+     "pipeline": 10,
+     "read": [
+      "ao"
+     ]
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.011875,
+     "depth": null,
+     "draw_calls": 1,
+     "effect": "bright",
+     "gpu_ms": 1.516,
+     "into": "glow",
+     "name": "bright",
+     "pipeline": 11,
+     "read": [
+      "scene"
+     ],
+     "strength": 0.800000011920929,
+     "threshold": 0.800000011920929
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.004333,
+     "depth": null,
+     "draw_calls": 1,
+     "effect": "blur",
+     "gpu_ms": 1.584,
+     "into": "soft",
+     "name": "soften",
+     "pipeline": 12,
+     "read": [
+      "glow"
+     ],
+     "strength": 0.800000011920929,
+     "threshold": 0.800000011920929
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.0050409999999999995,
+     "depth": null,
+     "draw_calls": 1,
+     "effect": "add",
+     "gpu_ms": 1.582,
+     "into": "frame",
+     "name": "bloom",
+     "pipeline": 13,
+     "read": [
+      "scene",
+      "soft"
+     ],
+     "strength": 0.800000011920929,
+     "threshold": 0.800000011920929
+    },
+    {
+     "bars": true,
+     "clears": false,
+     "cpu_ms": 0.001375,
+     "depth": null,
+     "draw_calls": 2,
+     "draws": "layers",
+     "from": null,
+     "gpu_ms": 1.532,
+     "into": "frame",
+     "name": "layers",
+     "pipeline": 14,
+     "read": [],
+     "to": null
+    }
+   ],
+   "pipelines": [
+    {
+     "draws": "sky",
+     "format": "rgba8"
+    }
+   ],
+   "step": 900,
+   "targets": [
+    {
+     "format": "depth",
+     "name": "depth",
+     "shares": [],
+     "size": "frame",
+     "texture": 0
+    },
+    {
+     "format": "rgba8",
+     "name": "scene",
+     "shares": [],
+     "size": "frame",
+     "texture": 1
+    },
+    {
+     "format": "rgba8",
+     "name": "glow",
+     "shares": [],
+     "size": "frame/4",
+     "texture": 2
+    },
+    {
+     "format": "rgba8",
+     "name": "soft",
+     "shares": [],
+     "size": "frame/4",
+     "texture": 3
+    },
+    {
+     "format": "rgba8",
+     "name": "ao_distance",
+     "shares": [],
+     "size": "frame",
+     "texture": 4
+    },
+    {
+     "format": "depth",
+     "name": "ao_depth",
+     "shares": [],
+     "size": "frame",
+     "texture": 5
+    },
+    {
+     "format": "rgba8",
+     "name": "ao_rough",
+     "shares": [],
+     "size": "frame",
+     "texture": 6
+    },
+    {
+     "format": "rgba8",
+     "name": "ao",
+     "shares": [],
+     "size": "frame",
+     "texture": 7
+    }
+   ],
+   "textures": 8
+  },
+  "buckets": [
+   {
+    "from": 10,
+    "gpu": {
+     "frames": 6,
+     "max_ms": 2.135,
+     "median_ms": 1.636,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 28.661,
+    "median_ms": 13.147,
+    "missed": 0,
+    "present": null,
+    "to": 21
+   },
+   {
+    "from": 22,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.089,
+     "median_ms": 0.957,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 18.181,
+    "median_ms": 11.896,
+    "missed": 0,
+    "present": null,
+    "to": 36
+   },
+   {
+    "from": 37,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.935,
+     "median_ms": 1.138,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 13.868,
+    "median_ms": 1.311,
+    "missed": 0,
+    "present": null,
+    "to": 51
+   },
+   {
+    "from": 52,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.491,
+     "median_ms": 0.985,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 19.821,
+    "median_ms": 12.402,
+    "missed": 0,
+    "present": null,
+    "to": 66
+   },
+   {
+    "from": 67,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 3.112,
+     "median_ms": 1.306,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 64.684,
+    "median_ms": 15.509,
+    "missed": 0,
+    "present": null,
+    "to": 81
+   },
+   {
+    "from": 82,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.165,
+     "median_ms": 0.847,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 13.915,
+    "median_ms": 11.776,
+    "missed": 0,
+    "present": null,
+    "to": 96
+   },
+   {
+    "from": 97,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 3.986,
+     "median_ms": 2.229,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 17.6,
+    "median_ms": 1.466,
+    "missed": 0,
+    "present": null,
+    "to": 111
+   },
+   {
+    "from": 112,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.222,
+     "median_ms": 0.933,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 13.625,
+    "median_ms": 11.559,
+    "missed": 0,
+    "present": null,
+    "to": 126
+   },
+   {
+    "from": 127,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.097,
+     "median_ms": 0.784,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 11.817,
+    "median_ms": 0.999,
+    "missed": 0,
+    "present": null,
+    "to": 141
+   },
+   {
+    "from": 142,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.228,
+     "median_ms": 0.835,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 12.616,
+    "median_ms": 11.516,
+    "missed": 0,
+    "present": null,
+    "to": 156
+   },
+   {
+    "from": 157,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.33,
+     "median_ms": 0.799,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 12.829,
+    "median_ms": 1.035,
+    "missed": 0,
+    "present": null,
+    "to": 171
+   },
+   {
+    "from": 172,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.135,
+     "median_ms": 0.891,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 13.297,
+    "median_ms": 11.662,
+    "missed": 0,
+    "present": null,
+    "to": 186
+   },
+   {
+    "from": 187,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.585,
+     "median_ms": 0.932,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 12.272,
+    "median_ms": 1.014,
+    "missed": 0,
+    "present": null,
+    "to": 201
+   },
+   {
+    "from": 202,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.452,
+     "median_ms": 1.033,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 12.329,
+    "median_ms": 11.708,
+    "missed": 0,
+    "present": null,
+    "to": 216
+   },
+   {
+    "from": 217,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.024,
+     "median_ms": 0.974,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 12.02,
+    "median_ms": 1.014,
+    "missed": 0,
+    "present": null,
+    "to": 231
+   },
+   {
+    "from": 232,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.146,
+     "median_ms": 1.062,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 14.816,
+    "median_ms": 11.707,
+    "missed": 0,
+    "present": null,
+    "to": 246
+   },
+   {
+    "from": 247,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.578,
+     "median_ms": 1.482,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 19.926,
+    "median_ms": 1.11,
+    "missed": 0,
+    "present": null,
+    "to": 261
+   },
+   {
+    "from": 262,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 3.727,
+     "median_ms": 1.43,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 17.544,
+    "median_ms": 12.244,
+    "missed": 0,
+    "present": null,
+    "to": 276
+   },
+   {
+    "from": 277,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.616,
+     "median_ms": 1.287,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 27.097,
+    "median_ms": 1.937,
+    "missed": 0,
+    "present": null,
+    "to": 291
+   },
+   {
+    "from": 292,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.932,
+     "median_ms": 1.656,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 14.367,
+    "median_ms": 12.437,
+    "missed": 0,
+    "present": null,
+    "to": 306
+   },
+   {
+    "from": 307,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.659,
+     "median_ms": 1.43,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 13.458,
+    "median_ms": 1.051,
+    "missed": 0,
+    "present": null,
+    "to": 321
+   },
+   {
+    "from": 322,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 2.061,
+     "median_ms": 1.369,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 15.348,
+    "median_ms": 11.976,
+    "missed": 0,
+    "present": null,
+    "to": 336
+   },
+   {
+    "from": 337,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.912,
+     "median_ms": 1.208,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 12.999,
+    "median_ms": 1.061,
+    "missed": 0,
+    "present": null,
+    "to": 351
+   },
+   {
+    "from": 352,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 2.287,
+     "median_ms": 1.415,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 13.048,
+    "median_ms": 11.978,
+    "missed": 0,
+    "present": null,
+    "to": 366
+   },
+   {
+    "from": 367,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 5.595,
+     "median_ms": 2.429,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 16.651,
+    "median_ms": 0.971,
+    "missed": 0,
+    "present": null,
+    "to": 381
+   },
+   {
+    "from": 382,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 2.068,
+     "median_ms": 1.702,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 22.98,
+    "median_ms": 11.913,
+    "missed": 0,
+    "present": null,
+    "to": 396
+   },
+   {
+    "from": 397,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 2.774,
+     "median_ms": 2.068,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 18.502,
+    "median_ms": 1.0,
+    "missed": 0,
+    "present": null,
+    "to": 411
+   },
+   {
+    "from": 412,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 2.02,
+     "median_ms": 1.456,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 16.505,
+    "median_ms": 11.948,
+    "missed": 0,
+    "present": null,
+    "to": 426
+   },
+   {
+    "from": 427,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.793,
+     "median_ms": 1.193,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 13.153,
+    "median_ms": 1.094,
+    "missed": 0,
+    "present": null,
+    "to": 441
+   },
+   {
+    "from": 442,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 3.395,
+     "median_ms": 1.919,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 14.845,
+    "median_ms": 12.524,
+    "missed": 0,
+    "present": null,
+    "to": 456
+   },
+   {
+    "from": 457,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 2.999,
+     "median_ms": 2.534,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 14.853,
+    "median_ms": 1.064,
+    "missed": 0,
+    "present": null,
+    "to": 471
+   },
+   {
+    "from": 472,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 4.166,
+     "median_ms": 3.454,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 16.038,
+    "median_ms": 14.049,
+    "missed": 0,
+    "present": null,
+    "to": 486
+   },
+   {
+    "from": 487,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 4.7,
+     "median_ms": 2.394,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 16.004,
+    "median_ms": 1.267,
+    "missed": 0,
+    "present": null,
+    "to": 501
+   },
+   {
+    "from": 502,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.741,
+     "median_ms": 1.394,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 13.108,
+    "median_ms": 12.255,
+    "missed": 0,
+    "present": null,
+    "to": 516
+   },
+   {
+    "from": 517,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 2.118,
+     "median_ms": 1.406,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 17.537,
+    "median_ms": 1.169,
+    "missed": 0,
+    "present": null,
+    "to": 531
+   },
+   {
+    "from": 532,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 4.157,
+     "median_ms": 2.19,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 18.716,
+    "median_ms": 12.558,
+    "missed": 0,
+    "present": null,
+    "to": 546
+   },
+   {
+    "from": 547,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.824,
+     "median_ms": 1.622,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 12.616,
+    "median_ms": 0.98,
+    "missed": 0,
+    "present": null,
+    "to": 561
+   },
+   {
+    "from": 562,
+    "gpu": {
+     "frames": 8,
+     "max_ms": 1.935,
+     "median_ms": 1.614,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 17.405,
+    "median_ms": 12.076,
+    "missed": 0,
+    "present": null,
+    "to": 576
+   },
+   {
+    "from": 577,
+    "gpu": {
+     "frames": 7,
+     "max_ms": 1.797,
+     "median_ms": 1.562,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 16.764,
+    "median_ms": 3.225,
+    "missed": 0,
+    "present": null,
+    "to": 591
+   },
+   {
+    "from": 592,
+    "gpu": {
+     "frames": 5,
+     "max_ms": 2.309,
+     "median_ms": 1.941,
+     "name": "gpu"
+    },
+    "kept": 600,
+    "max_ms": 46.362,
+    "median_ms": 18.191,
+    "missed": 0,
+    "present": null,
+    "to": 606
+   }
+  ]
+ },
+ "r336": {
+  "profile.summary": "E0412: there is no command or method named \"profile.summary\". Run `frost protocol` for the commands; over MCP, call tools/list.",
+  "profile.spikes": "E0412: there is no command or method named \"profile.spikes\". Run `frost protocol` for the commands; over MCP, call tools/list.",
+  "profile.frames": {
+   "from": 4,
+   "kept": 600,
+   "max_ms": 177.938,
+   "median_ms": 11.83,
+   "spans": [
+    {
+     "frames": 299,
+     "max_ms": 4.914,
+     "median_ms": 0.138,
+     "name": "step"
+    },
+    {
+     "frames": 299,
+     "max_ms": 0.03,
+     "median_ms": 0.001,
+     "name": "input"
+    },
+    {
+     "frames": 299,
+     "max_ms": 0.072,
+     "median_ms": 0.0,
+     "name": "stream"
+    },
+    {
+     "frames": 299,
+     "max_ms": 0.163,
+     "median_ms": 0.008,
+     "name": "ui"
+    }
+   ],
+   "to": 603
+  },
+  "profile.frame": {
+   "counters": [
+    {
+     "name": "quads",
+     "value": 62
+    },
+    {
+     "name": "instance_bytes",
+     "value": 2728
+    },
+    {
+     "name": "instance_buffer_bytes",
+     "value": 11264
+    },
+    {
+     "name": "meshes",
+     "value": 109
+    },
+    {
+     "name": "draw_calls",
+     "value": 81
+    }
+   ],
+   "frame": 601,
+   "spans": [
+    {
+     "count": 2,
+     "max_ms": 0.115,
+     "name": "render.build",
+     "total_ms": 0.174
+    },
+    {
+     "count": 1,
+     "max_ms": 7.48,
+     "name": "sky.slice",
+     "total_ms": 7.48
+    },
+    {
+     "count": 1,
+     "max_ms": 0.0,
+     "name": "render.meshes",
+     "total_ms": 0.0
+    },
+    {
+     "count": 1,
+     "max_ms": 2.966,
+     "name": "gpu.submit",
+     "total_ms": 2.966
+    }
+   ],
+   "step": 900,
+   "total_ms": 21.021
+  },
+  "render.passes": {
+   "culled": [],
+   "declared": true,
+   "passes": [
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.0012920000000000002,
+     "depth": null,
+     "draw_calls": 1,
+     "draws": "sky",
+     "into": "scene",
+     "name": "sky",
+     "pipeline": 0,
+     "read": []
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.003792,
+     "depth": 5,
+     "draw_calls": 24,
+     "draws": "distance",
+     "into": "ao_distance",
+     "name": "ao_seen",
+     "pipeline": 3,
+     "read": []
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.005,
+     "depth": null,
+     "draw_calls": 1,
+     "effect": "ao",
+     "into": "ao_rough",
+     "name": "ao_occlude",
+     "pipeline": 4,
+     "read": [
+      "ao_distance"
+     ],
+     "strength": 0.800000011920929,
+     "threshold": 1.2000000476837158
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.003916,
+     "depth": null,
+     "draw_calls": 1,
+     "effect": "ao_blur",
+     "into": "ao",
+     "name": "ao_soften",
+     "pipeline": 5,
+     "read": [
+      "ao_rough",
+      "ao_distance"
+     ],
+     "strength": 0.800000011920929,
+     "threshold": 1.2000000476837158
+    },
+    {
+     "bars": false,
+     "clears": false,
+     "cpu_ms": 0.7977080000000001,
+     "depth": 0,
+     "draw_calls": 49,
+     "draws": "meshes",
+     "into": "scene",
+     "name": "meshes",
+     "pipeline": 10,
+     "read": [
+      "ao"
+     ]
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.009458,
+     "depth": null,
+     "draw_calls": 1,
+     "effect": "bright",
+     "into": "glow",
+     "name": "bright",
+     "pipeline": 11,
+     "read": [
+      "scene"
+     ],
+     "strength": 0.800000011920929,
+     "threshold": 0.800000011920929
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.004125,
+     "depth": null,
+     "draw_calls": 1,
+     "effect": "blur",
+     "into": "soft",
+     "name": "soften",
+     "pipeline": 12,
+     "read": [
+      "glow"
+     ],
+     "strength": 0.800000011920929,
+     "threshold": 0.800000011920929
+    },
+    {
+     "bars": false,
+     "clears": true,
+     "cpu_ms": 0.004042,
+     "depth": null,
+     "draw_calls": 1,
+     "effect": "add",
+     "into": "frame",
+     "name": "bloom",
+     "pipeline": 13,
+     "read": [
+      "scene",
+      "soft"
+     ],
+     "strength": 0.800000011920929,
+     "threshold": 0.800000011920929
+    },
+    {
+     "bars": true,
+     "clears": false,
+     "cpu_ms": 0.001291,
+     "depth": null,
+     "draw_calls": 2,
+     "draws": "layers",
+     "from": null,
+     "into": "frame",
+     "name": "layers",
+     "pipeline": 14,
+     "read": [],
+     "to": null
+    }
+   ],
+   "pipelines": [
+    {
+     "draws": "sky",
+     "format": "rgba8"
+    }
+   ],
+   "step": 900,
+   "targets": [
+    {
+     "format": "depth",
+     "name": "depth",
+     "shares": [],
+     "size": "frame",
+     "texture": 0
+    },
+    {
+     "format": "rgba8",
+     "name": "scene",
+     "shares": [],
+     "size": "frame",
+     "texture": 1
+    },
+    {
+     "format": "rgba8",
+     "name": "glow",
+     "shares": [],
+     "size": "frame/4",
+     "texture": 2
+    },
+    {
+     "format": "rgba8",
+     "name": "soft",
+     "shares": [],
+     "size": "frame/4",
+     "texture": 3
+    },
+    {
+     "format": "rgba8",
+     "name": "ao_distance",
+     "shares": [],
+     "size": "frame",
+     "texture": 4
+    },
+    {
+     "format": "depth",
+     "name": "ao_depth",
+     "shares": [],
+     "size": "frame",
+     "texture": 5
+    },
+    {
+     "format": "rgba8",
+     "name": "ao_rough",
+     "shares": [],
+     "size": "frame",
+     "texture": 6
+    },
+    {
+     "format": "rgba8",
+     "name": "ao",
+     "shares": [],
+     "size": "frame",
+     "texture": 7
+    }
+   ],
+   "textures": 8
+  }
+ }
+}

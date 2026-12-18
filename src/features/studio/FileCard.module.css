@@ -1,0 +1,93 @@
+/* The card about a file of the game (renamed, looked up, removed): the name card's, wider, with
+   the places the engine names as rows in the code face. */
+.wide {
+  width: 480px;
+}
+
+.wide:focus {
+  outline: 0;
+}
+
+/* What a list is of: "Writes the new name in 2 places". */
+.sub {
+  margin: 10px 14px 4px;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.rows {
+  max-height: 176px;
+  margin: 0 14px;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--ln);
+  border-radius: 5px;
+  background: var(--s1);
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+  width: 100%;
+  min-height: 22px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 11px/16px var(--mn);
+  text-align: left;
+}
+
+button.row {
+  cursor: pointer;
+}
+
+button.row:hover,
+button.row:focus-visible {
+  outline: 0;
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.place {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* As it was, quiet; the arrow; as it is now. */
+.was {
+  color: var(--ink3);
+}
+
+.arrow {
+  padding: 0 6px;
+  color: var(--ink4);
+}
+
+/* Why a place is left: the engine's words, after its line. */
+.why {
+  grid-column: 2;
+  padding-bottom: 3px;
+  color: var(--amb);
+  font: 400 11px/15px var(--ui);
+}
+
+/* Over the lines that may load the file: what they are, in the caution's colour. */
+.maybe {
+  margin: var(--space-2) 14px var(--space-1);
+  color: var(--amb);
+  font: 400 11.5px/16px var(--ui);
+}

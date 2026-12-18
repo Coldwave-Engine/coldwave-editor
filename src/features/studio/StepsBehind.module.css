@@ -1,0 +1,154 @@
+/*
+ * Why the game is behind (StepsBehind.tsx), as rest frame 10 draws it in the dock's panel: the
+ * head, "Where a median step goes" with its stack and a row a part, and at the right the worst
+ * steps and each script's share. The panel's head, columns and close are the Profiler's.
+ */
+
+/* The median step, in the code face; in amber while it is over the 16.7 a step has. */
+.num {
+  font-family: var(--mn);
+}
+.num[data-over] {
+  color: var(--amb);
+}
+
+.title {
+  margin-bottom: 4px;
+  color: var(--ink3);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* The median step's parts on one bar the panel's width, the 16.7 ms a step has marked in amber. */
+.stack {
+  position: relative;
+  height: 10px;
+  margin: 2px 74px 12px 120px;
+  border-radius: 2px;
+  background: var(--s2);
+}
+.stack b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--ink3);
+}
+.stack u {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: var(--amb);
+}
+.stack u span {
+  position: absolute;
+  top: 14px;
+  left: -22px;
+  color: var(--amb);
+  font: 400 10.5px/12px var(--mn);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* A part: its name, its bar on a track, its median. */
+.row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 64px;
+  align-items: center;
+  column-gap: 10px;
+  height: 18px;
+  color: var(--ink2);
+  font: 400 11px/16px var(--mn);
+  white-space: nowrap;
+}
+.row > span:first-child {
+  overflow: hidden;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+}
+.row > i {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--s2);
+}
+.row > i > b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 1px;
+  background: var(--ink3);
+}
+.row > span:last-child {
+  color: var(--ink);
+  text-align: right;
+}
+.row[data-top] > span:last-child {
+  color: var(--amb);
+}
+
+.note {
+  margin: 1px 0 0;
+  color: var(--ink2);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+.over {
+  color: var(--amb);
+}
+.after {
+  margin: 1px 0 0;
+  color: var(--ink3);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.rightTitle {
+  margin: 0 0 3px 6px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+/* A worst step: its number, its time and where most of it went; a press goes to it on the rail. */
+.worst {
+  display: grid;
+  grid-template-columns: 44px 62px minmax(0, 1fr);
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  font: 400 11px/16px var(--mn);
+  text-align: left;
+  white-space: nowrap;
+  cursor: default;
+}
+.worst:hover {
+  background: var(--s2);
+}
+.worst > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.worst > span[data-over] {
+  color: var(--amb);
+}
+.worst > span:last-child {
+  color: var(--ink3);
+}
+
+.shareTitle {
+  margin: 6px 0 1px 6px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+.shares {
+  margin-left: 6px;
+  color: var(--ink2);
+  font: 400 10.5px/16px var(--mn);
+}

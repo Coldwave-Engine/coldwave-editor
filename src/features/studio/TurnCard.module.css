@@ -1,0 +1,92 @@
+/* What came of an agent's turn: agents frame 5's card (.vxa-made), frame 2's line (.vxa-end). */
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 2px 0 0 24px;
+  padding: 8px 10px 8px 8px;
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s2);
+  white-space: nowrap;
+}
+
+.moment {
+  flex: none;
+  width: 96px;
+  height: 54px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--pit);
+  image-rendering: pixelated;
+}
+
+.words {
+  min-width: 0;
+}
+.words b {
+  display: block;
+  color: var(--ink);
+  font: 600 13px/18px var(--ui);
+}
+.words > span {
+  color: var(--ink3);
+}
+
+.ends {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin-left: auto;
+  color: var(--ink3);
+  font-size: 12px;
+}
+
+/* The one step of Undo for the turn: words with their key, pressed like a button. */
+.undo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.undo:hover {
+  color: var(--ink2);
+}
+.undo:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 2px;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 20px;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+.line > svg {
+  flex: none;
+}
+/* The words whole; the counts after them, cut at the column's edge where it is narrow. */
+.line b {
+  flex: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+.line > span {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  font-size: 10.5px;
+}
+
+/* The last row of the conversation alone (agents frame 5): the stream's own room under it (but 1) is
+   taken back, so the trial bar stands 13 under the card as the frame's does. */
+.end {
+  margin-bottom: calc(1px - var(--space-3));
+}

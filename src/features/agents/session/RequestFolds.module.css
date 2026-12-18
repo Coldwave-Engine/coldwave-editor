@@ -1,0 +1,54 @@
+/* A finished request, or the older ones together: one quiet line that opens. */
+.request {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1-5);
+  min-height: var(--h-row);
+  padding: 0 calc(var(--space-2) / 2);
+  color: var(--fg-muted);
+  font-size: var(--agent-fs-small, var(--fs-small));
+  line-height: var(--h-row);
+  list-style: none;
+  cursor: default;
+}
+.line::-webkit-details-marker {
+  display: none;
+}
+.line:hover {
+  color: var(--fg);
+}
+.line:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.chevron {
+  flex: none;
+  align-self: center;
+  transition: transform 120ms ease;
+}
+.request[open] > .line > .chevron {
+  transform: rotate(90deg);
+}
+.title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note {
+  flex: none;
+  color: var(--fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.note::before {
+  content: "\00b7\00a0";
+}
+.body {
+  min-width: 0;
+}

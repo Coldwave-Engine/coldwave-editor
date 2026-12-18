@@ -1,0 +1,4057 @@
+{
+  "$comment": "Answers of the engine's profiler, recorded by scripts/record_profile_r401.py over stdio (frost serve, FROST_CACHE=off): 240 steps, a picture drawn every 4th, on copies of the first-2d and lamp-3d fixtures. Times are this machine's at the time.",
+  "engine": "frost 0.0.1 r401 (commit feeea4b8e690, source c459b671530b394b) +csharp +dotnet",
+  "flat": {
+    "profile.frame (none yet)": {
+      "counters": [],
+      "frame": 0,
+      "next": [
+        {
+          "args": {},
+          "tool": "frame_capture",
+          "why": "Draw a frame before asking for its costs."
+        }
+      ],
+      "spans": [],
+      "step": null,
+      "total_ms": 0.0,
+      "why": "no frame has ended yet: nothing has been asked or played"
+    },
+    "game.info": {
+      "actions": [
+        "move_x",
+        "jump"
+      ],
+      "background": 1382172,
+      "checksum": "411e845a2f5ccf9c",
+      "cooked": {
+        "cached": 0,
+        "fresh": 0,
+        "ms": 15,
+        "why": null
+      },
+      "csharp": null,
+      "failed_step": null,
+      "filter": "nearest",
+      "height": 540,
+      "players": 1,
+      "poses": [],
+      "project": "/tmp/profile-r401-g_3ysibd/first-2d/game.toml",
+      "scene": "demo.toml",
+      "scenes": [
+        "demo.toml"
+      ],
+      "scripts": [
+        "demo.luau"
+      ],
+      "seed": 0,
+      "step": 240,
+      "stopped": null,
+      "taken_in": [],
+      "title": null,
+      "tuning": [],
+      "warnings": [
+        "W0314 demo.luau:30: `input.get(player, \"action\")` is now `input.get(\"action\", player)`. The old name works for one more release; write `input.get(\"action\", player)`. See `frost reference`.",
+        "W0314 demo.luau:26: `input.held(player, \"action\")` is now `input.held(\"action\", player)`. The old name works for one more release; write `input.held(\"action\", player)`. See `frost reference`."
+      ],
+      "whole": true,
+      "width": 960
+    },
+    "profile.frame": {
+      "counters": [
+        {
+          "name": "quads",
+          "value": 8
+        },
+        {
+          "name": "instance_bytes",
+          "value": 352
+        },
+        {
+          "name": "instance_buffer_bytes",
+          "value": 11264
+        },
+        {
+          "name": "draw_calls",
+          "value": 1
+        },
+        {
+          "name": "gpu.texture_bytes",
+          "value": 20740
+        },
+        {
+          "name": "gpu.buffer_bytes",
+          "value": 16400
+        },
+        {
+          "name": "gpu.target_bytes",
+          "value": 2073600
+        }
+      ],
+      "frame": 305,
+      "gpu": null,
+      "next": [],
+      "spans": [
+        {
+          "count": 1,
+          "max_ms": 0.0,
+          "name": "render.ready",
+          "total_ms": 0.0
+        },
+        {
+          "count": 1,
+          "max_ms": 0.109,
+          "name": "render.frame",
+          "total_ms": 0.109
+        },
+        {
+          "count": 1,
+          "max_ms": 0.003,
+          "name": "render.prepare",
+          "total_ms": 0.003
+        },
+        {
+          "count": 1,
+          "max_ms": 0.003,
+          "name": "render.build",
+          "total_ms": 0.003
+        },
+        {
+          "count": 1,
+          "max_ms": 0.0,
+          "name": "render.parents",
+          "total_ms": 0.0
+        },
+        {
+          "count": 1,
+          "max_ms": 0.0,
+          "name": "render.meshes",
+          "total_ms": 0.0
+        },
+        {
+          "count": 1,
+          "max_ms": 0.0,
+          "name": "render.solid",
+          "total_ms": 0.0
+        },
+        {
+          "count": 1,
+          "max_ms": 0.105,
+          "name": "render.finish",
+          "total_ms": 0.105
+        },
+        {
+          "count": 1,
+          "max_ms": 0.104,
+          "name": "gpu.submit",
+          "total_ms": 0.104
+        },
+        {
+          "count": 3,
+          "max_ms": 0.001,
+          "name": "profile.gpu",
+          "total_ms": 0.002
+        }
+      ],
+      "step": 240,
+      "total_ms": 1.439,
+      "why": null
+    },
+    "profile.steps": {
+      "buckets": null,
+      "from": 121,
+      "kept": {
+        "bytes": 1966336,
+        "bytes_per_hour": 3456000,
+        "bytes_per_span": 57600,
+        "spans": 3600,
+        "steps": 216000
+      },
+      "load": {
+        "average": 18.93,
+        "cores": 14
+      },
+      "next": [],
+      "note": "The machine is busy (load 18.9 on 14 processors): a slow step may be the machine's, not the game's. Its work is the same in every run: game.seek to the step before and profile.frame {step} times it again, or profile.ab compares on the same steps.",
+      "step": 240,
+      "steps": [
+        {
+          "ms": 0.017,
+          "replayed": false,
+          "step": 121
+        },
+        {
+          "ms": 0.017,
+          "replayed": false,
+          "step": 122
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 123
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 124
+        },
+        {
+          "ms": 0.023,
+          "replayed": false,
+          "step": 125
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 126
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 127
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 128
+        },
+        {
+          "ms": 0.02,
+          "replayed": false,
+          "step": 129
+        },
+        {
+          "ms": 0.014,
+          "replayed": false,
+          "step": 130
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 131
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 132
+        },
+        {
+          "ms": 0.02,
+          "replayed": false,
+          "step": 133
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 134
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 135
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 136
+        },
+        {
+          "ms": 0.022,
+          "replayed": false,
+          "step": 137
+        },
+        {
+          "ms": 0.014,
+          "replayed": false,
+          "step": 138
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 139
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 140
+        },
+        {
+          "ms": 0.02,
+          "replayed": false,
+          "step": 141
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 142
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 143
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 144
+        },
+        {
+          "ms": 0.022,
+          "replayed": false,
+          "step": 145
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 146
+        },
+        {
+          "ms": 0.038,
+          "replayed": false,
+          "step": 147
+        },
+        {
+          "ms": 0.015,
+          "replayed": false,
+          "step": 148
+        },
+        {
+          "ms": 0.038,
+          "replayed": false,
+          "step": 149
+        },
+        {
+          "ms": 0.014,
+          "replayed": false,
+          "step": 150
+        },
+        {
+          "ms": 0.021,
+          "replayed": false,
+          "step": 151
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 152
+        },
+        {
+          "ms": 0.034,
+          "replayed": false,
+          "step": 153
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 154
+        },
+        {
+          "ms": 0.015,
+          "replayed": false,
+          "step": 155
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 156
+        },
+        {
+          "ms": 0.018,
+          "replayed": false,
+          "step": 157
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 158
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 159
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 160
+        },
+        {
+          "ms": 0.021,
+          "replayed": false,
+          "step": 161
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 162
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 163
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 164
+        },
+        {
+          "ms": 0.026,
+          "replayed": false,
+          "step": 165
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 166
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 167
+        },
+        {
+          "ms": 0.016,
+          "replayed": false,
+          "step": 168
+        },
+        {
+          "ms": 0.021,
+          "replayed": false,
+          "step": 169
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 170
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 171
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 172
+        },
+        {
+          "ms": 0.021,
+          "replayed": false,
+          "step": 173
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 174
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 175
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 176
+        },
+        {
+          "ms": 0.018,
+          "replayed": false,
+          "step": 177
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 178
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 179
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 180
+        },
+        {
+          "ms": 0.018,
+          "replayed": false,
+          "step": 181
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 182
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 183
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 184
+        },
+        {
+          "ms": 0.015,
+          "replayed": false,
+          "step": 185
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 186
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 187
+        },
+        {
+          "ms": 0.009,
+          "replayed": false,
+          "step": 188
+        },
+        {
+          "ms": 0.037,
+          "replayed": false,
+          "step": 189
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 190
+        },
+        {
+          "ms": 0.014,
+          "replayed": false,
+          "step": 191
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 192
+        },
+        {
+          "ms": 0.014,
+          "replayed": false,
+          "step": 193
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 194
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 195
+        },
+        {
+          "ms": 0.009,
+          "replayed": false,
+          "step": 196
+        },
+        {
+          "ms": 0.023,
+          "replayed": false,
+          "step": 197
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 198
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 199
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 200
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 201
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 202
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 203
+        },
+        {
+          "ms": 0.009,
+          "replayed": false,
+          "step": 204
+        },
+        {
+          "ms": 0.018,
+          "replayed": false,
+          "step": 205
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 206
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 207
+        },
+        {
+          "ms": 0.015,
+          "replayed": false,
+          "step": 208
+        },
+        {
+          "ms": 0.02,
+          "replayed": false,
+          "step": 209
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 210
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 211
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 212
+        },
+        {
+          "ms": 0.015,
+          "replayed": false,
+          "step": 213
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 214
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 215
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 216
+        },
+        {
+          "ms": 0.018,
+          "replayed": false,
+          "step": 217
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 218
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 219
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 220
+        },
+        {
+          "ms": 0.017,
+          "replayed": false,
+          "step": 221
+        },
+        {
+          "ms": 0.017,
+          "replayed": false,
+          "step": 222
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 223
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 224
+        },
+        {
+          "ms": 0.018,
+          "replayed": false,
+          "step": 225
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 226
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 227
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 228
+        },
+        {
+          "ms": 0.033,
+          "replayed": false,
+          "step": 229
+        },
+        {
+          "ms": 0.04,
+          "replayed": false,
+          "step": 230
+        },
+        {
+          "ms": 0.019,
+          "replayed": false,
+          "step": 231
+        },
+        {
+          "ms": 0.02,
+          "replayed": false,
+          "step": 232
+        },
+        {
+          "ms": 0.028,
+          "replayed": false,
+          "step": 233
+        },
+        {
+          "ms": 0.024,
+          "replayed": false,
+          "step": 234
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 235
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 236
+        },
+        {
+          "ms": 0.02,
+          "replayed": false,
+          "step": 237
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 238
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 239
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 240
+        }
+      ],
+      "to": 240,
+      "totals": null,
+      "worst": [
+        {
+          "counters": {
+            "script_work": 88,
+            "script_work demo.luau": 88
+          },
+          "ms": 0.04,
+          "replayed": false,
+          "spans": [
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.04,
+              "name": "step",
+              "parent": null
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "input",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "stream",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "ui",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "physics",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.033,
+              "name": "scripts",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.028,
+              "name": "script demo.luau",
+              "parent": 5
+            },
+            {
+              "at": "demo.luau:68",
+              "count": 1,
+              "ms": 0.028,
+              "name": "step()",
+              "parent": 6
+            },
+            {
+              "at": "demo.luau:69",
+              "count": 1,
+              "ms": 0.003,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": "demo.luau:36",
+              "count": 1,
+              "ms": 0.0,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": "demo.luau:58",
+              "count": 1,
+              "ms": 0.0,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.002,
+              "name": "animation",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "layout",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "events",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "sound",
+              "parent": null
+            }
+          ],
+          "step": 230,
+          "stopped": false
+        },
+        {
+          "counters": {
+            "script_work": 88,
+            "script_work demo.luau": 88
+          },
+          "ms": 0.038,
+          "replayed": false,
+          "spans": [
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.038,
+              "name": "step",
+              "parent": null
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "input",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "stream",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "ui",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "physics",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.033,
+              "name": "scripts",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.03,
+              "name": "script demo.luau",
+              "parent": 5
+            },
+            {
+              "at": "demo.luau:68",
+              "count": 1,
+              "ms": 0.03,
+              "name": "step()",
+              "parent": 6
+            },
+            {
+              "at": "demo.luau:69",
+              "count": 1,
+              "ms": 0.002,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": "demo.luau:36",
+              "count": 1,
+              "ms": 0.007,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": "demo.luau:58",
+              "count": 1,
+              "ms": 0.001,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "animation",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "layout",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "events",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "sound",
+              "parent": null
+            }
+          ],
+          "step": 149,
+          "stopped": false
+        },
+        {
+          "counters": {
+            "script_work": 88,
+            "script_work demo.luau": 88
+          },
+          "ms": 0.038,
+          "replayed": false,
+          "spans": [
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.038,
+              "name": "step",
+              "parent": null
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "input",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "stream",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "ui",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "physics",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.032,
+              "name": "scripts",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.028,
+              "name": "script demo.luau",
+              "parent": 5
+            },
+            {
+              "at": "demo.luau:68",
+              "count": 1,
+              "ms": 0.028,
+              "name": "step()",
+              "parent": 6
+            },
+            {
+              "at": "demo.luau:69",
+              "count": 1,
+              "ms": 0.002,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": "demo.luau:36",
+              "count": 1,
+              "ms": 0.004,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": "demo.luau:58",
+              "count": 1,
+              "ms": 0.0,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "animation",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "layout",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "events",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "sound",
+              "parent": null
+            }
+          ],
+          "step": 147,
+          "stopped": false
+        },
+        {
+          "counters": {
+            "script_work": 88,
+            "script_work demo.luau": 88
+          },
+          "ms": 0.037,
+          "replayed": false,
+          "spans": [
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.037,
+              "name": "step",
+              "parent": null
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "input",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "stream",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "ui",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "physics",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.031,
+              "name": "scripts",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.026,
+              "name": "script demo.luau",
+              "parent": 5
+            },
+            {
+              "at": "demo.luau:68",
+              "count": 1,
+              "ms": 0.026,
+              "name": "step()",
+              "parent": 6
+            },
+            {
+              "at": "demo.luau:69",
+              "count": 1,
+              "ms": 0.002,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": "demo.luau:36",
+              "count": 1,
+              "ms": 0.0,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": "demo.luau:58",
+              "count": 1,
+              "ms": 0.0,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "animation",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "layout",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "events",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "sound",
+              "parent": null
+            }
+          ],
+          "step": 189,
+          "stopped": false
+        },
+        {
+          "counters": {
+            "script_work": 88,
+            "script_work demo.luau": 88
+          },
+          "ms": 0.034,
+          "replayed": false,
+          "spans": [
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.034,
+              "name": "step",
+              "parent": null
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "input",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "stream",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "ui",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "physics",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.028,
+              "name": "scripts",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.024,
+              "name": "script demo.luau",
+              "parent": 5
+            },
+            {
+              "at": "demo.luau:68",
+              "count": 1,
+              "ms": 0.024,
+              "name": "step()",
+              "parent": 6
+            },
+            {
+              "at": "demo.luau:69",
+              "count": 1,
+              "ms": 0.002,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": "demo.luau:36",
+              "count": 1,
+              "ms": 0.001,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": "demo.luau:58",
+              "count": 1,
+              "ms": 0.0,
+              "name": "each",
+              "parent": 7
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "animation",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "layout",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "events",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "sound",
+              "parent": null
+            }
+          ],
+          "step": 153,
+          "stopped": false
+        }
+      ]
+    },
+    "profile.frames": {
+      "from": 1,
+      "gpu": {
+        "frames": 62,
+        "max_ms": 0.099,
+        "median_ms": 0.036,
+        "name": "gpu"
+      },
+      "kept": 600,
+      "max_ms": 22.592,
+      "median_ms": 0.047,
+      "missed": 0,
+      "next": [],
+      "passes": [
+        {
+          "frames": 62,
+          "max_ms": 0.099,
+          "median_ms": 0.036,
+          "name": "layers"
+        }
+      ],
+      "present": null,
+      "spans": [
+        {
+          "frames": 240,
+          "max_ms": 0.932,
+          "median_ms": 0.012,
+          "name": "step"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "input"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "stream"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "ui"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.01,
+          "median_ms": 0.0,
+          "name": "physics"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.903,
+          "median_ms": 0.011,
+          "name": "scripts"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.896,
+          "median_ms": 0.01,
+          "name": "script demo.luau"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.896,
+          "median_ms": 0.01,
+          "name": "step()"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.01,
+          "median_ms": 0.001,
+          "name": "each"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.003,
+          "median_ms": 0.0,
+          "name": "animation"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "layout"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.002,
+          "median_ms": 0.0,
+          "name": "events"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.009,
+          "median_ms": 0.0,
+          "name": "sound"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "render.ready"
+        },
+        {
+          "frames": 64,
+          "max_ms": 1.406,
+          "median_ms": 0.104,
+          "name": "render.frame"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.425,
+          "median_ms": 0.003,
+          "name": "render.prepare"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.347,
+          "median_ms": 0.003,
+          "name": "render.build"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.174,
+          "median_ms": 0.0,
+          "name": "render.parents"
+        },
+        {
+          "frames": 1,
+          "max_ms": 0.077,
+          "median_ms": 0.077,
+          "name": "render.upload"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "render.meshes"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "render.solid"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.979,
+          "median_ms": 0.1,
+          "name": "render.finish"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.979,
+          "median_ms": 0.1,
+          "name": "gpu.submit"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.025,
+          "median_ms": 0.002,
+          "name": "profile.gpu"
+        }
+      ],
+      "to": 308
+    },
+    "profile.summary": {
+      "bound": "cpu",
+      "counters": {
+        "draw_calls": 1,
+        "levels": {
+          "gpu.buffer_bytes": 16400,
+          "gpu.target_bytes": 2073600,
+          "gpu.texture_bytes": 20740
+        },
+        "script_work": 88,
+        "triangles": 0
+      },
+      "frame": {
+        "cpu_ms": 0.047,
+        "gpu_ms": 0.036,
+        "max_ms": 22.592,
+        "median_ms": 0.047,
+        "missed": 0,
+        "p99_ms": 2.145,
+        "period_ms": 16.666,
+        "present_ms": null
+      },
+      "frames": 309,
+      "from": 1,
+      "gpu_unavailable": null,
+      "load": {
+        "average": 18.93,
+        "cores": 14
+      },
+      "next": [],
+      "spikes": 0,
+      "text": "Frames 1\u2013309 (309): median 0.05 ms, p99 2.15 ms, worst 22.6 ms. CPU-bound: the processor takes 0.05 ms of the median frame, the graphics card 0.04 ms. The largest costs a frame: layers 0.04 ms (77%, gpu), gpu.submit 0.02 ms (48%, cpu), step() 0.01 ms at demo.luau:68 (23%, cpu), render.parents 0.00 ms (3%, cpu). A median frame drawn: 1 draw calls, 0 triangles; a median step: 88 script work. The machine is busy (load 18.9 on 14 processors): a slow step may be the machine's, not the game's. Its work is the same in every run: game.seek to the step before and profile.frame {step} times it again, or profile.ab compares on the same steps.",
+      "to": 309,
+      "top": [
+        {
+          "at": null,
+          "kind": "gpu",
+          "ms": 0.036,
+          "name": "layers",
+          "share": 0.771
+        },
+        {
+          "at": null,
+          "kind": "cpu",
+          "ms": 0.022,
+          "name": "gpu.submit",
+          "share": 0.481
+        },
+        {
+          "at": "demo.luau:68",
+          "kind": "cpu",
+          "ms": 0.01,
+          "name": "step()",
+          "share": 0.229
+        },
+        {
+          "at": null,
+          "kind": "cpu",
+          "ms": 0.001,
+          "name": "render.parents",
+          "share": 0.025
+        },
+        {
+          "at": null,
+          "kind": "cpu",
+          "ms": 0.001,
+          "name": "render.build",
+          "share": 0.022
+        },
+        {
+          "at": null,
+          "kind": "cpu",
+          "ms": 0.0,
+          "name": "scripts",
+          "share": 0.021
+        },
+        {
+          "at": "demo.luau:69",
+          "kind": "cpu",
+          "ms": 0.0,
+          "name": "each",
+          "share": 0.016
+        },
+        {
+          "at": null,
+          "kind": "cpu",
+          "ms": 0.0,
+          "name": "profile.gpu",
+          "share": 0.014
+        }
+      ]
+    },
+    "profile.spikes": {
+      "count": 0,
+      "latest": 0,
+      "load": {
+        "average": 18.93,
+        "cores": 14
+      },
+      "rule": {
+        "budget_ms": null,
+        "held_to_ms": 25.0,
+        "ratio": 2.0
+      },
+      "spikes": [],
+      "text": "No spike since frame 0."
+    },
+    "render.passes": {
+      "culled": [],
+      "declared": false,
+      "passes": [
+        {
+          "bars": true,
+          "clears": true,
+          "cpu_ms": 0.004125,
+          "depth": null,
+          "draw_calls": 1,
+          "draws": "layers",
+          "from": null,
+          "gpu_ms": 0.035,
+          "into": "frame",
+          "name": "layers",
+          "pipeline": 0,
+          "read": [],
+          "to": null
+        }
+      ],
+      "pipelines": [
+        {
+          "draws": "quads",
+          "format": "rgba8"
+        },
+        {
+          "draws": "shapes",
+          "format": "rgba8"
+        }
+      ],
+      "step": 240,
+      "targets": [],
+      "textures": 0
+    },
+    "profile.frame {step: 230}": {
+      "counters": {
+        "script_work": 88,
+        "script_work demo.luau": 88
+      },
+      "ms": 0.04,
+      "next": [],
+      "note": null,
+      "recorded": true,
+      "replayed": false,
+      "spans": [
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.04,
+          "name": "step",
+          "parent": null
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "input",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "stream",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "ui",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.001,
+          "name": "physics",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.033,
+          "name": "scripts",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.028,
+          "name": "script demo.luau",
+          "parent": 5
+        },
+        {
+          "at": "demo.luau:68",
+          "count": 1,
+          "ms": 0.028,
+          "name": "step()",
+          "parent": 6
+        },
+        {
+          "at": "demo.luau:69",
+          "count": 1,
+          "ms": 0.003,
+          "name": "each",
+          "parent": 7
+        },
+        {
+          "at": "demo.luau:36",
+          "count": 1,
+          "ms": 0.0,
+          "name": "each",
+          "parent": 7
+        },
+        {
+          "at": "demo.luau:58",
+          "count": 1,
+          "ms": 0.0,
+          "name": "each",
+          "parent": 7
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.002,
+          "name": "animation",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "layout",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.001,
+          "name": "events",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "sound",
+          "parent": null
+        }
+      ],
+      "step": 230,
+      "stopped": false,
+      "why": null
+    },
+    "profile.frame {step: 240}": {
+      "counters": {
+        "draw_calls": 1,
+        "instance_buffer_bytes": 11264,
+        "instance_bytes": 352,
+        "quads": 8,
+        "script_work": 88,
+        "script_work demo.luau": 88
+      },
+      "ms": 0.012,
+      "next": [],
+      "note": null,
+      "recorded": true,
+      "replayed": false,
+      "spans": [
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.012,
+          "name": "step",
+          "parent": null
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "input",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "stream",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "ui",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "physics",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.011,
+          "name": "scripts",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.01,
+          "name": "script demo.luau",
+          "parent": 5
+        },
+        {
+          "at": "demo.luau:68",
+          "count": 1,
+          "ms": 0.01,
+          "name": "step()",
+          "parent": 6
+        },
+        {
+          "at": "demo.luau:69",
+          "count": 1,
+          "ms": 0.0,
+          "name": "each",
+          "parent": 7
+        },
+        {
+          "at": "demo.luau:36",
+          "count": 1,
+          "ms": 0.0,
+          "name": "each",
+          "parent": 7
+        },
+        {
+          "at": "demo.luau:58",
+          "count": 1,
+          "ms": 0.002,
+          "name": "each",
+          "parent": 7
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "animation",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "layout",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "events",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "sound",
+          "parent": null
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.ready",
+          "parent": null
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.109,
+          "name": "render.frame",
+          "parent": null
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.003,
+          "name": "render.prepare",
+          "parent": 16
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.003,
+          "name": "render.build",
+          "parent": 17
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.parents",
+          "parent": 18
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.meshes",
+          "parent": 17
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.solid",
+          "parent": 16
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.105,
+          "name": "render.finish",
+          "parent": 16
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.104,
+          "name": "gpu.submit",
+          "parent": 22
+        },
+        {
+          "at": null,
+          "count": 3,
+          "ms": 0.002,
+          "name": "profile.gpu",
+          "parent": 23
+        }
+      ],
+      "step": 240,
+      "stopped": false,
+      "why": null
+    }
+  },
+  "depth": {
+    "profile.frame (none yet)": {
+      "counters": [],
+      "frame": 0,
+      "next": [
+        {
+          "args": {},
+          "tool": "frame_capture",
+          "why": "Draw a frame before asking for its costs."
+        }
+      ],
+      "spans": [],
+      "step": null,
+      "total_ms": 0.0,
+      "why": "no frame has ended yet: nothing has been asked or played"
+    },
+    "game.info": {
+      "actions": [],
+      "background": 1382172,
+      "checksum": "5bf8801466283645",
+      "cooked": {
+        "cached": 0,
+        "fresh": 1,
+        "ms": 2,
+        "why": "off"
+      },
+      "csharp": null,
+      "failed_step": null,
+      "filter": "nearest",
+      "height": 540,
+      "players": 1,
+      "poses": [],
+      "project": "/tmp/profile-r401-g_3ysibd/lamp-3d/game.toml",
+      "scene": "night.toml",
+      "scenes": [
+        "night.toml"
+      ],
+      "scripts": [],
+      "seed": 0,
+      "step": 240,
+      "stopped": null,
+      "taken_in": [],
+      "title": "Lamp",
+      "tuning": [],
+      "warnings": [],
+      "whole": true,
+      "width": 960
+    },
+    "profile.frame": {
+      "counters": [
+        {
+          "name": "lights.used",
+          "value": 2
+        },
+        {
+          "name": "instance_buffer_bytes",
+          "value": 11264
+        },
+        {
+          "name": "meshes",
+          "value": 2
+        },
+        {
+          "name": "mesh_cull_candidates",
+          "value": 2
+        },
+        {
+          "name": "mesh_indirect_bytes",
+          "value": 20
+        },
+        {
+          "name": "triangles",
+          "value": 24
+        },
+        {
+          "name": "draw_calls",
+          "value": 1
+        },
+        {
+          "name": "gpu.texture_bytes",
+          "value": 20748
+        },
+        {
+          "name": "gpu.buffer_bytes",
+          "value": 95496
+        },
+        {
+          "name": "gpu.target_bytes",
+          "value": 4163584
+        }
+      ],
+      "frame": 305,
+      "gpu": null,
+      "next": [],
+      "spans": [
+        {
+          "count": 1,
+          "max_ms": 0.0,
+          "name": "render.ready",
+          "total_ms": 0.0
+        },
+        {
+          "count": 1,
+          "max_ms": 0.308,
+          "name": "render.frame",
+          "total_ms": 0.308
+        },
+        {
+          "count": 1,
+          "max_ms": 0.012,
+          "name": "render.prepare",
+          "total_ms": 0.012
+        },
+        {
+          "count": 2,
+          "max_ms": 0.001,
+          "name": "render.parents",
+          "total_ms": 0.001
+        },
+        {
+          "count": 2,
+          "max_ms": 0.005,
+          "name": "render.lighting",
+          "total_ms": 0.006
+        },
+        {
+          "count": 1,
+          "max_ms": 0.003,
+          "name": "render.build",
+          "total_ms": 0.003
+        },
+        {
+          "count": 1,
+          "max_ms": 0.0,
+          "name": "render.meshes",
+          "total_ms": 0.0
+        },
+        {
+          "count": 1,
+          "max_ms": 0.005,
+          "name": "render.solid",
+          "total_ms": 0.005
+        },
+        {
+          "count": 1,
+          "max_ms": 0.002,
+          "name": "render.geometry",
+          "total_ms": 0.002
+        },
+        {
+          "count": 1,
+          "max_ms": 0.0,
+          "name": "render.extras",
+          "total_ms": 0.0
+        },
+        {
+          "count": 1,
+          "max_ms": 0.0,
+          "name": "render.order",
+          "total_ms": 0.0
+        },
+        {
+          "count": 1,
+          "max_ms": 0.29,
+          "name": "render.finish",
+          "total_ms": 0.29
+        },
+        {
+          "count": 1,
+          "max_ms": 0.289,
+          "name": "gpu.submit",
+          "total_ms": 0.289
+        },
+        {
+          "count": 1,
+          "max_ms": 0.001,
+          "name": "render.instances",
+          "total_ms": 0.001
+        },
+        {
+          "count": 1,
+          "max_ms": 0.0,
+          "name": "render.slots",
+          "total_ms": 0.0
+        },
+        {
+          "count": 1,
+          "max_ms": 0.006,
+          "name": "render.culling",
+          "total_ms": 0.006
+        },
+        {
+          "count": 3,
+          "max_ms": 0.004,
+          "name": "profile.gpu",
+          "total_ms": 0.007
+        }
+      ],
+      "step": 240,
+      "total_ms": 13.504,
+      "why": null
+    },
+    "profile.steps": {
+      "buckets": null,
+      "from": 121,
+      "kept": {
+        "bytes": 2657536,
+        "bytes_per_hour": 3456000,
+        "bytes_per_span": 57600,
+        "spans": 3600,
+        "steps": 216000
+      },
+      "load": {
+        "average": 18.93,
+        "cores": 14
+      },
+      "next": [],
+      "note": "The machine is busy (load 18.9 on 14 processors): a slow step may be the machine's, not the game's. Its work is the same in every run: game.seek to the step before and profile.frame {step} times it again, or profile.ab compares on the same steps.",
+      "step": 240,
+      "steps": [
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 121
+        },
+        {
+          "ms": 0.003,
+          "replayed": false,
+          "step": 122
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 123
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 124
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 125
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 126
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 127
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 128
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 129
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 130
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 131
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 132
+        },
+        {
+          "ms": 0.008,
+          "replayed": false,
+          "step": 133
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 134
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 135
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 136
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 137
+        },
+        {
+          "ms": 0.003,
+          "replayed": false,
+          "step": 138
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 139
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 140
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 141
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 142
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 143
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 144
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 145
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 146
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 147
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 148
+        },
+        {
+          "ms": 0.014,
+          "replayed": false,
+          "step": 149
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 150
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 151
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 152
+        },
+        {
+          "ms": 0.009,
+          "replayed": false,
+          "step": 153
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 154
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 155
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 156
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 157
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 158
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 159
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 160
+        },
+        {
+          "ms": 0.014,
+          "replayed": false,
+          "step": 161
+        },
+        {
+          "ms": 0.003,
+          "replayed": false,
+          "step": 162
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 163
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 164
+        },
+        {
+          "ms": 0.009,
+          "replayed": false,
+          "step": 165
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 166
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 167
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 168
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 169
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 170
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 171
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 172
+        },
+        {
+          "ms": 0.01,
+          "replayed": false,
+          "step": 173
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 174
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 175
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 176
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 177
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 178
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 179
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 180
+        },
+        {
+          "ms": 0.009,
+          "replayed": false,
+          "step": 181
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 182
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 183
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 184
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 185
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 186
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 187
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 188
+        },
+        {
+          "ms": 0.007,
+          "replayed": false,
+          "step": 189
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 190
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 191
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 192
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 193
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 194
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 195
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 196
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 197
+        },
+        {
+          "ms": 0.009,
+          "replayed": false,
+          "step": 198
+        },
+        {
+          "ms": 0.014,
+          "replayed": false,
+          "step": 199
+        },
+        {
+          "ms": 0.004,
+          "replayed": false,
+          "step": 200
+        },
+        {
+          "ms": 0.009,
+          "replayed": false,
+          "step": 201
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 202
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 203
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 204
+        },
+        {
+          "ms": 0.013,
+          "replayed": false,
+          "step": 205
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 206
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 207
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 208
+        },
+        {
+          "ms": 0.016,
+          "replayed": false,
+          "step": 209
+        },
+        {
+          "ms": 0.003,
+          "replayed": false,
+          "step": 210
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 211
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 212
+        },
+        {
+          "ms": 0.008,
+          "replayed": false,
+          "step": 213
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 214
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 215
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 216
+        },
+        {
+          "ms": 0.009,
+          "replayed": false,
+          "step": 217
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 218
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 219
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 220
+        },
+        {
+          "ms": 0.014,
+          "replayed": false,
+          "step": 221
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 222
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 223
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 224
+        },
+        {
+          "ms": 0.009,
+          "replayed": false,
+          "step": 225
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 226
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 227
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 228
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 229
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 230
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 231
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 232
+        },
+        {
+          "ms": 0.012,
+          "replayed": false,
+          "step": 233
+        },
+        {
+          "ms": 0.002,
+          "replayed": false,
+          "step": 234
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 235
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 236
+        },
+        {
+          "ms": 0.011,
+          "replayed": false,
+          "step": 237
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 238
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 239
+        },
+        {
+          "ms": 0.001,
+          "replayed": false,
+          "step": 240
+        }
+      ],
+      "to": 240,
+      "totals": null,
+      "worst": [
+        {
+          "counters": {},
+          "ms": 0.016,
+          "replayed": false,
+          "spans": [
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.016,
+              "name": "step",
+              "parent": null
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "input",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "stream",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "ui",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "physics",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.004,
+              "name": "scripts",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.003,
+              "name": "animation",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "layout",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.002,
+              "name": "events",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "sound",
+              "parent": null
+            }
+          ],
+          "step": 209,
+          "stopped": false
+        },
+        {
+          "counters": {},
+          "ms": 0.014,
+          "replayed": false,
+          "spans": [
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.014,
+              "name": "step",
+              "parent": null
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "input",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "stream",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "ui",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.002,
+              "name": "physics",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.004,
+              "name": "scripts",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.003,
+              "name": "animation",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "layout",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "events",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "sound",
+              "parent": null
+            }
+          ],
+          "step": 161,
+          "stopped": false
+        },
+        {
+          "counters": {},
+          "ms": 0.014,
+          "replayed": false,
+          "spans": [
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.014,
+              "name": "step",
+              "parent": null
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "input",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "stream",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "ui",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.001,
+              "name": "physics",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.003,
+              "name": "scripts",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.003,
+              "name": "animation",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "layout",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.002,
+              "name": "events",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "sound",
+              "parent": null
+            }
+          ],
+          "step": 221,
+          "stopped": false
+        },
+        {
+          "counters": {},
+          "ms": 0.014,
+          "replayed": false,
+          "spans": [
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.014,
+              "name": "step",
+              "parent": null
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "input",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "stream",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "ui",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.002,
+              "name": "physics",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.003,
+              "name": "scripts",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.003,
+              "name": "animation",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "layout",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.002,
+              "name": "events",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "sound",
+              "parent": null
+            }
+          ],
+          "step": 199,
+          "stopped": false
+        },
+        {
+          "counters": {},
+          "ms": 0.014,
+          "replayed": false,
+          "spans": [
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.014,
+              "name": "step",
+              "parent": null
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "input",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "stream",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "ui",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.002,
+              "name": "physics",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.003,
+              "name": "scripts",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.003,
+              "name": "animation",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "layout",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.002,
+              "name": "events",
+              "parent": 0
+            },
+            {
+              "at": null,
+              "count": 1,
+              "ms": 0.0,
+              "name": "sound",
+              "parent": null
+            }
+          ],
+          "step": 149,
+          "stopped": false
+        }
+      ]
+    },
+    "profile.frames": {
+      "from": 1,
+      "gpu": {
+        "frames": 62,
+        "max_ms": 5.818,
+        "median_ms": 0.388,
+        "name": "gpu"
+      },
+      "kept": 600,
+      "max_ms": 44.805,
+      "median_ms": 0.067,
+      "missed": 0,
+      "next": [],
+      "passes": [
+        {
+          "frames": 62,
+          "max_ms": 0.49,
+          "median_ms": 0.033,
+          "name": "frustum.cull"
+        },
+        {
+          "frames": 62,
+          "max_ms": 0.078,
+          "median_ms": 0.009,
+          "name": "cull.arguments"
+        },
+        {
+          "frames": 62,
+          "max_ms": 4.631,
+          "median_ms": 0.323,
+          "name": "meshes"
+        },
+        {
+          "frames": 62,
+          "max_ms": 4.625,
+          "median_ms": 0.288,
+          "name": "layers"
+        }
+      ],
+      "present": null,
+      "spans": [
+        {
+          "frames": 240,
+          "max_ms": 0.02,
+          "median_ms": 0.002,
+          "name": "step"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.001,
+          "median_ms": 0.0,
+          "name": "input"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "stream"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "ui"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.003,
+          "median_ms": 0.0,
+          "name": "physics"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.005,
+          "median_ms": 0.0,
+          "name": "scripts"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.005,
+          "median_ms": 0.0,
+          "name": "animation"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "layout"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.003,
+          "median_ms": 0.0,
+          "name": "events"
+        },
+        {
+          "frames": 240,
+          "max_ms": 0.001,
+          "median_ms": 0.0,
+          "name": "sound"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.0,
+          "median_ms": 0.0,
+          "name": "render.ready"
+        },
+        {
+          "frames": 64,
+          "max_ms": 1.665,
+          "median_ms": 0.319,
+          "name": "render.frame"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.211,
+          "median_ms": 0.01,
+          "name": "render.prepare"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.003,
+          "median_ms": 0.001,
+          "name": "render.parents"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.022,
+          "median_ms": 0.006,
+          "name": "render.lighting"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.004,
+          "median_ms": 0.002,
+          "name": "render.build"
+        },
+        {
+          "frames": 1,
+          "max_ms": 0.085,
+          "median_ms": 0.085,
+          "name": "render.upload"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.079,
+          "median_ms": 0.0,
+          "name": "render.meshes"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.028,
+          "median_ms": 0.005,
+          "name": "render.solid"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.018,
+          "median_ms": 0.002,
+          "name": "render.geometry"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.001,
+          "median_ms": 0.0,
+          "name": "render.extras"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.002,
+          "median_ms": 0.0,
+          "name": "render.order"
+        },
+        {
+          "frames": 1,
+          "max_ms": 0.001,
+          "median_ms": 0.001,
+          "name": "render.bounds"
+        },
+        {
+          "frames": 64,
+          "max_ms": 1.425,
+          "median_ms": 0.303,
+          "name": "render.finish"
+        },
+        {
+          "frames": 64,
+          "max_ms": 1.424,
+          "median_ms": 0.302,
+          "name": "gpu.submit"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.006,
+          "median_ms": 0.001,
+          "name": "render.instances"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.001,
+          "median_ms": 0.0,
+          "name": "render.slots"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.204,
+          "median_ms": 0.006,
+          "name": "render.culling"
+        },
+        {
+          "frames": 64,
+          "max_ms": 0.013,
+          "median_ms": 0.007,
+          "name": "profile.gpu"
+        }
+      ],
+      "to": 308
+    },
+    "profile.summary": {
+      "bound": "gpu",
+      "counters": {
+        "draw_calls": 1,
+        "levels": {
+          "gpu.buffer_bytes": 95496,
+          "gpu.target_bytes": 4163584,
+          "gpu.texture_bytes": 20748
+        },
+        "script_work": 0,
+        "triangles": 24
+      },
+      "frame": {
+        "cpu_ms": 0.067,
+        "gpu_ms": 0.388,
+        "max_ms": 44.805,
+        "median_ms": 0.067,
+        "missed": 0,
+        "p99_ms": 23.403,
+        "period_ms": 16.666,
+        "present_ms": null
+      },
+      "frames": 309,
+      "from": 1,
+      "gpu_unavailable": null,
+      "load": {
+        "average": 18.93,
+        "cores": 14
+      },
+      "next": [],
+      "spikes": 2,
+      "text": "Frames 1\u2013309 (309): median 0.07 ms, p99 23.4 ms, worst 44.8 ms. GPU-bound: the graphics card takes 0.39 ms of the median frame, the processor 0.07 ms. The largest costs a frame: meshes 0.32 ms (477%, gpu), layers 0.29 ms (426%, gpu), gpu.submit 0.06 ms (95%, cpu), frustum.cull 0.03 ms (50%, gpu). A median frame drawn: 1 draw calls, 24 triangles; a median step: 0 script work. 2 spikes; the worst at frame 247: 44.8 ms against a 0.07 ms median. Nothing measured grew: no span took much longer and no work counter rose, so the time went outside the engine's spans (another program, the system). Step 197 plays again exactly as it was: profile.frame {step: 197} has its parts. The machine is busy (load 18.9 on 14 processors): a slow step may be the machine's, not the game's. Its work is the same in every run: game.seek to the step before and profile.frame {step} times it again, or profile.ab compares on the same steps.",
+      "to": 309,
+      "top": [
+        {
+          "at": null,
+          "kind": "gpu",
+          "ms": 0.323,
+          "name": "meshes",
+          "share": 4.766
+        },
+        {
+          "at": null,
+          "kind": "gpu",
+          "ms": 0.288,
+          "name": "layers",
+          "share": 4.256
+        },
+        {
+          "at": null,
+          "kind": "cpu",
+          "ms": 0.064,
+          "name": "gpu.submit",
+          "share": 0.95
+        },
+        {
+          "at": null,
+          "kind": "gpu",
+          "ms": 0.033,
+          "name": "frustum.cull",
+          "share": 0.501
+        },
+        {
+          "at": null,
+          "kind": "gpu",
+          "ms": 0.009,
+          "name": "cull.arguments",
+          "share": 0.141
+        },
+        {
+          "at": null,
+          "kind": "cpu",
+          "ms": 0.002,
+          "name": "render.culling",
+          "share": 0.033
+        },
+        {
+          "at": null,
+          "kind": "cpu",
+          "ms": 0.001,
+          "name": "profile.gpu",
+          "share": 0.022
+        },
+        {
+          "at": null,
+          "kind": "cpu",
+          "ms": 0.001,
+          "name": "render.lighting",
+          "share": 0.019
+        }
+      ]
+    },
+    "profile.spikes": {
+      "count": 2,
+      "latest": 247,
+      "load": {
+        "average": 18.93,
+        "cores": 14
+      },
+      "rule": {
+        "budget_ms": null,
+        "held_to_ms": 25.0,
+        "ratio": 2.0
+      },
+      "spikes": [
+        {
+          "around": {
+            "from": 217,
+            "to": 277
+          },
+          "cause": "outside",
+          "counters": {
+            "draw_calls": [
+              0,
+              0
+            ],
+            "script_work": [
+              0,
+              0
+            ],
+            "triangles": [
+              0,
+              0
+            ]
+          },
+          "drew": null,
+          "frame": 247,
+          "from": 247,
+          "gpu_median_ms": 0.382,
+          "gpu_ms": null,
+          "median_ms": 0.067,
+          "missed": 0,
+          "passes": [],
+          "ratio": 660.53,
+          "spans": [
+            {
+              "at": null,
+              "median_ms": 0.002,
+              "ms": 0.013,
+              "name": "step"
+            },
+            {
+              "at": null,
+              "median_ms": 0.0,
+              "ms": 0.003,
+              "name": "scripts"
+            },
+            {
+              "at": null,
+              "median_ms": 0.0,
+              "ms": 0.003,
+              "name": "animation"
+            }
+          ],
+          "steps": [
+            197,
+            197
+          ],
+          "total_ms": 44.805,
+          "until": 247,
+          "why": "Nothing measured grew: no span took much longer and no work counter rose, so the time went outside the engine's spans (another program, the system)."
+        },
+        {
+          "around": {
+            "from": 51,
+            "to": 111
+          },
+          "cause": "game_work",
+          "counters": {
+            "draw_calls": [
+              1,
+              0
+            ],
+            "script_work": [
+              0,
+              0
+            ],
+            "triangles": [
+              24,
+              0
+            ]
+          },
+          "drew": 64,
+          "frame": 81,
+          "from": 81,
+          "gpu_median_ms": null,
+          "gpu_ms": 0.476,
+          "median_ms": 0.063,
+          "missed": 0,
+          "passes": [
+            {
+              "median_ms": 0.034,
+              "ms": 0.033,
+              "name": "frustum.cull"
+            },
+            {
+              "median_ms": 0.009,
+              "ms": 0.009,
+              "name": "cull.arguments"
+            },
+            {
+              "median_ms": 0.329,
+              "ms": 0.339,
+              "name": "meshes"
+            }
+          ],
+          "ratio": 486.65,
+          "spans": [
+            {
+              "at": null,
+              "median_ms": 0.334,
+              "ms": 0.322,
+              "name": "render.frame"
+            },
+            {
+              "at": null,
+              "median_ms": 0.318,
+              "ms": 0.303,
+              "name": "render.finish"
+            },
+            {
+              "at": null,
+              "median_ms": 0.316,
+              "ms": 0.302,
+              "name": "gpu.submit"
+            }
+          ],
+          "steps": null,
+          "total_ms": 31.064,
+          "until": 81,
+          "why": "The game did more: draw_calls 1 against a median of 0, triangles 24 against a median of 0; render.prepare took 0.01 ms against its 0.01 ms median."
+        }
+      ],
+      "text": "2 spikes since frame 0 (1 outside, 1 game_work); the worst at frame 247: 44.8 ms against a 0.07 ms median, cause outside, why in its record. Step 197 plays again exactly as it was: profile.frame {step: 197} has its parts. The machine is busy (load 18.9 on 14 processors): a slow step may be the machine's, not the game's. Its work is the same in every run: game.seek to the step before and profile.frame {step} times it again, or profile.ab compares on the same steps."
+    },
+    "render.passes": {
+      "culled": [],
+      "declared": false,
+      "passes": [
+        {
+          "bars": false,
+          "clears": true,
+          "cpu_ms": 0.027958,
+          "depth": 0,
+          "draw_calls": 1,
+          "draws": "meshes",
+          "gpu_ms": 0.336,
+          "into": "frame",
+          "name": "meshes",
+          "pipeline": 3,
+          "read": []
+        },
+        {
+          "bars": true,
+          "clears": false,
+          "cpu_ms": 0.00075,
+          "depth": null,
+          "draw_calls": 0,
+          "draws": "layers",
+          "from": null,
+          "gpu_ms": 0.302,
+          "into": "frame",
+          "name": "layers",
+          "pipeline": 4,
+          "read": [],
+          "to": null
+        }
+      ],
+      "pipelines": [
+        {
+          "depth": true,
+          "draws": "meshes",
+          "format": "rgba8",
+          "material": null
+        },
+        {
+          "depth": true,
+          "draws": "meshes",
+          "format": "rgba8",
+          "material": null
+        },
+        {
+          "depth": true,
+          "draws": "specks",
+          "format": "rgba8"
+        },
+        {
+          "depth": true,
+          "draws": "meshes",
+          "format": "rgba8",
+          "material": null
+        },
+        {
+          "draws": "quads",
+          "format": "rgba8"
+        },
+        {
+          "draws": "shapes",
+          "format": "rgba8"
+        }
+      ],
+      "step": 240,
+      "targets": [
+        {
+          "format": "depth",
+          "name": "depth",
+          "shares": [],
+          "size": "frame",
+          "texture": 0
+        }
+      ],
+      "textures": 1
+    },
+    "profile.frame {step: 209}": {
+      "counters": {},
+      "ms": 0.016,
+      "next": [],
+      "note": null,
+      "recorded": true,
+      "replayed": false,
+      "spans": [
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.016,
+          "name": "step",
+          "parent": null
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "input",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "stream",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "ui",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.001,
+          "name": "physics",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.004,
+          "name": "scripts",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.003,
+          "name": "animation",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "layout",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.002,
+          "name": "events",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "sound",
+          "parent": null
+        }
+      ],
+      "step": 209,
+      "stopped": false,
+      "why": null
+    },
+    "profile.frame {step: 240}": {
+      "counters": {
+        "draw_calls": 1,
+        "instance_buffer_bytes": 11264,
+        "lights.used": 2,
+        "mesh_cull_candidates": 2,
+        "mesh_indirect_bytes": 20,
+        "meshes": 2,
+        "triangles": 24
+      },
+      "ms": 0.001,
+      "next": [],
+      "note": null,
+      "recorded": true,
+      "replayed": false,
+      "spans": [
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.001,
+          "name": "step",
+          "parent": null
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "input",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "stream",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "ui",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "physics",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "scripts",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "animation",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "layout",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "events",
+          "parent": 0
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "sound",
+          "parent": null
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.ready",
+          "parent": null
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.308,
+          "name": "render.frame",
+          "parent": null
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.012,
+          "name": "render.prepare",
+          "parent": 11
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.001,
+          "name": "render.parents",
+          "parent": 12
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.005,
+          "name": "render.lighting",
+          "parent": 12
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.003,
+          "name": "render.build",
+          "parent": 12
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.parents",
+          "parent": 15
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.meshes",
+          "parent": 12
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.005,
+          "name": "render.solid",
+          "parent": 11
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.002,
+          "name": "render.geometry",
+          "parent": 18
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.lighting",
+          "parent": 18
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.extras",
+          "parent": 18
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.order",
+          "parent": 18
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.29,
+          "name": "render.finish",
+          "parent": 11
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.289,
+          "name": "gpu.submit",
+          "parent": 23
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.001,
+          "name": "render.instances",
+          "parent": 24
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.0,
+          "name": "render.slots",
+          "parent": 25
+        },
+        {
+          "at": null,
+          "count": 1,
+          "ms": 0.006,
+          "name": "render.culling",
+          "parent": 24
+        },
+        {
+          "at": null,
+          "count": 3,
+          "ms": 0.007,
+          "name": "profile.gpu",
+          "parent": 24
+        }
+      ],
+      "step": 240,
+      "stopped": false,
+      "why": null
+    }
+  }
+}

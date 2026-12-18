@@ -1,0 +1,368 @@
+/*
+ * The Profiler's Frames (FrameProfiler.tsx): the strip of the frames kept with the spikes over
+ * it, the spike's cause and its longest spans, the last picture's counts, the busy machine, and
+ * on the right the processor against the graphics card and each pass on the card. The
+ * processor is blue and the graphics card teal wherever they are drawn; a spike is amber, red
+ * when the display skipped a refresh for it.
+ */
+
+/* The two views in the head, as the Assets dock's switch (Sources.module.css, .seg), a size smaller. */
+.seg {
+  display: flex;
+  gap: var(--space-0-5);
+}
+
+.seg > button {
+  height: 20px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink3);
+  font: 400 11.5px/20px var(--ui);
+}
+
+.seg > button:hover {
+  color: var(--ink);
+}
+
+.seg > button[aria-pressed="true"] {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.seg > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* What holds a frame back, in the colour of the part that does. */
+.bound {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--s2);
+  color: var(--ink2);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.bound[data-bound="cpu"] {
+  color: var(--blu);
+}
+
+.bound[data-bound="gpu"] {
+  color: var(--tel);
+}
+
+.older {
+  padding: 0 12px;
+}
+
+/* The strip: a head, the spikes' marks, then the columns over a baseline. */
+.strip {
+  padding-top: 4px;
+}
+
+.stripHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 11px;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink3);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.key i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.key i:not(:first-child) {
+  margin-left: var(--space-1-5);
+}
+
+.key i[data-part="cpu"],
+.track > span[data-part="cpu"] {
+  background: var(--blu);
+}
+
+.key i[data-part="gpu"],
+.track > span[data-part="gpu"] {
+  background: var(--tel);
+}
+
+.key i[data-part="present"],
+.track > span[data-part="present"] {
+  background: var(--ink3);
+}
+
+.key i[data-part="max"] {
+  background: var(--ln3);
+}
+
+.marks {
+  position: relative;
+  height: 12px;
+  margin-top: 2px;
+}
+
+.mark {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--amb);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.mark svg {
+  width: 8px;
+  height: 6px;
+  fill: currentColor;
+}
+
+.mark[data-missed] {
+  color: var(--red);
+}
+
+.mark:hover,
+.mark[data-on] {
+  background: var(--s3);
+}
+
+.mark:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.columns {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 56px;
+  border-bottom: 1px solid var(--ln2);
+}
+
+.column {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+}
+
+.max,
+.median {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 1px 1px 0 0;
+}
+
+.max {
+  background: var(--ln3);
+}
+
+.max[data-cut] {
+  border-top: 2px solid var(--amb);
+}
+
+.median {
+  display: flex;
+  align-items: flex-end;
+  background: var(--blu);
+}
+
+.gpu {
+  width: 100%;
+  background: var(--tel);
+}
+
+/* The display's budget across the strip, its number at the right. */
+.budget {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px dashed var(--ink3);
+  pointer-events: none;
+}
+
+.budgetWords {
+  position: absolute;
+  right: 0;
+  padding: 0 3px;
+  background: var(--s1);
+  color: var(--ink3);
+  font: 400 10px/12px var(--mn);
+  transform: translateY(50%);
+  pointer-events: none;
+}
+
+.picked {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.picked [data-slow] {
+  color: var(--amb);
+  font-family: var(--mn);
+  font-size: var(--fs-tiny);
+}
+
+.counts {
+  margin: 3px 0 0;
+  color: var(--ink2);
+  font: 400 var(--fs-tiny) / 16px var(--mn);
+  font-variant-numeric: tabular-nums;
+}
+
+.counts > span {
+  font-family: var(--ui);
+  font-size: 11px;
+}
+
+/* A spike's longest spans, a script's a link to its line, and its step's own note. */
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5) var(--space-2);
+  margin: 2px 0 0;
+  color: var(--ink2);
+  font: 400 var(--fs-tiny) / 16px var(--mn);
+}
+
+/* The engine's word that the machine is busy, in amber beside the numbers it may slow. */
+.busy {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--s2);
+  color: var(--amb);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+/* The median frame's parts, and each pass: a name, a bar on its scale, a number. */
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 6px;
+}
+
+.splitRow,
+.pass {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 18px;
+  padding: 0 6px;
+  color: var(--ink2);
+  font-size: 11px;
+}
+
+.pass {
+  grid-template-columns: minmax(0, 76px) minmax(0, 1fr) 36px 30px;
+  font: 400 11px/16px var(--mn);
+}
+
+.pass > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.passHead {
+  color: var(--ink4);
+  font: 400 10.5px/16px var(--ui);
+}
+
+.track {
+  position: relative;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--s2);
+}
+
+.track > span {
+  display: block;
+  height: 6px;
+  max-width: 100%;
+  border-radius: 1px;
+}
+
+.track > i {
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 12px;
+  background: var(--ink3);
+}
+
+.ms,
+.draws {
+  white-space: nowrap;
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: var(--fs-tiny);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.passHead > span:nth-child(n + 3) {
+  text-align: right;
+}
+
+.draws {
+  color: var(--ink3);
+}
+
+.passesHead {
+  margin: 0 0 3px 6px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.passes {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-bottom: 6px;
+}
+
+/* The engine's summary, two lines at a glance; the whole of it on a press. */
+.summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.summary[data-whole] {
+  display: block;
+}
+
+.whole {
+  margin-bottom: 4px;
+}

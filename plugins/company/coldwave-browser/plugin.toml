@@ -1,0 +1,16 @@
+id = "coldwave.browser"
+name = "Browser"
+version = "0.1.0"
+description = "Browse websites and local web apps in Coldwave's native Browser workspace."
+authors = ["Coldwave"]
+license = "Apache-2.0"
+engines.openidea = "^1.6"
+host-features = ["native-workspace-views"]
+
+[[contributes.views]]
+id = "browser"
+title = "Browser"
+icon = "browser-preview"
+location = "left"
+native = "browser.workspace"
+when = "projectOpen"

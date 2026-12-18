@@ -1,0 +1,246 @@
+/* A change on trial, reviewed in the picture, as the agents frame draws it (agents.html,
+   window 2): the line with its grip near the foot, each side named at the line, and a tag at
+   the picture's foot that says what is shown and how to move it. The line and its grip lie on
+   the game's own picture, so their colours are the frame's in both themes. */
+.divider::before {
+  background: #eceae6;
+}
+.divider::after {
+  content: none;
+}
+.grip {
+  position: absolute;
+  bottom: 40px;
+  left: -5px;
+  width: 23px;
+  height: 28px;
+}
+.grip rect {
+  fill: #1a1d23;
+  stroke: #eceae6;
+}
+.grip path {
+  fill: none;
+  stroke: #eceae6;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.divider:focus-visible .grip rect {
+  stroke-width: 2;
+}
+
+/* Each side's name stands on the picture's top edge, its foot the picture's top, as agents
+   frame 2 draws it, where the view has the frame's room over the picture (clear of the tools);
+   in less room, at the picture's top. */
+.side {
+  top: 10px;
+  pointer-events: none;
+}
+.side[data-above] {
+  top: auto;
+  bottom: 100%;
+}
+/* The line runs over the whole view under the ruler, past the picture's own edges: how far
+   past is measured (BeforeAfter.tsx) and said in these two. */
+.divider {
+  top: calc(-1 * var(--over, 0px));
+  bottom: calc(-1 * var(--under, 0px));
+}
+.side[data-side="before"] {
+  margin-right: 7px;
+}
+.side[data-side="after"] {
+  margin-left: 8px;
+}
+.strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.foot {
+  z-index: 2;
+  bottom: 10px;
+  left: 26px;
+}
+
+/* The files after the count, in the bar: said only where there is room for them, in the bar's
+   own type 10 after the count (agents frame 5: the gap and 6 more). */
+.names {
+  flex: 1 1 0;
+  min-width: 0;
+  /* With no room it takes none: not even the bar's gap, so the buttons stay inside the bar. */
+  margin-right: calc(-1 * var(--space-1));
+  overflow: hidden;
+  color: var(--ink3);
+  text-indent: 6px;
+  font: 400 12px/16px var(--ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The drawer of changes (.vxa-dr): under the bar, over the composer, joined to both. */
+.drawer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  max-height: 264px;
+  margin-top: calc(-1 * var(--space-2));
+  border: 1px solid var(--ln3);
+  border-top-color: var(--ln);
+  border-bottom: 0;
+  background: var(--s1);
+}
+.changes {
+  min-height: 0;
+  overflow-y: auto;
+}
+.change + .change {
+  border-top: 1px solid var(--ln2);
+}
+.changeHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 28px;
+  padding: 0 4px 0 8px;
+  white-space: nowrap;
+}
+.changeHead > :global(button[class]) {
+  flex: none;
+}
+/* A row's keys (agents frame, .vxa-chh .vx-btn). */
+.act {
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11.5px;
+}
+.fold {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--ink3);
+}
+.fold > svg {
+  width: 12px;
+  height: 12px;
+}
+.mark {
+  color: var(--ink3);
+}
+.where {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 11px/16px var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-overflow: ellipsis;
+  text-underline-offset: 3px;
+}
+.where:hover {
+  text-decoration-color: var(--ink2);
+}
+.fold:focus-visible,
+.where:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+.counts {
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+}
+.line {
+  display: grid;
+  grid-template-columns: 22px 14px minmax(0, 1fr);
+  padding: 0 8px 0 4px;
+  color: var(--ink);
+  font: 400 10.5px/15px var(--mn);
+}
+.line > i {
+  color: var(--ink4);
+  font-style: normal;
+  text-align: right;
+}
+.line > u {
+  color: var(--ink3);
+  text-align: center;
+  text-decoration: none;
+}
+.line > span {
+  padding-left: 12px;
+  overflow-wrap: anywhere;
+  text-indent: -12px;
+  white-space: pre-wrap;
+}
+.line[data-sign="+"] {
+  background: var(--s2);
+}
+.line[data-sign="−"] {
+  background: var(--s0);
+  color: var(--ink4);
+}
+.lines:last-child {
+  padding-bottom: 4px;
+}
+/* What the test says of the run with the change (agents frame, .vxa-vd). */
+.verdict {
+  display: flex;
+  gap: var(--space-1-5);
+  padding: 5px 8px 7px;
+  color: var(--ink2);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+.verdict > svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--grn);
+}
+.verdict[data-verdict="differs"] > svg {
+  color: var(--amb);
+}
+.verdict .where {
+  vertical-align: top;
+}
+.note {
+  margin: 0;
+  padding: 0 8px 6px 30px;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+.drawerFoot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 26px;
+  padding: 0 8px;
+  border-top: 1px solid var(--ln2);
+  color: var(--ink2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.drawerFoot > .forTurn {
+  margin-left: auto;
+  color: var(--ink3);
+}
+.drawerFoot > svg {
+  flex: none;
+  color: var(--ink3);
+}
+.drawerFoot > span:first-of-type {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

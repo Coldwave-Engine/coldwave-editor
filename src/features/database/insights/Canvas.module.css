@@ -1,0 +1,299 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg-island);
+  border: 0;
+  border-radius: 0;
+}
+.heading {
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+.heading > div:first-child {
+  min-width: 0;
+}
+.heading h2 {
+  font-size: var(--insight-title-size);
+  line-height: 1.25;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  margin: 0 0 calc(var(--space-2) / 2);
+  color: var(--fg-strong);
+  overflow-wrap: anywhere;
+}
+.description {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--space-2) / 2) var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--fg-secondary);
+}
+.coverage {
+  color: var(--fg);
+}
+.configure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--fg-secondary);
+  padding: var(--space-2);
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+}
+.configure:hover {
+  background: var(--bg-hover);
+  color: var(--fg-strong);
+}
+.settingsPanel {
+  width: min(400px, calc(100vw - var(--space-4) * 2));
+  padding: var(--space-3);
+  overflow: auto;
+}
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space-2) / 2);
+}
+.segmented button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  color: var(--fg-secondary);
+  border-radius: var(--radius-control);
+}
+.segmented button[aria-pressed="true"] {
+  color: var(--fg-strong);
+  background: var(--bg-selected);
+}
+.segmented button:hover {
+  background: var(--bg-hover);
+  color: var(--fg-strong);
+}
+.mapping {
+  font-size: var(--fs-small);
+  color: var(--fg-secondary);
+  overflow-wrap: anywhere;
+}
+.mapping span {
+  margin: 0 var(--space-2);
+  color: var(--fg-subtle);
+}
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--fg-secondary);
+  font-size: var(--fs-small);
+}
+.controls label:first-child,
+.controls label:last-child {
+  grid-column: 1 / -1;
+}
+.plot {
+  flex: 1 1 var(--insight-plot-min);
+  min-height: var(--insight-plot-min);
+  max-height: var(--insight-plot-max);
+  margin: calc(var(--space-2) / 2) var(--space-2);
+  position: relative;
+  overflow: hidden;
+}
+.chartGrid {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.chartAxis {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.chartTick,
+.chartAxisName {
+  fill: var(--fg-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+}
+.chartBarMark {
+  fill: var(--accent);
+  fill-opacity: 0.85;
+  transition: fill-opacity 0.12s;
+}
+.chartBarMark:hover {
+  fill-opacity: 1;
+}
+.chartLine {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linejoin: round;
+}
+.chartDot {
+  fill: var(--accent);
+  stroke: var(--bg-elev);
+  stroke-width: 2;
+}
+.series {
+  flex: 1;
+  overflow: auto;
+  margin: var(--space-3) var(--space-4);
+  min-height: 200px;
+}
+.series table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+}
+.series caption {
+  color: var(--fg-secondary);
+  text-align: left;
+  font-size: var(--fs-small);
+  padding: var(--space-3) 0;
+}
+.series th,
+.series td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+.series th {
+  color: var(--fg-secondary);
+  font-weight: 500;
+}
+.series td:last-child {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.series th:last-child {
+  text-align: right;
+}
+.series td {
+  user-select: text;
+}
+.details,
+.notice {
+  padding: var(--space-3);
+  color: var(--fg-secondary);
+  font-size: var(--fs-small);
+}
+.details {
+  width: min(400px, calc(100vw - var(--space-4) * 2));
+  overflow: auto;
+}
+.details p {
+  margin: 0 0 var(--space-2);
+}
+.details p:last-child {
+  margin-bottom: 0;
+}
+.notice {
+  color: var(--warning);
+}
+.view button:focus-visible,
+.settingsPanel button:focus-visible,
+.series:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@container (max-width: 640px) {
+  .configureLabel {
+    display: none;
+  }
+  .plot {
+    margin-inline: 0;
+  }
+  .series {
+    margin: var(--space-3);
+  }
+}
+.headingActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+.chartBarMark,
+.chartDot {
+  cursor: pointer;
+}
+.chartBarMark:focus-visible,
+.chartDot:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 210px;
+  padding: var(--space-3);
+  background: var(--bg-popup);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-popup);
+  box-shadow: var(--shadow-popup);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+.tooltip span {
+  font-family: var(--font-mono);
+  color: var(--fg-secondary);
+}
+
+@container (max-height: 360px) {
+  .heading {
+    padding: calc(var(--space-2) / 2) var(--space-2);
+  }
+  .heading h2 {
+    font-size: calc(var(--insight-title-size) * 5 / 6);
+    margin-bottom: 0;
+  }
+  .plot {
+    flex-basis: var(--insight-plot-compact);
+    min-height: var(--insight-plot-compact);
+    margin-block: 0;
+  }
+}
+.empty {
+  display: grid;
+  place-content: center;
+  min-height: var(--insight-plot-min);
+  padding: var(--space-4);
+  color: var(--fg-secondary);
+  font-size: var(--fs-small);
+  text-align: center;
+}
+
+@container (max-width: 360px) {
+  .heading {
+    flex-wrap: wrap;
+  }
+  .heading > div:first-child {
+    flex: 1 1 160px;
+  }
+}

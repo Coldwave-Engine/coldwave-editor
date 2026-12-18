@@ -1,0 +1,509 @@
+/* Crew's deployed semantic tokens and home/member layout, scoped to this adapter. */
+html:root[data-coldwave-crew] {
+  --bg: var(--tc-bg);
+  --bg-side: var(--tc-elevated);
+  --bg-elev: var(--tc-bg);
+  --bg-sunken: var(--tc-elevated);
+  --bg-hover: var(--tc-hover);
+  --bg-active: var(--tc-hover);
+  --line: var(--tc-border);
+  --line-soft: var(--tc-border);
+  --line-strong: var(--tc-border-strong);
+  --line-focus: var(--tc-muted);
+  --text: var(--tc-fg);
+  --text-2: var(--tc-fg);
+  --muted: var(--tc-muted);
+  --faint: var(--tc-muted);
+  --accent: var(--tc-fg);
+  --accent-hover: var(--tc-muted);
+  --accent-text: var(--tc-fg);
+  --accent-soft: var(--tc-hover);
+  --accent-muted: var(--tc-hover);
+  --accent-disabled: var(--tc-hover);
+  --accent-line: var(--tc-border-strong);
+  --accent-border: var(--tc-border-strong);
+  --accent-underline: var(--tc-muted);
+  --accent-hover-soft: var(--tc-hover);
+  --selection: var(--tc-hover);
+  --focus-ring: color-mix(in srgb, var(--tc-fg) 20%, transparent);
+  --row-hover: var(--tc-hover);
+  --btn-hover: var(--tc-hover);
+  --bubble: var(--tc-elevated);
+  --input-bg: var(--tc-input);
+  --input-bg-clear: transparent;
+  --bg-clear: transparent;
+  --ask-bg: var(--tc-elevated);
+  --glass: var(--tc-elevated);
+  --inverse-bg: var(--tc-fg);
+  --inverse-hover: var(--tc-muted);
+  --inverse-fg: var(--tc-bg);
+  --pre-bg: var(--tc-elevated);
+  --pre-fg: var(--tc-fg);
+  --scroll-thumb: var(--tc-border-strong);
+  --stone: var(--tc-muted);
+  --ok: var(--tc-success);
+  --ok-text: var(--tc-success);
+  --ok-soft: color-mix(in srgb, var(--tc-success) 10%, var(--tc-bg));
+  --ok-line: color-mix(in srgb, var(--tc-success) 35%, var(--tc-bg));
+  --warn: var(--tc-warning);
+  --warn-text: var(--tc-warning);
+  --warn-soft: color-mix(in srgb, var(--tc-warning) 10%, var(--tc-bg));
+  --warn-line: color-mix(in srgb, var(--tc-warning) 35%, var(--tc-bg));
+  --err: var(--tc-danger);
+  --err-text: var(--tc-danger);
+  --err-text-2: var(--tc-danger);
+  --err-soft: color-mix(in srgb, var(--tc-danger) 10%, var(--tc-bg));
+  --err-line: color-mix(in srgb, var(--tc-danger) 35%, var(--tc-bg));
+  --bl-color-primary: var(--tc-fg);
+  --bl-color-primary-highlight: var(--tc-muted);
+  --bl-color-primary-contrast: var(--tc-hover);
+  --bl-color-neutral-full: var(--tc-bg);
+  --bl-color-neutral-darkest: var(--tc-fg);
+  --bl-color-neutral-darker: var(--tc-fg);
+  --bl-color-neutral-dark: var(--tc-muted);
+  --bl-color-neutral-light: var(--tc-muted);
+  --bl-color-neutral-lighter: var(--tc-border-strong);
+  --bl-color-neutral-lightest: var(--tc-elevated);
+  --font: var(--tc-font, system-ui, sans-serif);
+  --bl-font-family: var(--font);
+  --sidebar-w: 208px;
+  --radius-sm: var(--tc-radius-row, 4px);
+  --radius: var(--tc-radius-control, 6px);
+  --radius-lg: 8px;
+  --shadow-sm: none;
+  --shadow: none;
+  --space-1: 4px;
+  --space-2: var(--tc-space-2, 8px);
+  --space-3: var(--tc-space-3, 12px);
+  --space-4: var(--tc-space-4, 16px);
+  font-size: var(--tc-font-size, 13px);
+}
+html[data-coldwave-crew] .page-inner {
+  max-width: none;
+  padding: 16px 20px 24px;
+}
+html[data-coldwave-crew] .page-inner.narrow {
+  max-width: 820px;
+}
+html[data-coldwave-crew] .sb-head {
+  padding: var(--space-3);
+  font-size: var(--tc-font-size, 13px);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+html[data-coldwave-crew] .sb-item {
+  min-height: var(--tc-row-height, 24px);
+  line-height: 1.2;
+  padding: 2px var(--space-2);
+  border-radius: var(--tc-radius-row, 4px);
+  font-size: var(--tc-font-size, 13px);
+}
+html[data-coldwave-crew] .sb-item.active {
+  font-weight: 500;
+}
+html[data-coldwave-crew] .sb-sec-head {
+  font-size: var(--tc-font-size-small, 12px);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+}
+html[data-coldwave-crew] .sb-new {
+  font-size: var(--tc-font-size-small, calc(var(--tc-font-size, 13px) * 12 / 13));
+  padding: 4px 8px;
+}
+html[data-coldwave-crew] .sb-sec {
+  margin-top: 8px;
+}
+html[data-coldwave-crew] .btn {
+  min-height: var(--tc-button-height, 28px);
+  height: auto;
+  padding: 0 var(--space-2);
+  border-radius: var(--tc-radius-control, 6px);
+  font-weight: 400;
+  font-size: var(--tc-font-size, 13px);
+  line-height: 1.4;
+}
+html[data-coldwave-crew] .btn.sm {
+  min-height: var(--tc-control-height, 24px);
+}
+html[data-coldwave-crew] .btn:not(.ghost):not(.danger):not(:disabled) {
+  color: var(--tc-fg-strong, var(--tc-fg));
+  background: var(--tc-button-bg, color-mix(in srgb, var(--tc-fg) 5%, var(--tc-bg)));
+  border-color: transparent;
+  box-shadow: none;
+}
+html[data-coldwave-crew] .btn:not(.ghost):not(.danger):hover:not(:disabled) {
+  background: var(--tc-button-hover, color-mix(in srgb, var(--tc-fg) 9%, var(--tc-bg)));
+}
+html[data-coldwave-crew] .btn:disabled {
+  background: transparent;
+  color: var(--tc-muted);
+}
+html[data-coldwave-crew] .text-btn {
+  font-size: var(--tc-font-size-small, 12px);
+  font-weight: 400;
+  border-radius: var(--tc-radius-control, 6px);
+}
+html[data-coldwave-crew]
+  :is(.home-member-badge, .sailor-badge, .sb-new .plus:not(.plain), .sb-item .badge, .sb-head .logo) {
+  color: var(--tc-bg);
+}
+html[data-coldwave-crew] .home-heading {
+  gap: var(--space-3);
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+html[data-coldwave-crew] .home-heading h1 {
+  font-size: calc(var(--tc-font-size, 13px) * 18 / 13);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+html[data-coldwave-crew] .home-heading p {
+  margin-top: 4px;
+  font-size: var(--tc-font-size-small, calc(var(--tc-font-size, 13px) * 12 / 13));
+}
+html[data-coldwave-crew] .home-greeting {
+  font-size: var(--tc-font-size-small, calc(var(--tc-font-size, 13px) * 12 / 13));
+}
+html[data-coldwave-crew] .home-member-strip {
+  gap: var(--space-1);
+  padding: 8px 0 12px;
+}
+html[data-coldwave-crew] .home-member {
+  min-width: 140px;
+  max-width: 240px;
+  padding: var(--space-1) var(--space-2);
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--tc-radius-control, 6px);
+  background: transparent;
+}
+html[data-coldwave-crew] .home-member-identity b {
+  font-size: var(--tc-font-size, 13px);
+  font-weight: 500;
+}
+html[data-coldwave-crew] .home-member.selected {
+  background: var(--tc-hover);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--tc-border-strong);
+}
+html[data-coldwave-crew] .home-member.selected .home-member-identity b {
+  color: var(--tc-fg-strong, var(--tc-fg));
+  font-weight: 600;
+}
+html[data-coldwave-crew] .home-member:hover {
+  background: var(--tc-hover);
+  transform: none;
+}
+html[data-coldwave-crew] .home-member:focus-visible {
+  outline: 2px solid var(--tc-fg-strong, var(--tc-fg));
+  outline-offset: -2px;
+}
+html[data-coldwave-crew] .home-member-search {
+  min-height: var(--tc-field-height, 28px);
+  border-radius: var(--tc-radius-control, 6px);
+  padding: 0 var(--space-2);
+}
+html[data-coldwave-crew] .home-columns {
+  gap: var(--space-4);
+}
+html[data-coldwave-crew] .member-workspace {
+  container-type: inline-size;
+  gap: var(--space-3);
+}
+html[data-coldwave-crew] .member-workspace-head {
+  gap: var(--space-2);
+  padding: 0 0 var(--space-2);
+  border: 0;
+  border-bottom: 1px solid var(--tc-border);
+  border-radius: 0;
+  background: transparent;
+}
+html[data-coldwave-crew] .member-workspace-head button[data-coldwave-crew-chat-pos="header"],
+html[data-coldwave-crew] .crew-page button[data-coldwave-crew-chat-pos="header"] {
+  font-weight: 500;
+  border: 1px solid var(--tc-border-strong);
+  background: var(--tc-hover);
+}
+html[data-coldwave-crew] .member-workspace-head button[data-coldwave-crew-chat-pos="header"]:hover,
+html[data-coldwave-crew] .crew-page button[data-coldwave-crew-chat-pos="header"]:hover {
+  background: var(--tc-button-hover, color-mix(in srgb, var(--tc-fg) 12%, var(--tc-bg)));
+}
+html[data-coldwave-crew] .member-workspace-name {
+  margin-bottom: 2px;
+}
+html[data-coldwave-crew] .member-workspace-name h2 {
+  color: var(--tc-fg-strong, var(--tc-fg));
+  font-size: calc(var(--tc-font-size, 13px) * 16 / 13);
+  font-weight: 600;
+}
+html[data-coldwave-crew] .member-workspace-head .crew-av {
+  width: 32px;
+  height: 32px;
+}
+html[data-coldwave-crew] .member-workspace-head .crew-av > img {
+  width: 100%;
+  height: 100%;
+}
+html[data-coldwave-crew] .member-workspace-head .sailor-badge {
+  width: 15px;
+  height: 15px;
+}
+html[data-coldwave-crew] .imp-strip .imp-tiles {
+  gap: 0;
+  border-block: 1px solid var(--line);
+}
+html[data-coldwave-crew] .imp-strip .imp-tile {
+  min-height: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+html[data-coldwave-crew] .imp-strip .imp-tile:first-child {
+  border-inline-start: 0;
+}
+html[data-coldwave-crew] .imp-strip .imp-n {
+  font-size: calc(var(--tc-font-size, 13px) * 16 / 13);
+}
+html[data-coldwave-crew] .imp-strip .imp-l {
+  font-size: var(--tc-font-size-small, calc(var(--tc-font-size, 13px) * 12 / 13));
+  font-weight: 500;
+}
+html[data-coldwave-crew] .imp-strip .imp-s {
+  font-size: var(--tc-font-size-tiny, calc(var(--tc-font-size, 13px) * 11 / 13));
+}
+html[data-coldwave-crew] .office-wrap {
+  gap: var(--space-2);
+}
+/* The scene is a labelled illustration; preserve all of it and its aspect ratio. */
+html[data-coldwave-crew] .office-scene {
+  width: min(100%, 340px);
+  aspect-ratio: 1536 / 720;
+  border-radius: 4px;
+}
+html[data-coldwave-crew] .office-hud {
+  gap: var(--space-1);
+}
+html[data-coldwave-crew] .hud-i {
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: var(--tc-font-size-tiny, calc(var(--tc-font-size, 13px) * 11 / 13));
+}
+html[data-coldwave-crew] .member-workspace-activity {
+  border-radius: 4px;
+}
+html[data-coldwave-crew] .member-workspace-activity-head {
+  gap: var(--space-2);
+  padding: 10px 12px;
+}
+html[data-coldwave-crew] .member-workspace-activity-head h3 {
+  font-size: var(--tc-font-size, 13px);
+  font-weight: 500;
+}
+html[data-coldwave-crew] .member-workspace-shift {
+  padding: 0 12px 8px;
+}
+html[data-coldwave-crew] .member-workspace-scroll {
+  padding: 12px;
+  min-height: 120px;
+  max-height: 360px;
+}
+html[data-coldwave-crew] .member-workspace-suggestions {
+  gap: var(--space-1);
+  margin-bottom: 8px;
+}
+html[data-coldwave-crew] .composer {
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+html[data-coldwave-crew] .composer textarea {
+  font-size: var(--tc-font-size, 13px);
+}
+@container (min-width: 720px) {
+  html[data-coldwave-crew] .office-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: min-content 1fr;
+    align-items: start;
+  }
+  html[data-coldwave-crew] .office-hud {
+    align-content: start;
+  }
+  html[data-coldwave-crew] .office-scene {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  html[data-coldwave-crew] .office-recent {
+    grid-column: 1;
+  }
+}
+@media (max-width: 600px) {
+  html[data-coldwave-crew] .page-inner {
+    padding: 12px;
+  }
+  html[data-coldwave-crew] .imp-strip .imp-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-coldwave-crew] .imp-strip .imp-tile:nth-child(odd) {
+    border-inline-start: 0;
+  }
+  html[data-coldwave-crew] .home-heading-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Crew owns the form and focus order; the IDE supplies its metrics and theme. */
+html[data-coldwave-crew]:has(.nt-workbench) .page-inner.narrow:has(> .nt) {
+  max-width: 1000px;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt .page-head {
+  margin-bottom: var(--space-4);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-workbench {
+  min-height: max(400px, calc(100dvh - 156px));
+  gap: var(--space-3);
+  border: 0;
+  border-radius: 0;
+  background: var(--tc-bg);
+  box-shadow: none;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-sources {
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--tc-border);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-source {
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-color: transparent;
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-source:hover,
+html[data-coldwave-crew]:has(.nt-workbench) .nt-source.on {
+  background: var(--tc-hover);
+  border-color: transparent;
+  box-shadow: none;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-source.on {
+  box-shadow: inset 0 -1px var(--tc-border-strong);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-source:focus-visible,
+html[data-coldwave-crew]:has(.nt-workbench) .nt-ex:focus-visible,
+html[data-coldwave-crew]:has(.nt-workbench) .nt-options > summary:focus-visible {
+  outline: 2px solid var(--tc-fg);
+  outline-offset: 2px;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-source .ic {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--tc-muted);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-source .l {
+  font-size: var(--tc-font-size, 13px);
+  font-weight: 500;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-source.on .l {
+  font-weight: 600;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-source .d {
+  font-size: var(--tc-font-size-small, 12px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-context,
+html[data-coldwave-crew]:has(.nt-workbench) .nt-options-grid,
+html[data-coldwave-crew]:has(.nt-workbench) .nt-main,
+html[data-coldwave-crew]:has(.nt-workbench) .nt-pane {
+  gap: var(--space-3);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-workbench .nt-sec {
+  min-width: 0;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 0;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-h,
+html[data-coldwave-crew]:has(.nt-workbench) .nt-kv > label,
+html[data-coldwave-crew]:has(.nt-workbench) .nt-hint,
+html[data-coldwave-crew]:has(.nt-workbench) .nt-summary {
+  font-size: var(--tc-font-size-small, 12px);
+  text-transform: none;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-h,
+html[data-coldwave-crew]:has(.nt-workbench) .nt-kv {
+  gap: var(--space-2);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-hint {
+  gap: var(--space-1);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-options {
+  border-color: var(--tc-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-options > summary {
+  padding: var(--space-2);
+  font-size: var(--tc-font-size-small, 12px);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-workbench .input {
+  height: var(--tc-field-height, 28px);
+  min-width: 0;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-compose {
+  border: 1px solid var(--tc-border-strong);
+  border-radius: var(--radius);
+  background: var(--tc-input);
+  box-shadow: none;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-compose:focus-within {
+  border-color: var(--tc-muted);
+  box-shadow: none;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-compose textarea {
+  min-height: 96px;
+  max-height: min(320px, 45vh);
+  padding: var(--space-3);
+  font: inherit;
+  line-height: 1.5;
+  overflow-y: auto;
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-compose-foot {
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--tc-font-size-small, 12px);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-examples {
+  gap: var(--space-1);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-ex {
+  padding: var(--space-1) var(--space-2);
+  border-color: transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--tc-font-size-small, 12px);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-start {
+  width: auto;
+  min-height: var(--tc-button-height, 28px);
+  margin-left: auto;
+  font-size: var(--tc-font-size, 13px);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-start kbd {
+  color: inherit;
+  background: transparent;
+  border-color: var(--tc-border-strong);
+}
+html[data-coldwave-crew]:has(.nt-workbench) .nt-list-body {
+  height: clamp(160px, 30vh, 280px);
+}

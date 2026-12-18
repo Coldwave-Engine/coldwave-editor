@@ -1,0 +1,3002 @@
+.session {
+  --session-content-width: var(--agent-conversation-width);
+  --session-card-width: 80%;
+  --agent-fs-ui: calc(var(--fs-ui) + var(--agent-font-zoom, 0px));
+  --agent-fs-small: calc(var(--fs-small) + var(--agent-font-zoom, 0px));
+  --agent-fs-code: calc(var(--fs-code) + var(--agent-font-zoom, 0px));
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--bg-app);
+  color: var(--fg);
+  font-family: var(--agent-font-ui, var(--font-ui));
+  font-size: var(--agent-fs-ui);
+}
+
+.conversation {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.docked {
+  overflow: hidden;
+}
+.fitWidth .stream > * {
+  width: 100%;
+}
+.fitWidth .userMessage > .user {
+  max-width: var(--session-card-width);
+}
+.fitWidth .composerArea {
+  max-width: none;
+}
+
+/* Under the composer: where the task works on the left; changes, meters and terminal on the right. */
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  height: var(--h-row);
+  padding: 0 6px;
+  overflow: hidden;
+  color: var(--fg-subtle);
+  font-size: var(--fs-small);
+}
+.where {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+}
+.fact {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  white-space: nowrap;
+}
+.factText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.state {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 22px;
+  white-space: nowrap;
+}
+/* The rest of the line: the changes at its start, the meter, time and terminal at its end.
+   On a line of its own (a narrow session) the changes line up with the facts above. */
+.statusEnd {
+  display: inline-flex;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+/* Shrinks before the terminal buttons do: in a narrow docked session the meters clip, not the controls. */
+.statusMeters {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  height: 22px;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.statusActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-0-5);
+}
+/* What changed (files, commits) above the meters; both open the Changes pane. */
+.statusChips {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  min-width: 0;
+}
+.statusChip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 22px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 6px;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.statusChip:hover {
+  background: var(--bg-toolbar-hover);
+  color: var(--fg-strong);
+}
+/* In a narrow docked session the chip is narrower than its text: the label ends in an ellipsis. */
+.statusChipLabel {
+  display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The label's count alone, shown instead of it in a narrow session (the tooltip has the label). */
+.statusChipCount {
+  display: none;
+}
+.muted {
+  color: var(--fg-subtle);
+}
+
+/* The archived-task notice: an editor notification banner above the conversation. */
+.banner {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-1) var(--space-2);
+  min-height: 36px;
+  padding: 9px 12px;
+  background: var(--bg-feedback-warning);
+  border-bottom: 1px solid var(--border-feedback-warning);
+  color: var(--fg-strong);
+}
+.bannerText {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-height: 33vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bannerSpacer {
+  flex: 1;
+}
+
+/* The conversation with its find bar. */
+.streamArea {
+  min-width: 0;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stream {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-anchor: none;
+  padding: var(--space-3);
+  /* Room below the end that keeps the header of a section folded there in place (`Stream`). */
+  padding-bottom: calc(var(--space-3) + var(--stream-slack, 0px));
+  display: flex;
+  flex-direction: column;
+  font-size: var(--agent-fs-ui, var(--fs-ui));
+}
+/* Actual row heights keep WebKit's scrollbar and cross-message selections anchored. */
+.stream > * {
+  flex: none;
+  min-width: 0;
+  width: min(100%, var(--session-content-width));
+  max-width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+  /* Each row paints into its own layer, leaving the stream's scrolled contents empty. WebKit
+     never frees that layer's surfaces when its height keeps crossing 2048px (turns fold and
+     unfold below the limit while a reply streams), and the app process grows by ~1 GB per
+     40 crossings. */
+  will-change: transform;
+}
+.conversationRow {
+  min-width: 0;
+  contain-intrinsic-size: auto 120px;
+}
+/* Laid out once, a row away from the view skips rendering at its remembered size (`useOffscreenRows`). */
+.conversationRow[data-measured]:not([data-near]) {
+  content-visibility: auto;
+}
+/* WebKit leaves a stale selection highlight on rows that skipped rendering (`useOffscreenRows`). */
+.conversationRow[data-measured][data-selection] {
+  content-visibility: visible;
+}
+/* Keep turns distinct and the work within a turn close to its author. Not `* + *`: a
+   universal adjacent-sibling rule makes Chromium restyle whole sibling subtrees on every
+   DOM insertion anywhere in the window, which costs every editor scroll frame. */
+.stream > :where(:not(:first-child)) {
+  margin-top: var(--space-3);
+}
+/* A layout that words the conversation itself: folded requests sit close, what the person
+   said is a plain bordered rectangle, and no mark stands for who answered. */
+.stream > [data-fold] + [data-fold] {
+  margin-top: 0;
+}
+.stream[data-plain] .user {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--s3);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+.stream[data-plain] .agentAuthor,
+.stream[data-plain] .role {
+  display: none;
+}
+/* What was asked is the frame's: a block on the raised surface at the right, no wider than
+   292; an answer is plain text. Who said which needs no label: the block is the person's. */
+.stream[data-plain] .userMessage {
+  position: relative;
+  align-items: flex-end;
+}
+.stream[data-plain] .userMessage > .user {
+  width: auto;
+  max-width: 292px;
+}
+/* The time and the actions of a message show while it is pointed at, over its corner or
+   under it, and take no words' place otherwise. */
+.stream[data-plain] .userMessage > .messageHead {
+  position: absolute;
+  top: 1px;
+  right: var(--space-1);
+  z-index: 1;
+  min-height: 0;
+  margin: 0;
+  background: var(--bg-app);
+  opacity: 0;
+}
+.stream[data-plain] .userMessage:hover > .messageHead,
+.stream[data-plain] .userMessage:focus-within > .messageHead {
+  opacity: 1;
+}
+.stream[data-plain] .conversationRow .agentMessage .messageFooter {
+  opacity: 0;
+}
+.stream[data-plain] .conversationRow .agentMessage:hover .messageFooter,
+.stream[data-plain] .conversationRow .agentMessage:focus-within .messageFooter {
+  opacity: 1;
+}
+.stream > [data-process] + [data-process] {
+  margin-top: var(--space-2);
+}
+.stream:focus {
+  outline: none;
+}
+/* Scrolled up: one click back to the latest message, centred over the stream's end like the conversation. */
+.jumpToLatest {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--space-2);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--h-control-small);
+  height: var(--h-control-small);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-toolbar-button);
+  background: var(--bg-app);
+  color: var(--fg-muted);
+}
+/* Over the stream's text: keep it opaque against the icon button's translucent hover fill. */
+.streamArea .jumpToLatest:not(:disabled):hover {
+  background: var(--bg-hover);
+  color: var(--fg-strong);
+}
+/* Your message with its actions, shown on hover. */
+.message {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+/* Keep the author attached to the message. */
+.messageHead {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  min-height: var(--h-control-small);
+  margin-bottom: calc(var(--space-2) / 2);
+}
+.messageTime {
+  -webkit-user-select: none;
+  user-select: none;
+  color: var(--fg-subtle);
+  font-size: var(--agent-fs-small, var(--fs-small));
+  white-space: nowrap;
+}
+.messageHead > .role {
+  margin-bottom: 0;
+}
+/* User cards and their footers share a right edge. */
+.userMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.userMessage > .user {
+  width: fit-content;
+  max-width: min(var(--session-card-width), 720px);
+}
+.userMessage > .messageHead {
+  justify-content: flex-end;
+}
+/* The actions and time below a message, in flow so they never cover the next entry. */
+.messageFooter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--h-control-small);
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+/* Who wrote the message. */
+.role {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 3px;
+  color: var(--fg-subtle);
+  font-size: var(--agent-fs-small, var(--fs-small));
+  -webkit-user-select: none;
+  user-select: none;
+}
+.agentMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.agentAuthor {
+  display: flex;
+  align-items: center;
+  min-height: var(--h-control-small);
+}
+.agentAuthor > .role {
+  margin-bottom: 0;
+}
+:where(.conversationRow[data-author]) > :nth-child(2) {
+  margin-top: calc(var(--space-2) / 2);
+}
+.conversationRow > .process,
+.conversationRow > .permissionLine {
+  max-width: 100%;
+}
+/* Replies read as plain text on the panel, like other tool-window content. */
+.agentCard {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 640px) {
+  .stream {
+    --session-card-width: 96%;
+  }
+}
+/* A narrower session: the provider shows its icon, the changes their count. */
+@container (max-width: 560px) {
+  .providerName {
+    display: none;
+  }
+  /* Out of sight, still the chip's accessible name. */
+  .statusChipLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .statusChipCount {
+    display: inline;
+  }
+}
+/* A narrow docked session: where it works gives way first, the changes and meters stay readable;
+   what the IDE shows elsewhere (the project's branch, a running task's state) is left out. */
+@container (max-width: 420px) {
+  .where {
+    flex-shrink: 2;
+  }
+  .shownElsewhere {
+    display: none;
+  }
+  .processBody {
+    padding-left: var(--space-2);
+  }
+  .processBody > .thoughtEntry ~ .toolEntry {
+    padding-left: var(--space-3);
+  }
+}
+.messageActions {
+  display: inline-flex;
+  gap: var(--space-1);
+  max-width: 100%;
+  flex-wrap: wrap;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* A turn's final reply keeps its time and actions in view; your messages show theirs on hover. */
+.conversationRow:nth-last-child(1 of [data-message]) .agentMessage .messageActions,
+.conversationRow:nth-last-child(1 of [data-message]) .reply .messageActions,
+.message:hover .messageActions,
+.reply:hover .messageActions,
+.agentMessage:hover .messageActions,
+.agentMessage:focus-within .messageActions,
+.message:focus-within .messageActions,
+.reply:focus-within .messageActions,
+.messageActions[data-copied],
+.messageActions:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.reply {
+  position: relative;
+  /* Keep WebKit's selection gap fill from extending across reply boundaries. */
+  transform: translateX(0);
+}
+.replyFooter {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  min-height: var(--h-control);
+  padding-top: 2px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (hover: none) {
+  .messageActions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .replyFooter {
+    position: static;
+    margin-top: 4px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.findBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.findField {
+  flex: 1;
+  min-width: 0;
+}
+.findCount {
+  color: var(--fg-subtle);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+::highlight(agent-find) {
+  background-color: var(--bg-text-search-result);
+}
+::highlight(agent-find-current) {
+  background-color: var(--bg-text-search-result-current);
+}
+
+.user {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--accent) 12%, var(--border));
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg-elev));
+  color: var(--fg);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.promptText {
+  min-width: 0;
+}
+.promptClamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  overflow: hidden;
+}
+.promptToggle {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-2) / 2);
+  padding: calc(var(--space-2) / 2) 0 0;
+  border: 0;
+  background: none;
+  color: var(--fg-secondary);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.promptToggle:hover {
+  color: var(--fg);
+}
+.promptToggle:focus-visible,
+.processSummary:focus-visible,
+.toolDetails > summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.editMessage {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  resize: vertical;
+  font: inherit;
+  color: var(--fg-strong);
+  background: var(--bg-input);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  outline: none;
+}
+
+.editBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 6px;
+  font-size: var(--fs-small);
+}
+
+.editButtons {
+  display: flex;
+  gap: var(--space-1-5);
+  margin-left: auto;
+}
+
+.markdown {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.markdown :global(p) {
+  margin: 0 0 8px;
+}
+.markdown :global(p:last-child) {
+  margin-bottom: 0;
+}
+.markdown {
+  /* A tint of the text colour: reads as code on any background, and a selection over
+     it doesn't leave light boxes the way an opaque near-white fill does. */
+  --md-code-bg: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+/* Each text block paints its own selection: WebKit otherwise fills the gap under a block's
+   last selected line across the whole block, a stripe below the unselected start of the line.
+   Not inside SVG (Mermaid labels): WebKit draws transformed foreignObject content at the origin. */
+.markdown :global(:is(p, li, h1, h2, h3, h4, h5, h6):not(foreignObject *)) {
+  transform: translateX(0);
+}
+.markdown :global(code) {
+  font-family: var(--agent-font-code, var(--font-mono));
+  font-size: var(--agent-fs-small, var(--fs-small));
+  border-radius: var(--radius-small);
+  background: var(--md-code-bg);
+  /* Side insets as shadows, not padding: a selection leaves inline padding unpainted. */
+  box-shadow:
+    -2px 0 0 var(--md-code-bg),
+    2px 0 0 var(--md-code-bg);
+}
+.markdown :global(pre) {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-small);
+  background: var(--md-code-bg);
+  overflow: auto;
+}
+.markdown :global(pre code) {
+  display: block;
+  background: none;
+  box-shadow: none;
+  /* A chosen code size wins over the chat-derived one; inline code stays with the chat. */
+  font-size: var(--agent-fs-code-chosen, var(--agent-fs-small, var(--fs-small)));
+}
+.codeBlock {
+  position: relative;
+  margin: 0 0 8px;
+}
+.codeBlock > :global(pre) {
+  margin: 0;
+}
+.codeCopy {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--bg-elev);
+  color: var(--fg-secondary);
+  opacity: 0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.codeBlock:hover > .codeCopy,
+.markdown :global([data-mermaid]:hover) .codeCopy,
+.codeCopy:focus-visible,
+.codeCopy[data-copied] {
+  opacity: 1;
+}
+.codeCopy[data-copied] {
+  color: var(--success);
+}
+/* A drawn diagram carries its own tools at the top-right; Copy moves aside. */
+.markdown :global([data-mermaid][data-mermaid-state="ok"]) .codeCopy {
+  right: 56px;
+}
+.codeCopy:hover {
+  background: var(--bg-toolbar-hover);
+}
+/* Mermaid diagrams: the source stays until the diagram is drawn (and next to an
+   error), and the Copy button lives on the block — the drawn diagram hides the
+   code block that would otherwise carry it. */
+.markdown :global([data-mermaid]) {
+  position: relative;
+  margin: 0 0 8px;
+}
+.markdown :global([data-mermaid] > pre) {
+  margin: 0;
+}
+.markdown :global([data-mermaid-state="ok"] > pre) {
+  display: none;
+}
+.markdown :global([align="left" i]) {
+  --mermaid-align: left;
+  --mermaid-margin-left: 0;
+  --mermaid-margin-right: auto;
+}
+.markdown :global([align="right" i]) {
+  --mermaid-align: right;
+  --mermaid-margin-left: auto;
+  --mermaid-margin-right: 0;
+}
+.markdown :global([align="center" i]),
+.markdown :global(center) {
+  --mermaid-align: center;
+  --mermaid-margin-left: auto;
+  --mermaid-margin-right: auto;
+}
+.markdown :global(.mermaid-output) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: var(--mermaid-align, center);
+  /* Node labels are drawing, not text: selecting across a reply skips them. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+.markdown :global(.mermaid-output svg[data-natural-width]) {
+  display: block;
+  margin: 0 var(--mermaid-margin-right, auto) 0 var(--mermaid-margin-left, auto);
+  width: calc(min(var(--diagram-width), 100%) * var(--markdown-zoom-scale, 1));
+  height: auto;
+}
+.markdown :global([data-mermaid-state="error"] > .mermaid-output) {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-small);
+  background: var(--bg-elev);
+  color: var(--danger);
+  font-family: var(--agent-font-code, var(--font-mono));
+  font-size: var(--agent-fs-small, var(--fs-small));
+  text-align: left;
+  white-space: pre-wrap;
+}
+.fileLink {
+  color: var(--link);
+  cursor: pointer;
+}
+.fileLink:hover {
+  text-decoration: underline;
+}
+
+.markdown :global(ul),
+.markdown :global(ol) {
+  --md-list-indent: 1.55em;
+  margin: 0 0 8px;
+  padding-left: var(--md-list-indent);
+  list-style: none;
+}
+.markdown :global(ol) {
+  --md-list-indent: 2.1em;
+}
+.markdown :global(ol:has(> li:nth-child(100))) {
+  --md-list-indent: 2.75em;
+}
+/* Markers are drawn as pseudo-elements: WebKit paints a selection box around a native marker,
+   leaving a broken stripe down the gutter when a list is selected. */
+.markdown :global(li) {
+  position: relative;
+}
+.markdown :global(li)::before {
+  position: absolute;
+  right: calc(100% + 0.45em);
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.markdown :global(ul > li)::before {
+  content: "•";
+}
+.markdown :global(ul ul > li)::before {
+  content: "◦";
+}
+.markdown :global(ul ul ul > li)::before {
+  content: "▪";
+}
+.markdown :global(ol > li)::before {
+  content: counter(list-item) ".";
+  font-variant-numeric: tabular-nums;
+}
+.markdown :global(a) {
+  color: var(--link);
+}
+.markdown :global(table) {
+  display: block;
+  margin: 0 0 8px;
+  overflow: auto;
+  border-collapse: collapse;
+}
+.markdown :global(th),
+.markdown :global(td) {
+  /* `overflow-wrap: anywhere` from .markdown would otherwise squeeze a column to a few letters. */
+  min-width: 6em;
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+}
+.markdown :global(h1),
+.markdown :global(h2),
+.markdown :global(h3),
+.markdown :global(h4),
+.markdown :global(h5),
+.markdown :global(h6) {
+  margin: 12px 0 6px;
+  color: var(--fg-strong);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+/* On the UI scale: one step up for a title, every other level at body size and weight 600. */
+.markdown :global(h1) {
+  font-size: calc(var(--fs-input-large) + var(--agent-font-zoom, 0px));
+}
+.markdown :global(blockquote) {
+  margin: 0 0 8px;
+  padding: 0 10px;
+  border-left: 3px solid var(--border-strong);
+  color: var(--fg-secondary);
+}
+.markdown :global(hr) {
+  margin: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.markdown :global(img) {
+  max-width: calc(100% * var(--markdown-zoom-scale, 1));
+}
+.markdown :global(img[data-natural-width]) {
+  width: calc(min(var(--image-width), 100%) * var(--markdown-zoom-scale, 1));
+  height: auto;
+}
+.loadImage {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-elev);
+  color: var(--fg-secondary);
+  font: inherit;
+}
+.loadImage:hover {
+  background: var(--bg-toolbar-hover);
+}
+.markdown :global(li:has(> input[type="checkbox"])) {
+  margin-left: calc(-1 * var(--md-list-indent));
+}
+.markdown :global(li:has(> input[type="checkbox"]))::before {
+  content: none;
+}
+.markdown > :global(:first-child) {
+  margin-top: 0;
+}
+.markdown > :global(:last-child) {
+  margin-bottom: 0;
+}
+
+.thoughtEntry,
+.toolEntry {
+  min-width: 0;
+}
+.thought summary,
+.toolDetails > summary {
+  cursor: default;
+  list-style: none;
+}
+.thought summary::-webkit-details-marker,
+.toolDetails > summary::-webkit-details-marker {
+  display: none;
+}
+.thought summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  min-height: var(--h-row);
+  padding: 0 calc(var(--space-2) / 2);
+  border-radius: var(--radius-row);
+  color: var(--fg-muted);
+  font-size: var(--agent-fs-small, var(--fs-small));
+  -webkit-user-select: none;
+  user-select: none;
+}
+.thought summary:hover {
+  background: var(--bg-tree-hover);
+  color: var(--fg);
+}
+.thoughtChevron {
+  flex: none;
+}
+.thoughtPreview {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.thought[open] .thoughtChevron {
+  transform: rotate(90deg);
+}
+.thoughtBody {
+  margin: var(--space-1-5) 0 var(--space-1) 10px;
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--border);
+  color: var(--fg-secondary);
+}
+.thoughtText {
+  margin-top: 4px;
+  color: var(--fg-secondary);
+  white-space: pre-wrap;
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: var(--h-row);
+  padding: 0 calc(var(--space-2) / 2);
+  border-radius: var(--radius-row);
+  color: var(--fg-secondary);
+  width: 100%;
+  max-width: 100%;
+}
+.toolDetails > summary.tool:hover {
+  background: var(--bg-tree-hover);
+  color: var(--fg);
+}
+.tool > svg {
+  flex: none;
+  color: color-mix(in srgb, var(--accent) 35%, var(--fg-secondary));
+}
+.toolState {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+  color: var(--fg-muted);
+}
+.toolTitle {
+  min-width: 0;
+  font-size: var(--agent-fs-small, var(--fs-small));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toolChevron {
+  flex: none;
+}
+.toolChevronSpacer {
+  width: 12px;
+  flex: none;
+}
+.toolDetails[open] > summary .toolChevron {
+  transform: rotate(90deg);
+}
+.toolDiff {
+  font: inherit;
+  font-size: var(--agent-fs-small, var(--fs-small));
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  border-radius: var(--radius-small);
+  white-space: nowrap;
+}
+.toolDiff:hover {
+  background: var(--bg-toolbar-hover);
+}
+
+/* Activity reads as a compact disclosure, with the reply carrying the emphasis. */
+.processRun,
+.turnFold {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.activityLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--h-row);
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  list-style: none;
+  padding: 0 calc(var(--space-2) / 2);
+}
+.activityLine > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.activityLine > svg {
+  flex: none;
+}
+.activityDetail > summary {
+  cursor: pointer;
+}
+.activityDetail > summary::-webkit-details-marker {
+  display: none;
+}
+.activityDetail > summary:hover {
+  color: var(--fg);
+}
+.activityDetail[open] > summary .processChevron {
+  transform: rotate(90deg);
+}
+.activityText {
+  padding: var(--space-2);
+  margin: 0 var(--space-2) var(--space-2);
+  border-left: 1px solid var(--border);
+  color: var(--fg-secondary);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+  max-height: calc(var(--h-row) * 10);
+  overflow-y: auto;
+}
+/* Reasoning and tool calls between messages, folded as one block per turn. */
+.processRun > summary {
+  cursor: default;
+  list-style: none;
+}
+.processRun > summary::-webkit-details-marker {
+  display: none;
+}
+.processSummary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-height: var(--h-row);
+  padding: 0 calc(var(--space-2) / 2);
+  border-radius: var(--radius-row);
+  color: var(--fg-muted);
+  font-size: var(--agent-fs-small, var(--fs-small));
+  -webkit-user-select: none;
+  user-select: none;
+}
+.processSummary:hover {
+  background: var(--bg-tree-hover);
+  color: var(--fg);
+}
+.processChevron {
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.processRun[open] > summary > .processChevron {
+  transform: rotate(90deg);
+}
+.processRun:not([open]) > .processBody {
+  min-width: 0;
+  display: none;
+}
+/* The counts keep their line; what runs now gives way and ellipsizes. */
+.processParts {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* What the run is doing now, after its counts. */
+.processCurrent {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fg-subtle);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* An open run stays bounded and scrolls on its own, so a long one doesn't push the reply away. */
+.processBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  margin: 2px 0 0 10px;
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--border);
+}
+.processBody > .thoughtEntry ~ .toolEntry {
+  padding-left: var(--space-4);
+}
+.output {
+  margin: 4px 0 4px 22px;
+  max-height: 240px;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  font-family: var(--agent-font-code, var(--font-mono));
+  font-size: var(--agent-fs-small, var(--fs-small));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--fg-secondary);
+}
+
+.plan {
+  display: grid;
+  gap: var(--space-0-5);
+}
+.planTitle {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+.planItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+.planDone {
+  color: var(--fg-muted);
+  text-decoration: line-through;
+}
+
+.permissionLine {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-elev);
+  color: var(--fg-secondary);
+}
+.permissionLine > svg {
+  flex: none;
+  margin-top: calc(var(--space-2) / 4);
+}
+.permissionAsking > svg {
+  color: var(--warning);
+}
+.permissionBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.permissionTitle {
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+.permissionCommand {
+  min-width: 0;
+  max-width: 100%;
+  max-height: calc((var(--lh-code) + var(--agent-font-zoom, 0px) * 1.6) * 6);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--space-2);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-editor);
+  color: var(--fg);
+  font-family: var(--agent-font-code, var(--font-mono));
+  font-size: var(--agent-fs-code, var(--fs-code));
+  line-height: calc(var(--lh-code) + var(--agent-font-zoom, 0px) * 1.6);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.permissionCommand:focus-visible,
+.permissionDetail:focus-visible,
+.permissionDone:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.permissionDetail {
+  max-height: 28vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.permissionDetail .markdown > :last-child {
+  margin-bottom: 0;
+}
+.permissionAnswers {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.permissionOption {
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: var(--space-3);
+}
+.permissionOptionLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.permissionPrefix {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--agent-font-code, var(--font-mono));
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+.permissionDone {
+  padding: calc(var(--space-2) / 2) 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--fg-muted);
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+.permissionRecord {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error {
+  display: flex;
+  gap: var(--space-1-5);
+  align-items: flex-start;
+  color: var(--danger);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.errorContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.working {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--fg-muted);
+}
+
+.retrying {
+  color: var(--warning);
+}
+
+.composerArea {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-self: center;
+  width: 100%;
+  max-width: calc(var(--session-content-width) + var(--space-3) * 2);
+  box-sizing: border-box;
+  padding: var(--space-1-5) var(--space-3) var(--space-3);
+}
+
+.background {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+.backgroundTask {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-height: var(--h-row);
+  padding: 0 4px 0 8px;
+  border-radius: var(--radius-row);
+  background: var(--bg-elev);
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+.backgroundText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+.queued {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-height: var(--h-field);
+  padding: 0 4px 0 8px;
+  border-radius: var(--radius-row);
+  background: var(--bg-elev);
+  font-size: var(--agent-fs-ui, var(--fs-ui));
+}
+.queuedText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Meters that don't fit wrap onto a hidden second row instead of being cut in half. */
+.meters {
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 22px;
+  overflow: hidden;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 0 var(--space-1-5);
+  color: var(--fg-subtle);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.meter {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+  height: 20px;
+  gap: 5px;
+  overflow: hidden;
+}
+.meterContext {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.meterInlineDivider {
+  flex: none;
+  width: 1px;
+  height: 11px;
+  margin: 0 2px;
+  background: var(--border-strong);
+  opacity: 0.5;
+}
+.meterLimitAlerts {
+  display: inline-flex;
+  align-items: baseline;
+}
+.meterLimitAlert {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 500;
+  line-height: 1;
+}
+.meterAlertDot {
+  flex: none;
+  margin: 0 4px;
+  color: var(--fg-faint);
+  opacity: 0.65;
+}
+.meterValue {
+  line-height: 1;
+}
+.usageRing {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+.usageRingTrack {
+  fill: none;
+  stroke: color-mix(in srgb, currentColor 22%, transparent);
+  stroke-width: 1.75;
+}
+.usageRingArc {
+  fill: none;
+  stroke: var(--fg-muted);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  transition:
+    stroke-dashoffset 200ms var(--ease),
+    stroke var(--dur-fast) var(--ease);
+}
+
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  margin-top: 4px;
+}
+.imageItem {
+  position: relative;
+  display: inline-flex;
+}
+.imageButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.image {
+  display: block;
+  max-width: 240px;
+  max-height: 160px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+/* Images a tool read (screenshots, crops): one row height whatever their size; a click shows the whole image. */
+.toolImages .image {
+  width: auto;
+  height: 96px;
+  max-width: 200px;
+  object-fit: cover;
+  object-position: top left;
+}
+.removeImage {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-popup);
+  box-shadow: 0 0 0 1px var(--border);
+  color: var(--fg);
+}
+/* Opaque on hover too: the icon button's own hover fill is translucent over the image. */
+.imageItem .removeImage:not(:disabled):hover {
+  background: color-mix(in srgb, var(--fg-strong) 8%, var(--bg-popup));
+  color: var(--fg-strong);
+}
+
+.attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-1-5);
+  margin-top: 4px;
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+.attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.contextMetadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin-top: 8px;
+  white-space: normal;
+}
+.contextChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  max-width: min(220px, 100%);
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  color: var(--fg-secondary);
+  background: var(--bg-elev);
+  font: var(--fs-tiny)/1.3 var(--font-ui);
+}
+.contextChip > svg,
+.contextChip > span:first-child:not(.contextChipText) {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.contextRecipientIcon {
+  color: var(--accent);
+}
+.contextChipText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The Changes tab: the file tree beside the diff of every file, under one toolbar. */
+.changes {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  color: var(--fg);
+  font-size: var(--fs-ui);
+}
+.changesSummary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline: var(--space-1-5);
+  font-size: var(--fs-small);
+  color: var(--fg-subtle);
+  white-space: pre;
+}
+.change {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.changeName {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.changeDir {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-left: 4px;
+  color: var(--fg-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.changeStat {
+  flex: none;
+  padding-right: 8px;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Group and commit rows of the grouped Changes pane. */
+.changeGroup {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+.changeGroupName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+.changeCommit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+.changeCommitHash {
+  flex: none;
+  color: var(--fg-subtle);
+  font-family: var(--agent-font-code, var(--font-mono));
+}
+.changeCommitSummary {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.changeCommitTime {
+  flex: none;
+  color: var(--fg-subtle);
+  font-size: var(--fs-small);
+}
+
+.added {
+  color: var(--vcs-added);
+}
+.removed {
+  color: var(--danger);
+}
+
+/* Subagents: a card per subagent in its parent's conversation, and the way into its own. */
+.subagent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-elev);
+}
+.subagentHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.subagentOpen {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border: 0;
+  border-radius: var(--radius-row);
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+}
+.subagentOpen:hover {
+  background: var(--bg-hover);
+}
+.subagentTitle {
+  flex: none;
+  max-width: 50%;
+  font-weight: 600;
+  color: var(--fg-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subagentDescription {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subagentMeta {
+  flex: none;
+  margin-left: auto;
+  color: var(--fg-subtle);
+  font-size: var(--agent-fs-small, var(--fs-small));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.subagentActivity {
+  padding-left: 22px;
+  color: var(--fg-muted);
+  font-family: var(--agent-font-code, var(--font-mono));
+  font-size: var(--agent-fs-small, var(--fs-small));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subagentSection > summary {
+  padding-left: 22px;
+  color: var(--fg-muted);
+  font-size: var(--agent-fs-small, var(--fs-small));
+  cursor: default;
+  list-style: none;
+}
+.subagentSection > summary::-webkit-details-marker {
+  display: none;
+}
+.subagentSection > summary:hover {
+  color: var(--fg);
+}
+.subagentSection > :not(summary) {
+  margin: 4px 0 2px 22px;
+}
+.subagentReply {
+  max-height: 320px;
+  overflow: auto;
+}
+.done {
+  color: var(--success);
+}
+
+.subagentBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 30px;
+  padding: 0 8px 0 6px;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+.crumbs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  overflow: hidden;
+}
+.crumb {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.crumb:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+.crumbCurrent {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--fg-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.messageFrom {
+  margin-bottom: 2px;
+  color: var(--fg-subtle);
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+
+.readOnly {
+  flex: none;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+
+.subagentStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+/* Flat like the toolbar chips: no frame at rest, the toolbar hover when the pointer is on it. */
+.subagentChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  max-width: 240px;
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-toolbar-button);
+  background: transparent;
+  color: var(--fg-secondary);
+  font: inherit;
+  font-size: var(--fs-small);
+}
+.subagentChip:hover {
+  background: var(--bg-toolbar-hover);
+  color: var(--fg);
+}
+.subagentChipTitle {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* An open AskUserQuestion: every question with its options, answered at once in the conversation. */
+.questionCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-elev);
+  font-size: var(--agent-fs-ui, var(--fs-ui));
+  container: question-card / inline-size;
+}
+/* A question that outlived its turn waits above the composer, at the composer's width. */
+.questionCardPinned {
+  flex: none;
+  max-height: 50vh;
+  overflow-y: auto;
+  width: 100%;
+  max-width: var(--session-content-width);
+  margin: 0 auto 8px;
+}
+.fitWidth .questionCardPinned {
+  width: calc(100% - var(--space-3) * 2);
+  max-width: none;
+}
+.questionTabCheck {
+  flex: none;
+  color: var(--accent);
+}
+/* All questions share one grid cell: the card keeps the tallest question's height. */
+.questionPanels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.questionPanel {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.questionPanelHidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* The shown preview re-enables visibility, which would escape the hidden panel. */
+.questionPanelHidden .questionPreviewActive {
+  visibility: hidden;
+}
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.questionText {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--fg-strong);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.questionTag {
+  margin: 0 8px 0 0;
+  padding: 1px 6px;
+  border-radius: var(--radius-small);
+  background: var(--bg-hover);
+  color: var(--fg-muted);
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+.questionLabel .questionTag {
+  margin: 0 0 0 8px;
+}
+.question .questionOption {
+  display: flex;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: var(--radius-row);
+}
+/* Each option is a card of its own: separate targets, not one list with hairlines. */
+.question .questionChoices > * {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+}
+.question .questionChoices > *:hover {
+  border-color: var(--border-strong);
+}
+.question .questionChoices > *:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+.question .questionOption:hover {
+  background: var(--bg-hover);
+}
+.questionOption > :first-child {
+  margin-top: 1px;
+}
+.questionOption > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+.questionChoice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.questionOptionText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.questionLabel {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+.questionDescription {
+  color: var(--fg-muted);
+  font-size: var(--agent-fs-small, var(--fs-small));
+  overflow-wrap: anywhere;
+}
+.questionKey {
+  flex: none;
+  color: var(--fg-subtle);
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+.questionOther {
+  margin: 2px 0 0 30px;
+}
+.questionBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+.questionChoices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+@container question-card (min-width: 640px) {
+  .questionBodyWithPreview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+  }
+  .questionBodyWithPreview .questionPreview {
+    margin: 0;
+  }
+}
+.questionPreview {
+  display: grid;
+  min-width: 0;
+  margin: 0 0 0 30px;
+}
+.questionPreviewItem {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  gap: var(--space-1);
+  min-width: 0;
+  visibility: hidden;
+}
+.questionPreviewActive {
+  visibility: visible;
+}
+.questionPreviewCaption {
+  color: var(--fg-muted);
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+.questionPreviewBody {
+  margin: 0;
+  padding: 8px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-editor);
+  font-family: var(--agent-font-code, var(--font-mono));
+  font-size: var(--agent-fs-code, var(--fs-code));
+}
+.questionPreviewEmpty {
+  padding: 8px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-small);
+  color: var(--fg-subtle);
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+.questionActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.questionPager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+.questionPage {
+  color: var(--fg-subtle);
+  font-size: var(--agent-fs-small, var(--fs-small));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* An agent's form (ACP elicitation): its message, then every field at once, in the question card. */
+.formMessage {
+  margin: 0;
+  color: var(--fg-strong);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Reasoning while it streams (auto): bounded, its tail in view. */
+.thoughtLive .thoughtBody {
+  max-height: calc(var(--h-row) * 4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column-reverse;
+  mask-image: linear-gradient(to bottom, transparent, black 40%);
+}
+
+/* A finished turn's work, folded under its message. */
+.turnFold > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.turnFold > summary::-webkit-details-marker {
+  display: none;
+}
+.turnFold[open] > summary > .processChevron {
+  transform: rotate(90deg);
+}
+.turnBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 2px 0 0 10px;
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--border);
+}
+
+/* Above the composer: what waits for the user, the plan and changes, what runs now. */
+.tray {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+.tray:empty {
+  display: none;
+}
+.trayAsk {
+  min-width: 0;
+}
+.trayStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.trayChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: var(--h-row);
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-row);
+  background: none;
+  color: var(--fg-secondary);
+  font: inherit;
+  font-size: var(--fs-small);
+}
+.trayChip:hover,
+.trayChip[aria-expanded="true"] {
+  background: var(--bg-toolbar-hover);
+  color: var(--fg);
+}
+.trayPlan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  padding: 2px var(--space-2) 4px calc(var(--space-2) * 2);
+  font-size: var(--fs-small);
+}
+.planCurrent {
+  color: var(--fg);
+}
+
+/* Work in progress: a light sweeps across its label. The conversation's one spinner is the
+   working row at its end. */
+.shimmer {
+  background: linear-gradient(90deg, var(--fg-muted) 40%, var(--fg) 50%, var(--fg-muted) 60%) 0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .shimmer {
+    animation: none;
+    background: none;
+    color: var(--fg-muted);
+  }
+}
+
+.processBody.processBodyFlat {
+  border-left: 0;
+  padding-left: 0;
+  margin-top: 0;
+}
+
+/* Short threads stay anchored near the composer instead of floating at the top;
+   author avatars come from generic conversationSnapshots.avatarDataUrl. */
+.stream > .conversationRow:first-of-type {
+  margin-top: auto;
+}
+.authorAvatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+/* Conversation loading shimmer skeleton (generic across local & remote providers). */
+.loadingShimmer {
+  margin-top: auto;
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 18px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.shimmerGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.shimmerGroupUser {
+  align-items: flex-end;
+}
+
+.shimmerHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.shimmerAvatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--fg) 7%, transparent) 25%,
+    color-mix(in srgb, var(--fg) 15%, transparent) 50%,
+    color-mix(in srgb, var(--fg) 7%, transparent) 75%
+  );
+  background-size: 240% 100%;
+  animation: shimmerSurface 1.6s ease-in-out infinite;
+}
+
+.shimmerAuthor {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.shimmerLines {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.shimmerBar,
+.shimmerBubble {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--fg) 5.5%, transparent) 25%,
+    color-mix(in srgb, var(--fg) 13%, transparent) 50%,
+    color-mix(in srgb, var(--fg) 5.5%, transparent) 75%
+  );
+  background-size: 240% 100%;
+  animation: shimmerSurface 1.6s ease-in-out infinite;
+}
+
+.shimmerBar {
+  height: 11px;
+}
+
+.shimmerBarFull {
+  width: 92%;
+}
+
+.shimmerBarWide {
+  width: 74%;
+}
+
+.shimmerBarMid {
+  width: 52%;
+}
+
+.shimmerBarShort {
+  width: 110px;
+}
+
+.shimmerBubble {
+  width: min(260px, 62%);
+  height: 30px;
+  border-radius: 12px;
+}
+
+.shimmerStatusRow {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.shimmerPulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.85;
+  animation: shimmerDotPulse 1.4s ease-in-out infinite;
+}
+
+.shimmerStatusText {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@keyframes shimmerSurface {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes shimmerDotPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmerAvatar,
+  .shimmerBar,
+  .shimmerBubble,
+  .shimmerPulseDot {
+    animation: none;
+  }
+}
+
+/* Tool calls: a muted icon by what the call does, its end and time on the right. Colour is kept for
+   failures; a running call shows one spinner and nothing else moves. */
+.toolKindIcon {
+  flex: none;
+  color: var(--fg-muted);
+}
+.toolDir {
+  flex: none;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 4px;
+  border-radius: var(--radius-small);
+  background: var(--bg-hover);
+  color: var(--fg-muted);
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+.toolPath {
+  flex: none;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 4px;
+  border: none;
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-size: var(--agent-fs-small, var(--fs-small));
+  cursor: pointer;
+}
+.toolPath:hover {
+  text-decoration: underline;
+}
+.toolEnd {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin-left: auto;
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+.toolDone {
+  color: var(--success);
+}
+.toolSpinner {
+  color: var(--fg-muted);
+}
+/* Only a failed command shows its exit code. */
+.exitCode {
+  flex: none;
+  color: var(--danger);
+  font-family: var(--agent-font-code, var(--font-mono));
+  font-size: var(--agent-fs-small, var(--fs-small));
+}
+.terminalBlock {
+  margin: 4px 0 4px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--bg-elev);
+  overflow: hidden;
+}
+.terminalCommand,
+.terminalOutput {
+  margin: 0;
+  padding: 6px 10px;
+  font-family: var(--agent-font-code, var(--font-mono));
+  font-size: var(--agent-fs-small, var(--fs-small));
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.terminalOutput {
+  max-height: 240px;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+  color: var(--fg-muted);
+}
+.prompt {
+  color: var(--fg-subtle);
+  user-select: none;
+}
+.thoughtTook {
+  flex: none;
+  margin-left: 6px;
+  color: var(--fg-subtle);
+}
+/* The agent of an open conversation, as the control that carries it on with another. */
+.agentSwitch {
+  flex: none;
+  padding: 1px var(--space-1-5);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.agentSwitch:hover {
+  border-color: var(--fg-muted);
+}
+
+/* Where a conversation was carried on from: one quiet line across the column. */
+.carried {
+  display: flex;
+  gap: var(--space-1-5);
+  align-items: baseline;
+  width: 100%;
+  padding: var(--space-1-5) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--fs-small);
+  text-align: left;
+  cursor: pointer;
+  flex-wrap: wrap;
+  text-align: left;
+}
+.carried > :first-child {
+  flex: none;
+}
+.carried:disabled {
+  cursor: default;
+}
+.carriedFrom {
+  min-width: 0;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Before a conversation is carried on: what will be said to the next agent, in the
+   column, where the composer was. */
+.carry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.carryTitle {
+  font-weight: 600;
+}
+.carryNote {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+}
+.carryProblem {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--fs-small);
+}
+.carryText summary {
+  cursor: pointer;
+  font-size: var(--fs-small);
+}
+.carryText pre {
+  max-height: 40vh;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2);
+  overflow: auto;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  white-space: pre-wrap;
+}
+.carryActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+/* One primary action; the other is words. */
+.carryCancel {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.carryCancel:hover {
+  color: var(--fg);
+}
+/* Solid, and not the accent: red is the game's one decision (Keep), which may be in view. */
+.carryGo {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--fg-strong);
+  border-radius: 3px;
+  background: var(--fg-strong);
+  color: var(--bg-app);
+  font: inherit;
+  cursor: pointer;
+}
+.agentSwitch:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+/* The agent's name is short and is the control: it is never cut. In a narrow column the
+   model beside it gives way first, to a row of its own if it must. */
+.fact.agentSwitch {
+  flex: none;
+}
+.fact.agentSwitch .factText {
+  overflow: visible;
+}
+/* A long answer shows its start; the rest fades into the column until it is opened. */
+.answerClamped {
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+}
+
+/* In a game's layout the box is 10 from the column's edges, as in the frame. */
+:global(:root[data-studio-layout]) .composerArea {
+  gap: var(--space-2);
+  padding: var(--space-2) 10px 10px;
+}
+
+/* A turn's work counted in steps ("4 steps · 0:42"): one quiet line as wide as its words, the
+   chevron after them, turning down when it is open. */
+.stepsFold > .processSummary {
+  width: auto;
+  min-height: 20px;
+  gap: var(--space-1);
+  padding: 0;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+.stepsFold > .processSummary:hover {
+  background: none;
+  color: var(--ink);
+}
+/* Under it the steps, as the frame's .vxa-kids: 14 in from the fold's head, no guide line, 4
+   up under it, 2 apart; each step 18 high, 11.5 in the third ink, its mark at the left. A turn's
+   fold holding a run keeps one 14, not two. */
+.stepsFold > .turnBody,
+.stepsFold.processRun > .processBody {
+  margin: -4px 0 0;
+  padding-left: 14px;
+  border-left: 0;
+  gap: var(--space-0-5);
+}
+.stepsFold > .turnBody .processBody {
+  margin: 0;
+  padding-left: 0;
+  border-left: 0;
+  gap: var(--space-0-5);
+}
+.stepsFold .toolEntry .tool {
+  min-height: 18px;
+  height: 18px;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+.stepsFold .toolEntry .toolTitle {
+  font-size: inherit;
+}
+
+/* In a game's layout one sign says the agent works: the step at work, its mark turning in green
+   at the left, no indent. The time is the head's ("Working · 0:42"): no working line under the
+   steps and no state word under the composer; a retry of the agent's own still says so. */
+:global(:root[data-studio-layout]) .working:not(:has(.retrying)),
+:global(:root[data-studio-layout]) .statusBar {
+  display: none;
+}
+:global(:root[data-studio-layout]) .toolEntry .toolChevronSpacer {
+  display: none;
+}
+:global(:root[data-studio-layout]) .tool:has(> .shimmer) > svg {
+  display: none;
+}
+:global(:root[data-studio-layout]) .tool:has(> .shimmer) > .toolState {
+  order: -1;
+  margin-left: 0;
+}
+:global(:root[data-studio-layout]) .tool:has(> .shimmer) > .toolState > svg {
+  width: 14px;
+  height: 14px;
+  color: var(--grn);
+}
+/* A done or stopped step's mark, and a stopped step's words, in the third ink. */
+:global(:root[data-studio-layout]) .tool > .toolState,
+:global(:root[data-studio-layout]) .tool > svg {
+  color: var(--ink3);
+}
+:global(:root[data-studio-layout]) .tool > .toolState:has([aria-label="Failed"]) {
+  color: var(--red);
+}
+:global(:root[data-studio-layout]) .tool > .shimmer {
+  color: var(--ink);
+}
+/* The agent in the composer's row, as the row's other words: 11.5 px in the second ink. */
+[data-plain] .fact {
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  color: var(--ink2);
+  font-size: 11.5px;
+}
+/* The marks drawn in colours of their own take the state's colour instead. */
+:global(:root[data-studio-layout]) .tool > .toolState svg [fill]:not([fill="none"]) {
+  fill: currentColor;
+}
+:global(:root[data-studio-layout]) .tool > .toolState svg [stroke]:not([stroke="none"]) {
+  stroke: currentColor;
+}
+/* Where a step is (StepPlace.tsx): the file's name at the end of the line, as the frame's link. */
+.stepPlace {
+  flex: none;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.stepPlace + .toolState {
+  margin-left: var(--space-1-5);
+}
+/* In the plain conversation that name is a step's one place: the links to a call's files that
+   follow its title elsewhere are not drawn beside it. */
+.stream[data-plain] .toolPath {
+  display: none;
+}
+.meterButton {
+  composes: meter;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  padding: 0 5px;
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+.meterButton:hover,
+.meterButton[aria-expanded="true"] {
+  background: var(--bg-toolbar-hover);
+  color: var(--fg);
+}
+.meterButton:hover .usageRingArc,
+.meterButton[aria-expanded="true"] .usageRingArc {
+  stroke: currentColor;
+}
+.meterButton:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: -1px;
+}
+.meterWarning,
+.meterWarning:hover,
+.meterWarning[aria-expanded="true"] {
+  color: var(--warning);
+}
+.meterDanger,
+.meterDanger:hover,
+.meterDanger[aria-expanded="true"] {
+  color: var(--danger);
+}
+.meterWarning .usageRingArc,
+.meterDanger .usageRingArc {
+  stroke: currentColor;
+}
+.meterWarning .meterValue,
+.meterDanger .meterValue {
+  font-weight: 500;
+}
+.limitsList {
+  display: grid;
+  gap: var(--space-2-5, 10px);
+}
+.limitsRow {
+  display: grid;
+  gap: 5px;
+}
+.limitsRowHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.limitsRowName {
+  color: var(--fg);
+  font-size: var(--fs-small);
+}
+.limitsRowPercent {
+  color: var(--fg-secondary);
+  font-size: var(--fs-small);
+}
+.meterWarning .limitsRowPercent {
+  color: var(--warning);
+  font-weight: 500;
+}
+.meterDanger .limitsRowPercent {
+  color: var(--danger);
+  font-weight: 500;
+}
+.limitsTrack {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+.limitsFill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--fg-muted);
+}
+.meterWarning .limitsFill {
+  background: var(--warning);
+}
+.meterDanger .limitsFill {
+  background: var(--danger);
+}
+.limitsReset {
+  color: var(--fg-subtle);
+  font-size: var(--fs-tiny, var(--fs-small));
+}
+.contextPopover {
+  max-width: calc(100vw - 24px);
+}
+.contextPopover[data-positioned],
+.contextClosing[data-positioned] {
+  animation: none;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.contextClosing {
+  composes: contextPopover;
+  pointer-events: none;
+}
+.contextClosing.contextPopover[data-positioned] {
+  opacity: 0;
+}
+@starting-style {
+  .contextPopover[data-positioned] {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contextPopover[data-positioned] {
+    transition: none;
+  }
+}
+.contextDetails {
+  display: grid;
+  gap: var(--space-2-5, 10px);
+  width: min(296px, 82vw);
+  padding: var(--space-3);
+  color: var(--fg-secondary);
+  font-size: var(--fs-ui);
+  font-variant-numeric: tabular-nums;
+}
+.sessionInfoHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--fg);
+}
+.sessionInfoModel {
+  color: var(--fg-subtle);
+  font-size: var(--fs-small);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sessionInfoRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.sessionInfoStrong {
+  color: var(--fg);
+  font-weight: 600;
+}
+.sessionInfoValue {
+  color: var(--fg);
+  font-size: var(--fs-small);
+}
+.sessionInfoPercent {
+  color: var(--fg);
+  font-weight: 500;
+}
+.meterWarning .sessionInfoPercent {
+  color: var(--warning);
+}
+.meterDanger .sessionInfoPercent {
+  color: var(--danger);
+}
+.sessionInfoSection {
+  display: grid;
+  gap: var(--space-2);
+}
+.sessionInfoDivided {
+  padding-top: var(--space-2-5, 10px);
+  border-top: 1px solid var(--border);
+}
+.sessionInfoSectionTitle {
+  color: var(--fg);
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+.contextProgressTrack {
+  display: flex;
+  height: 5px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--border);
+}
+.contextProgressFill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.contextProgressFill.meterWarning {
+  background: var(--warning);
+}
+.contextProgressFill.meterDanger {
+  background: var(--danger);
+}
+.contextReservedFill {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, var(--accent), var(--accent) 2px, transparent 2px, transparent 4px);
+  opacity: 0.75;
+}
+.contextReservedLegend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  color: var(--fg-subtle);
+  font-size: var(--fs-small);
+  justify-self: start;
+}
+.contextReservedSwatch {
+  width: 10px;
+  height: 8px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(-45deg, var(--accent), var(--accent) 2px, transparent 2px, transparent 4px);
+}
+.contextBreakdownGroup {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: 2px;
+}
+.contextBreakdownTitle {
+  color: var(--fg);
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+.contextBreakdownList {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contextBreakdownRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--fg-secondary);
+  font-size: var(--fs-small);
+}
+.contextBreakdownShare {
+  color: var(--fg);
+}
+.sessionInfoMuted {
+  color: var(--fg-subtle);
+  font-size: var(--fs-small);
+}
+.sessionInfoError {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--fs-small);
+}
+.contextCompact {
+  width: 100%;
+  justify-content: center;
+}
+
+/* An agent's ask as the studio's card (session/AskCard.tsx; agents frame 3): who asks, its
+   words quoted, the answers as buttons. */
+.askCard {
+  display: grid;
+  gap: var(--space-1-5);
+  /* Inset from the column's edges by 10, as in the composer's tray, where the tray is the inset. */
+  margin: 0 10px 8px;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s2);
+}
+/* In the composer's tray the inset is the tray's (10); a conversation's row is inset 12, so
+   there the card reaches 2 out on each side to the same 10 (agents frame 3). */
+/* In a game the permission ask is drawn in the conversation, above the trial's rows
+   (studio/AskAbove.tsx); the composer's tray does not draw it a second time. */
+:global(:root[data-studio-layout]) .trayAsk:has(.askCard) {
+  display: none;
+}
+/* There it is the conversation's next item, 7 under the one before, the frame's gap between a
+   conversation's items: the stream gives up its padding under it. An agent that waits on a
+   question too ends its stream with that card, whose 8 under it and the stream's 8 to its
+   empty last row the permission card takes back. */
+:global(:root[data-studio-layout]) .streamArea:has(+ * .askCard) .stream[data-plain] {
+  padding-bottom: var(--stream-slack, 0px);
+}
+:global(:root[data-studio-layout]) .streamArea + * .askCard {
+  margin-top: 7px;
+}
+:global(:root[data-studio-layout]) .streamArea:has(.askCard) + * .askCard {
+  margin-top: -9px;
+}
+.trayAsk .askCard {
+  margin: 0 0 8px;
+}
+.conversationRow .askCard {
+  margin: 0 -2px 8px;
+}
+.askHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 16px;
+  font-size: 11.5px;
+  color: var(--ink3);
+}
+.askHead svg {
+  color: var(--amb);
+}
+.askHead b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.askWaiting {
+  margin-left: auto;
+  font: 400 10.5px/14px var(--mn);
+  color: var(--ink3);
+}
+.askWords {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.askCommand {
+  padding: 3px 8px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  font: 400 11px/16px var(--mn);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.askAnswers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+/* A permission's answers sit at the right, as the frame's; a question's run from the left. */
+.askAnswers[data-permission] {
+  justify-content: flex-end;
+}
+.askAnswers small {
+  margin-right: auto;
+  font-size: 11px;
+  color: var(--ink4);
+}
+.askButton {
+  /* One line each, never taller than its box: a long allowance is cut, its words whole on hover. */
+  height: 24px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s1);
+  font-size: 12px;
+  color: var(--ink);
+}
+/* The kit's quiet button: no fill, the quiet line, the second ink. */
+.askButton[data-quiet] {
+  border-color: var(--ln);
+  background: transparent;
+  color: var(--ink2);
+}
+.askButton[data-primary] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--s0);
+}
+.askButton:not([data-primary]):hover:not(:disabled) {
+  background: var(--s3);
+}
+/* An answered ask, as a step of the conversation. */
+.askStep {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  min-height: 22px;
+  font-size: 12.5px;
+  color: var(--ink2);
+}
+.askStepMark {
+  flex: none;
+  color: var(--ink4);
+}
+.askStepText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.askStepFold > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.askStepFold > summary::-webkit-details-marker {
+  display: none;
+}
+.askStepFold > .askCommand {
+  margin: 2px 0 6px 22px;
+}
+.askStepOutcome {
+  flex: none;
+  font: 400 10.5px/14px var(--mn);
+  color: var(--ink3);
+}
+.askError {
+  font-size: 11.5px;
+  color: var(--red);
+}

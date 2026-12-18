@@ -1,0 +1,124 @@
+/* agents frame 8 uses the landing card's head and text; each hand occupies two lines. */
+.hand {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 1px var(--space-2);
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--ln2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hand b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.lines {
+  color: var(--ink3);
+  font: 400 11.5px/16px var(--mn);
+}
+.about {
+  grid-column: 2;
+  color: var(--ink2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.verdict {
+  grid-row: 1;
+  grid-column: 3;
+  align-self: center;
+  font-weight: 500;
+}
+.verdict[data-passes="true"] {
+  color: var(--grn);
+}
+.verdict[data-passes="false"] {
+  color: var(--red);
+}
+.way {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 0 var(--space-1-5);
+  width: calc(100% - 12px);
+  margin: 0 6px;
+  padding: 5px 8px 6px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.way b {
+  font-weight: 500;
+}
+.way > span:last-child {
+  grid-column: 2;
+  color: var(--ink3);
+}
+.way:hover:not(:disabled) {
+  background: var(--s3);
+}
+.way:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.way:focus-visible {
+  outline: 1px solid var(--ink2);
+}
+.test {
+  display: flex;
+  gap: var(--space-1);
+  padding: 8px 12px;
+}
+.test button {
+  min-width: 0;
+  border: 1px solid var(--ln3);
+  border-radius: 6px;
+  background: var(--s2);
+  color: var(--ink);
+  font: inherit;
+  padding: 4px 8px;
+}
+.picker {
+  flex: 1;
+  text-align: left;
+}
+.test button:disabled {
+  color: var(--ink4);
+}
+
+.way > svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--ink3);
+  stroke-width: 1.5px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: 8px 12px;
+}
+.controls button {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.finding b {
+  display: inline;
+}
+.finding b[data-failed="true"] {
+  color: var(--red);
+}
+.finding > span {
+  display: inline;
+}
+
+/* The picked hand's own card keeps its height: the test row follows it, not the pane's foot. */
+.above {
+  flex: none;
+}

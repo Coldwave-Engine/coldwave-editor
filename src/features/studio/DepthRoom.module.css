@@ -1,0 +1,30 @@
+/*
+ * The world round the game's own picture in a 3D game's pane, as the depth frame's game view
+ * draws it: the whole pane, dimmed with the dark room at 62% outside the game's picture, and
+ * a line of the stage's ink at half round it.
+ */
+
+.surround {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.world,
+.over {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dim {
+  fill: color-mix(in srgb, var(--pit) 62%, transparent);
+}
+
+.edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--stage-fg) 50%, transparent);
+  stroke-width: 1;
+}

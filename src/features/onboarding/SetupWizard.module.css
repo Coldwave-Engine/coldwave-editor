@@ -1,0 +1,742 @@
+.dialogShell {
+  --wizard-accent: var(--accent);
+  --wizard-surface: color-mix(in srgb, var(--fg) 3.5%, transparent);
+  --wizard-surface-hover: color-mix(in srgb, var(--fg) 6.5%, transparent);
+  --wizard-border: color-mix(in srgb, var(--fg) 9.5%, transparent);
+}
+
+/* ── Pre-Launch Full-Window Installer Surface ── */
+.startupScreen {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-dialog, 900) - 2);
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(80% 55% at 22% 8%, color-mix(in srgb, var(--accent) 5.5%, transparent), transparent 65%),
+    var(--bg-island, var(--bg-dialog, #141416));
+  color: var(--fg);
+}
+
+.startupViewport {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 28px 28px;
+  overflow: auto;
+}
+
+.startupFrame {
+  width: min(1040px, 100%);
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--wizard-border);
+  background: color-mix(in srgb, var(--bg-dialog, var(--bg-elev)) 96%, black);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.wizard {
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+  min-height: 516px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.wizardFull {
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 548px;
+  border-top: none;
+}
+
+.wizardFull .body {
+  max-height: none;
+}
+
+.startupFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 13px 20px;
+  background: color-mix(in srgb, var(--bg-dialog, var(--bg-elev)) 92%, black);
+}
+
+@media (max-width: 760px) {
+  .wizard {
+    grid-template-columns: 1fr;
+  }
+  .constellation {
+    display: none;
+  }
+}
+
+/* ── Left Showcase & Stepper Rail ── */
+.rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 20px 18px 18px;
+  border-right: 1px solid var(--border);
+  background:
+    radial-gradient(120% 75% at 15% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 62%),
+    color-mix(in srgb, var(--bg-dialog, var(--bg-elev)) 95%, black);
+  overflow: hidden;
+}
+
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.brandHeader {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.title {
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--fg-strong, var(--fg));
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+
+/* ── Animated SVG Plugin Constellation ── */
+.constellation {
+  position: relative;
+  width: 100%;
+  height: 214px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.constellationSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  color: var(--fg);
+}
+
+.orbitRingOuter {
+  transform-origin: 130px 122px;
+  animation: tcOrbitSpin 46s linear infinite;
+}
+
+.orbitRingInner {
+  transform-origin: 130px 122px;
+  animation: tcOrbitSpinReverse 32s linear infinite;
+}
+
+.spokeActive {
+  animation: tcSpokeGlow 3.2s ease-in-out infinite;
+}
+
+.spokePulse {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.constellationCore {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bg-dialog, #18181b) 92%, var(--accent) 8%);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 18px color-mix(in srgb, var(--accent) 14%, transparent);
+  animation: tcCoreBreathe 4s ease-in-out infinite;
+}
+
+.coreLogo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.orbitNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease;
+}
+
+.orbitNodeActive {
+  background: color-mix(in srgb, var(--bg-dialog, #18181b) 89%, var(--plugin-accent, var(--accent)) 11%);
+  border: 1px solid color-mix(in srgb, var(--fg) 15%, var(--border));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  animation: tcNodeFloat 4.8s ease-in-out infinite;
+}
+
+.orbitNodeIdle {
+  opacity: 0.32;
+  transform: translate(-50%, -50%) scale(0.88);
+  background: color-mix(in srgb, var(--bg-dialog, #18181b) 92%, var(--fg) 8%);
+  border: 1px solid var(--wizard-border);
+  filter: grayscale(0.75);
+}
+
+/* ── Vertical Stepper ── */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stepBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.stepBtn:hover:not(:disabled) {
+  background: var(--wizard-surface-hover);
+  color: var(--fg);
+}
+
+.stepActive {
+  background: color-mix(in srgb, var(--wizard-accent) 13%, transparent);
+  border-color: color-mix(in srgb, var(--wizard-accent) 42%, transparent);
+  color: var(--fg-strong, var(--fg));
+}
+
+.stepCompleted .stepBadge {
+  background: color-mix(in srgb, var(--success) 20%, transparent);
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 40%, transparent);
+}
+
+.stepBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--wizard-border);
+  background: var(--wizard-surface);
+  color: var(--fg-muted);
+  flex-shrink: 0;
+  transition: all 160ms ease;
+}
+
+.stepActive .stepBadge {
+  background: var(--wizard-accent);
+  border-color: var(--wizard-accent);
+  color: #fff;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--wizard-accent) 45%, transparent);
+}
+
+.stepCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.stepLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stepCaption {
+  font-size: 10.5px;
+  color: var(--fg-muted);
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Right Interactive Stage ── */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px 18px;
+  min-width: 0;
+  animation: tcStageFade 190ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.stageHeaderTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--wizard-accent) 78%, var(--fg-muted));
+}
+
+.quickToggles {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.quickDivider {
+  color: var(--fg-muted);
+  opacity: 0.5;
+}
+
+.linkBtn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--fg-muted);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.linkBtn:hover:not(:disabled) {
+  color: var(--fg-strong, var(--fg));
+  text-decoration: underline;
+}
+
+.linkBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stageTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--fg-strong, var(--fg));
+}
+
+.stageSubtitle {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+/* ── Shared Plugin Brand SVG Glyph ── */
+.pluginGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--plugin-accent, var(--fg));
+  filter: saturate(0.74);
+  flex-shrink: 0;
+}
+
+.pluginGlyph > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pluginIconTile {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--plugin-accent, var(--accent)) 7%, var(--wizard-surface));
+  border: 1px solid color-mix(in srgb, var(--fg) 11%, transparent);
+}
+
+/* ── 2-Column Plugin Cards ── */
+.pluginGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.pluginCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 11px 12px;
+  border: 1px solid var(--wizard-border);
+  border-radius: 10px;
+  background: var(--wizard-surface);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.pluginCard:hover {
+  background: var(--wizard-surface-hover);
+}
+
+.pluginCardChecked {
+  border-color: color-mix(in srgb, var(--wizard-accent) 34%, var(--border));
+  background: color-mix(in srgb, var(--wizard-accent) 4.5%, var(--wizard-surface));
+}
+
+.srCheckbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pluginCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pluginMetaRight {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.checkBoxUi {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid color-mix(in srgb, var(--fg) 24%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: all 140ms ease;
+}
+
+.checkBoxUiChecked {
+  background: var(--wizard-accent);
+  border-color: var(--wizard-accent);
+}
+
+.pluginCardText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.pluginCardTitle {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--fg-strong, var(--fg));
+}
+
+.pluginCategory {
+  font-size: 10.5px;
+  font-weight: 550;
+  color: var(--fg-muted);
+  opacity: 0.85;
+}
+
+.pluginSummary {
+  font-size: 11px;
+  line-height: 1.38;
+  color: var(--fg-muted);
+}
+
+/* ── Local SDKs ── */
+.toolList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.toolCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 11px 13px;
+  border: 1px solid var(--wizard-border);
+  border-radius: 10px;
+  background: var(--wizard-surface);
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg-strong, var(--fg));
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.rowSummary {
+  font-size: 11.5px;
+  color: var(--fg-muted);
+  line-height: 1.38;
+}
+
+.codeSample {
+  margin-top: 4px;
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  color: var(--wizard-accent);
+  background: color-mix(in srgb, var(--bg-dialog, #111) 80%, black);
+  border: 1px solid var(--wizard-border);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+  color: var(--fg-muted);
+}
+
+.pillConnected {
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 15%, transparent);
+}
+
+.pillAction {
+  color: var(--wizard-accent);
+  background: color-mix(in srgb, var(--wizard-accent) 16%, transparent);
+}
+
+.toolRowLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.toolRowLabel .checkBoxUi {
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+.toolCardSkipped {
+  opacity: 0.56;
+  background: transparent;
+}
+
+.inlineActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  flex-shrink: 0;
+}
+
+.miniBtn {
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 550;
+  border-radius: 6px;
+  border: 1px solid var(--wizard-border);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.miniBtn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+.miniBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── Footer Status Note ── */
+.footerMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.footerDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--wizard-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--wizard-accent) 60%, transparent);
+}
+
+.footerDotPulse {
+  animation: tcCoreBreathe 1.2s ease-in-out infinite;
+}
+
+.statusNote {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* ── Keyframes ── */
+@keyframes tcOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tcOrbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes tcNodeFloat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-3px);
+  }
+}
+
+@keyframes tcCoreBreathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@keyframes tcSpokeGlow {
+  0%,
+  100% {
+    stroke-opacity: 0.25;
+  }
+  50% {
+    stroke-opacity: 0.58;
+  }
+}
+
+@keyframes tcStageFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitRingOuter,
+  .orbitRingInner,
+  .orbitNodeActive,
+  .constellationCore,
+  .spokeActive,
+  .stage {
+    animation: none !important;
+  }
+}

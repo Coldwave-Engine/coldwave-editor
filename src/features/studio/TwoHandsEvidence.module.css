@@ -1,0 +1,54 @@
+/* Compare's test-only state occupies the same picture frame as BeforeAfter. */
+.evidence {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: auto;
+  padding: var(--space-3);
+  background: var(--s1);
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+.evidence header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--ln2);
+}
+.evidence header button {
+  margin-left: auto;
+}
+.runs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.runs section {
+  padding: var(--space-3);
+}
+.runs section + section {
+  border-left: 1px solid var(--ln2);
+}
+.evidence b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.evidence p {
+  margin: var(--space-2) 0;
+}
+.value {
+  color: var(--ink);
+  background: var(--s2);
+  font: 400 12px/16px var(--mn);
+}
+.failed {
+  color: var(--red);
+}
+
+.samples {
+  font: 400 11px/16px var(--mn);
+}

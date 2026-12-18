@@ -1,0 +1,160 @@
+/* PopupMenu, in the editor's kit (src/styles/kit.css): the raised surface with the strong
+   line, radius 8 and 4 inside; items 28 high, radius 5, in the second ink. Pointed at or
+   focused, an item is a step of surface; a checked one is the full ink and heavier, never a
+   fill. Shortcuts right-aligned in secondary text. */
+.popup[class] {
+  padding: 4px;
+  min-width: 180px;
+  overflow-x: hidden;
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s2);
+}
+.popup:not(.anchorWidthPopup) .menu {
+  max-width: 420px;
+}
+.titledPopup {
+  scroll-padding-block-start: calc(var(--h-list-row) + var(--space-1));
+}
+.menuHeading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: calc(var(--h-list-row) + var(--space-1));
+  padding-inline: var(--space-3);
+  /* The heading stays over the items as they scroll: on the menu's own surface, the kit's. */
+  background: var(--s2);
+  color: var(--fg-strong);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-ui);
+  outline: none;
+}
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-height: calc(var(--h-list-row) + 4px);
+  padding: 4px 8px 4px 6px;
+  border-radius: 5px;
+  color: var(--ink2);
+  text-align: left;
+  white-space: nowrap;
+  outline: none;
+}
+.item:focus-visible {
+  outline: none;
+}
+.active {
+  background: var(--s3);
+  color: var(--ink);
+}
+.item[aria-checked="true"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+.disabled {
+  color: var(--fg-faint);
+  cursor: default;
+}
+.danger {
+  color: var(--danger);
+  --icon-color: var(--danger);
+}
+.icon {
+  width: 16px;
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  /* A row's mark in the first ink, as the kit's menu draws it; dim with its row when it is off. */
+  --icon-color: currentColor;
+  color: var(--ink);
+}
+.disabled .icon {
+  color: inherit;
+}
+/* Numeric mnemonics (IDEA Select In): a fixed column left of the icon. */
+.mnemonic {
+  width: 10px;
+  flex: none;
+  font-family: var(--font-keys);
+  font-size: var(--fs-ui);
+  color: var(--ink3);
+  text-align: right;
+}
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.splitLabel {
+  display: flex;
+}
+.labelStart,
+.labelEnd {
+  min-width: 0;
+  overflow: hidden;
+  pointer-events: none;
+  text-overflow: ellipsis;
+}
+.labelEnd {
+  flex: none;
+  max-width: 50%;
+}
+/* A key, as the kit draws one: a small cap in the values' face; a long one is cut, as upstream's is. */
+.shortcut {
+  flex: none;
+  min-width: 0;
+  max-width: 50%;
+  margin-left: 24px;
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid var(--ln);
+  border-radius: 3px;
+  background: var(--s1);
+  color: var(--ink3);
+  font: 500 10px/14px var(--mn);
+}
+.subArrow {
+  flex: none;
+  width: 14px;
+  display: flex;
+  color: var(--fg-muted);
+  margin-inline-start: var(--space-1);
+}
+.separator {
+  height: 1px;
+  margin: 2px 0;
+  background: var(--ln2);
+}
+.header {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 2px 8px 0 6px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+.title {
+  display: flex;
+  align-items: center;
+  min-height: var(--h-list-row);
+  margin-bottom: var(--space-1);
+  padding-inline: var(--space-3);
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+/* Settings › Appearance › "Display icons in menu items" off: keep the column, drop the icon. */
+:global(:root[data-menu-icons="off"]) .icon[data-menu-icon] > * {
+  display: none;
+}

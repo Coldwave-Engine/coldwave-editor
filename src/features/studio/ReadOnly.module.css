@@ -1,0 +1,124 @@
+/* A game opened only to read (home.html, frame w12): the transport's line, the empty frame, the inspector's values. */
+
+/* Why nothing moves: the amber mark, the fact in ink, the reason quiet. */
+.say {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+/* The sentence is said whole, as the frame has it at 1442: the step buttons, which do nothing here,
+   close up for it (to 20 at the least, Surface's `.keys[data-unrun]`) before a word of it is cut.
+   Closed up, they still take their room: a longer sentence (a game's long name) ends in "…",
+   never over the keys or the clock. */
+*:has(> .say) > [role="toolbar"] {
+  flex: 0 1 auto;
+}
+
+.say {
+  flex: 0 0.0001 auto;
+}
+
+.say > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mark {
+  flex: none;
+  color: var(--amb);
+}
+
+.what {
+  color: var(--ink);
+}
+
+.sep {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  margin: 0 8px;
+  background: var(--ln);
+}
+
+/* The filled button's key: outlined, as Continue's on the landing. */
+.run > span {
+  border-color: var(--ink4);
+  background: none;
+  color: var(--s4);
+}
+
+/* The game's frame, where its picture will be: an outline on the stage's own dark. */
+/* In the middle of the picture's pane, its line outside it: the box is the game's frame itself. */
+.frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: 100%;
+  max-height: 100%;
+  outline: 1px solid color-mix(in srgb, var(--stage-fg) 50%, transparent);
+  translate: -50% -50%;
+}
+
+.tag {
+  top: 26px;
+  left: 26px;
+  z-index: 2;
+}
+
+.tagName {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* The inspector's head: a folder, not a picture. */
+.look {
+  color: var(--ink3);
+}
+
+.pair {
+  flex-wrap: nowrap;
+}
+
+.value {
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.shut {
+  cursor: default;
+}
+
+/* A thing read from its text (home.html, w6): its values as written, in the code's letters. */
+.written {
+  color: var(--ink);
+  font: 500 11.5px/16px var(--mn);
+  overflow-wrap: anywhere;
+}
+.sum {
+  max-width: 60%;
+  font-family: var(--mn);
+}
+/* The name the engine quotes (home.html, .vxh-badv). */
+.wrong {
+  text-decoration: underline wavy var(--red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;
+}
+.saidRow {
+  align-items: start;
+}
+.said {
+  padding: 2px 0;
+  font-size: 11px;
+  line-height: 16px;
+}

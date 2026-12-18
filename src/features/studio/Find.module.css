@@ -1,0 +1,311 @@
+/* Find anything: the bar's field as the query, and the panel of 752 hanging under it. */
+/* Under the bar's line (its 37th row), so the bar stays as it is drawn. */
+.scrim {
+  position: fixed;
+  inset: 37px 0 0;
+  z-index: 70;
+  background: var(--s0);
+  opacity: 0.6;
+}
+
+.field {
+  position: fixed;
+  z-index: 72;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 1px solid var(--ln3);
+  border-radius: 6px;
+  background: var(--s0);
+  color: var(--ink);
+  font: 400 12px/16px var(--ui);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+
+.input::placeholder {
+  color: var(--ink4);
+}
+
+.panel {
+  position: fixed;
+  z-index: 71;
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr);
+  grid-template-rows: 440px 28px;
+  width: 752px;
+  overflow: hidden;
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s2);
+  box-shadow:
+    0 20px 48px var(--sh),
+    0 2px 6px var(--sh);
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+}
+
+.results {
+  min-height: 0;
+  padding: 2px 0 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  padding: 4px 12px 0;
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.head span {
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  column-gap: var(--space-2);
+  align-items: center;
+  height: 26px;
+  padding: 0 10px 0 12px;
+  color: var(--ink2);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.row > svg {
+  color: var(--ink3);
+}
+
+.row[aria-selected="true"] {
+  background: var(--s4);
+  color: var(--ink);
+}
+
+.row[aria-selected="true"] > svg,
+.row[aria-selected="true"] .end {
+  color: var(--ink2);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.name b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.code {
+  font: 400 11px/16px var(--mn);
+}
+
+.said {
+  margin-left: 8px;
+  color: var(--ink3);
+}
+
+/* The state of a switch that cannot turn in this game. */
+.said.idle {
+  color: var(--ink4);
+}
+
+.end {
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+}
+
+.preview {
+  min-width: 0;
+  padding: 12px 12px 0;
+  overflow: hidden;
+  border-left: 1px solid var(--ln);
+  background: var(--s1);
+}
+
+.pic {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--pit);
+}
+
+.pic canvas {
+  display: block;
+  width: 333px;
+  height: 168px;
+  image-rendering: pixelated;
+}
+
+/* An asset in front: its picture, or its mark, in the middle. */
+.pic.big {
+  display: grid;
+  place-items: center;
+  color: var(--ink2);
+}
+
+.pic.big canvas {
+  width: auto;
+  height: auto;
+}
+
+.pic.big .bigMark {
+  width: 120px;
+  height: 120px;
+  stroke-width: 0.5;
+}
+
+.outline {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--ink);
+  pointer-events: none;
+}
+
+.picName {
+  translate: 0 0;
+}
+
+.pvHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 10px 0 6px;
+}
+
+.pvHead b {
+  color: var(--ink);
+  font: 600 13px/16px var(--ui);
+}
+
+.pvHead span {
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+}
+
+.pvText {
+  margin: 0 0 8px;
+  color: var(--ink2);
+  line-height: 17px;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  height: 22px;
+  color: var(--ink3);
+}
+
+.fact > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  font: 400 11px/16px var(--mn);
+}
+
+/* What a part is when it has no values: in the third ink, as the inspector says it. */
+.fact > span.quiet {
+  color: var(--ink3);
+  font: 400 12px/16px var(--ui);
+}
+
+.src {
+  margin: 8px -12px 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--ln2);
+  font: 400 11px/17px var(--mn);
+}
+
+.srcLine {
+  display: flex;
+  height: 17px;
+  padding-right: 10px;
+  color: var(--ink2);
+}
+
+.srcLine[data-current] {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.srcN {
+  flex: none;
+  width: 34px;
+  padding-right: 10px;
+  color: var(--ink4);
+  text-align: right;
+}
+
+.srcT {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+/* A line's words in the frame's inks: the language's own, names and numbers, comments, strings, types. */
+.srcT [data-ink="k"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.srcT [data-ink="a"],
+.srcT [data-ink="n"] {
+  color: var(--ink);
+}
+
+.srcT [data-ink="c"],
+.srcT [data-ink="p"] {
+  color: var(--ink3);
+}
+
+.srcT [data-ink="s"] {
+  color: var(--nm);
+}
+
+.srcT [data-hit] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: 0 10px 0 12px;
+  border-top: 1px solid var(--ln);
+  color: var(--ink3);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* A key and its words are one group: 16 to the next key, as the frame's. */
+.foot > [data-says] {
+  margin-right: 10px;
+}

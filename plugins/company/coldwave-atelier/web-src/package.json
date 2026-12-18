@@ -1,0 +1,20 @@
+{
+  "name": "coldwave-atelier-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test core.test.mjs transactions.test.mjs tools.test.mjs ide-adapter.test.mjs recovery.test.mjs recovery-flow.test.mjs tool-admission.test.mjs engine-chrome.test.mjs image-gesture.test.mjs settle-gesture.test.mjs library-import.test.mjs save-drain.test.mjs library-controller.test.mjs operation-errors.test.mjs font-readiness.test.mjs scene-normalization.test.mjs svg-export-build.test.mjs proposal-preview.test.mjs preview-svg.test.mjs",
+    "probe": "node browser.test.mjs",
+    "probe:header": "ATELIER_HEADER_ONLY=1 node browser.test.mjs"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "0.18.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.5"
+  }
+}

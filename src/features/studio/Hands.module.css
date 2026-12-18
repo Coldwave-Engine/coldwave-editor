@@ -1,0 +1,263 @@
+/* Hands seen at work, as the agents frame draws them (agents.html, window 1): a lane a hand
+   under the timeline's lanes, an agent's name in its colour, a diamond a change, its playhead
+   an outlined marker on the ruler with a line down to its lane. */
+[data-tone="blu"] {
+  --hand: var(--blu);
+}
+[data-tone="ag2"] {
+  --hand: var(--ag2);
+}
+[data-tone="ag3"] {
+  --hand: var(--ag3);
+}
+
+.laneName {
+  justify-content: space-between;
+  gap: var(--space-1-5);
+}
+.who {
+  /* Whole up to about 14 letters; past that cut as the frame cuts, whole in its title. */
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hand, var(--ink2));
+  font: 500 12px/16px var(--ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+button.who {
+  cursor: pointer;
+}
+button.who:focus-visible {
+  outline: 1.5px solid var(--ink2);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+.edits {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+  font: 400 10.5px/14px var(--mn);
+}
+.eye {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: -4px;
+}
+
+.lane {
+  --at: var(--hand, var(--ink));
+}
+.line {
+  position: absolute;
+  top: 13px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--ln2);
+}
+.second {
+  position: absolute;
+  top: 10px;
+  width: 1px;
+  height: 7px;
+  background: var(--ink4);
+}
+
+/* The hand's own playhead: from the ruler's top down to its lane. */
+.head {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--at) 65%, transparent);
+}
+.head::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: -4px;
+  width: 9px;
+  height: 10px;
+  background: var(--at);
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+}
+.head::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -3px;
+  width: 7px;
+  height: 8px;
+  background: var(--s2);
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+}
+
+.mark {
+  position: absolute;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+.mark > i {
+  position: absolute;
+  top: 6.5px;
+  left: 6.5px;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  background: var(--at);
+  rotate: 45deg;
+}
+/* The change the hand is on now: open, as the step at work. */
+.mark[data-at-work] > i {
+  border: 1.25px solid var(--at);
+  background: var(--s1);
+}
+.mark:hover > i,
+.mark:focus-visible > i {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+.mark:focus-visible {
+  outline: none;
+}
+.markText {
+  position: absolute;
+  top: 3px;
+  left: 20px;
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--ui);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* In the picture. An agent's colour on the game's own picture is the frame's in both themes
+   (agents.html: "the picture does not change with the theme"), as Bodies and zones are. */
+[data-tone="blu"] {
+  --on-picture: #8fb7ff;
+}
+[data-tone="ag2"] {
+  --on-picture: #c4a5f7;
+}
+[data-tone="ag3"] {
+  --on-picture: #f0a0c6;
+}
+.onThing {
+  position: absolute;
+  box-sizing: content-box;
+  margin: -3.25px;
+  padding: 2.5px;
+  border: 1.5px solid var(--on-picture);
+  pointer-events: none;
+}
+/* A hand's new write to the thing it is on: one soft ring out from its outline (Party). */
+.onThing[data-mark="now"] {
+  animation: wrote 700ms ease-out 1;
+}
+@keyframes wrote {
+  from {
+    box-shadow: 0 0 0 0 var(--on-picture);
+  }
+  to {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onThing[data-mark="now"] {
+    animation: none;
+  }
+}
+/* A thing a copy's change is about, in your game: dashed, its tag outlined (agents frame 9). */
+.inCopy {
+  position: absolute;
+  box-sizing: content-box;
+  margin: -3.25px;
+  padding: 2.5px;
+  border: 1.5px dashed var(--on-picture);
+  pointer-events: none;
+}
+.tag[data-mark="copy"] {
+  background: #12151b;
+  padding: 0 5px;
+  border: 1px dashed var(--on-picture);
+  line-height: 16px;
+  color: var(--on-picture);
+}
+/* Its agent waits for you: the tag says so and is ringed in the amber of needing you. */
+.tag[data-needs] {
+  box-shadow: 0 0 0 1.5px #d9b98a;
+}
+.corners {
+  position: absolute;
+  box-sizing: content-box;
+  margin: -4.25px;
+  padding: 3.5px;
+  pointer-events: none;
+}
+/* Four corners, 5 long: two L shapes drawn by two boxes' borders, clipped to the corners. */
+.corners::before,
+.corners::after,
+.corners > i::before,
+.corners > i::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 0 solid var(--on-picture);
+}
+.corners::before {
+  top: 0;
+  left: 0;
+  border-width: 1.5px 0 0 1.5px;
+}
+.corners::after {
+  top: 0;
+  right: 0;
+  border-width: 1.5px 1.5px 0 0;
+}
+.corners > i::before {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1.5px 1.5px;
+}
+.corners > i::after {
+  right: 0;
+  bottom: 0;
+  border-width: 0 1.5px 1.5px 0;
+}
+.tag {
+  position: absolute;
+  height: 18px;
+  margin: -6px 0 0 -3px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: var(--on-picture);
+  color: #0b1220;
+  font: 500 11px/18px var(--ui);
+  white-space: nowrap;
+  translate: 0 -100%;
+  pointer-events: none;
+}
+.tag[data-mark="changed"] {
+  background: #12151b;
+  padding: 0 5px;
+  border: 1px solid var(--on-picture);
+  line-height: 16px;
+  color: var(--on-picture);
+}
+
+/* In the Things tree: whose hand is on the thing, at its row's end. */
+.rowWho {
+  color: var(--hand);
+  font: 500 11px/16px var(--ui);
+}

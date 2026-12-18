@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A security problem
+    url: https://github.com/Coldwave-Engine/coldwave-editor/security/advisories/new
+    about: "Report it privately, never in a public issue (SECURITY.md)."
+  - name: The engine
+    url: https://github.com/Coldwave-Engine/coldwave/issues
+    about: "A game plays wrongly or `frost` fails: that is the engine's repository."

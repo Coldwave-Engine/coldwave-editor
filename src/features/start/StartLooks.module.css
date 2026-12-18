@@ -1,0 +1,608 @@
+/*
+ * Two looks of the focused start screen to choose between (`startComposer`), laid
+ * over Landing.module.css by the parts' `data-part` names:
+ *  - "sidebar": a slim column at the left (your games, then the finished games, as compact rows
+ *    with their pictures); the rest is one composition: the picked game edge to edge, dimmed
+ *    under the field floating over it and coming alive under the pointer, its facts and its
+ *    name to make it by in one quiet line along its foot.
+ *  - "creative": no boxes. The field is a soft surface lit in the brand's ice when it has the
+ *    keys; the finished games a fan of cards that overlap a little and lift under the pointer,
+ *    the picked one forward; your games a calm row of covers.
+ * Motion is a lift and a fade, and none at all when less motion is asked for.
+ */
+
+/* ------------------------------------------------------------------ sidebar */
+
+.looks[data-look="sidebar"] [data-part="page"] {
+  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "yours main"
+    "right main";
+  gap: 0;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+/* The column: your games first, then the finished games, on the panel's ground. */
+.looks[data-look="sidebar"] [data-part="yours"],
+.looks[data-look="sidebar"] [data-part="right"] {
+  min-height: 0;
+  padding: 14px 12px 10px;
+  border-right: 1px solid var(--ln);
+  background: var(--s2);
+  overflow-y: auto;
+}
+.looks[data-look="sidebar"] [data-part="right"] {
+  padding-top: 6px;
+}
+.looks[data-look="sidebar"] [data-part="shelfHead"] {
+  flex-wrap: wrap;
+  height: auto;
+  row-gap: var(--space-0-5);
+}
+.looks[data-look="sidebar"] [data-part="shelf"],
+.looks[data-look="sidebar"] [data-part="tpls"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+/* A row: the picture small at the left, the name and one line beside it. */
+.looks[data-look="sidebar"] [data-part="card"],
+.looks[data-look="sidebar"] [data-part="tpl"] {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  padding: 5px 6px;
+  border-radius: 6px;
+}
+.looks[data-look="sidebar"] [data-part="card"]:hover,
+.looks[data-look="sidebar"] [data-part="tpl"]:hover {
+  background: var(--s3);
+}
+.looks[data-look="sidebar"] [data-part="tpl"][aria-selected="true"] {
+  background: var(--s4);
+}
+.looks[data-look="sidebar"] [data-part="cardPic"],
+.looks[data-look="sidebar"] [data-part="tplPic"] {
+  grid-row: 1 / span 2;
+  width: 64px;
+  height: 36px;
+  aspect-ratio: auto;
+  border-radius: 4px;
+  outline: 0;
+}
+.looks[data-look="sidebar"] [data-part="tpl"] > span:last-child {
+  margin: 0;
+}
+.looks[data-look="sidebar"] [data-part="cardRail"] {
+  display: none;
+}
+.looks[data-look="sidebar"] [data-part="card"] [data-part="l1"] {
+  margin: 0;
+}
+.looks[data-look="sidebar"] [data-part="card"] [data-part="l1"] + div {
+  grid-column: 2;
+  margin: 0;
+  font-size: 10.5px;
+}
+.looks[data-look="sidebar"] [data-part="cardPic"] i {
+  font-size: 15px;
+}
+
+/* The composition: the picked game edge to edge, the field over it, its facts along its foot. */
+.looks[data-look="sidebar"] [data-part="front"],
+.looks[data-look="sidebar"] [data-part="focus"] {
+  grid-area: main;
+}
+.looks[data-look="sidebar"] [data-part="front"] {
+  position: relative;
+  display: block;
+  min-height: 100%;
+  overflow: hidden;
+}
+.looks[data-look="sidebar"] [data-part="stage"] {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+.looks[data-look="sidebar"] [data-part="stage"] > img,
+.looks[data-look="sidebar"] [data-part="stage"] > span:first-child {
+  object-fit: cover;
+}
+/* Dimmed under the field; under the pointer it comes alive. */
+.looks[data-look="sidebar"] [data-part="stage"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--s1) 62%, transparent);
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+.looks[data-look="sidebar"] [data-part="stage"]:hover::after,
+.looks[data-look="sidebar"] [data-part="stage"][data-keys]::after {
+  opacity: 0.12;
+}
+.looks[data-look="sidebar"] [data-part="rail"],
+.looks[data-look="sidebar"] [data-part="caption"],
+.looks[data-look="sidebar"] [data-part="about"],
+.looks[data-look="sidebar"] [data-part="states"],
+.looks[data-look="sidebar"] [data-part="meta"] > [data-part="kv"]:not(:has(input)),
+.looks[data-look="sidebar"] [data-part="meta"] > [class*="gap"],
+.looks[data-look="sidebar"] [data-part="meta"] > [class*="dir"],
+.looks[data-look="sidebar"] [data-part="meta"] > [class*="made"],
+.looks[data-look="sidebar"] [data-part="meta"] > [class*="ago"] {
+  display: none;
+}
+/* The facts as one quiet line along the foot, the name to make it by at its end. */
+.looks[data-look="sidebar"] [data-part="meta"] {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5) 14px;
+  padding: 12px 24px;
+  background: color-mix(in srgb, var(--s1) 86%, transparent);
+}
+.looks[data-look="sidebar"] [data-part="meta"] > [data-part="at"] {
+  flex: 1;
+  margin: 0;
+}
+.looks[data-look="sidebar"] [data-part="meta"] > [data-part="kv"] {
+  grid-template-columns: auto auto;
+  column-gap: var(--space-2);
+  margin: 0;
+}
+/* The field floats over the game, in the middle of it. */
+.looks[data-look="sidebar"] [data-part="focus"] {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  width: min(640px, calc(100% - 64px));
+  margin-top: -48px;
+  padding: 0;
+}
+.looks[data-look="sidebar"] [data-part="focusWell"] {
+  border-color: color-mix(in srgb, var(--ln3) 70%, transparent);
+  background: color-mix(in srgb, var(--s0) 88%, transparent);
+  box-shadow: 0 18px 48px -20px var(--s0);
+}
+.looks[data-look="sidebar"] [data-part="focusHint"] {
+  color: var(--ink2);
+}
+
+/* ------------------------------------------------------------------ creative */
+
+/* The field: no line, a soft surface; lit in the brand's ice while it has the keys. */
+.looks[data-look="creative"] [data-part="focusWell"] {
+  border-color: transparent;
+  border-radius: 14px;
+  background: var(--s0);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--link) 14%, transparent),
+    0 16px 44px -18px color-mix(in srgb, var(--link) 40%, transparent);
+  transition: box-shadow 220ms ease;
+}
+.looks[data-look="creative"] [data-part="focusWell"]:focus-within {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--link) 45%, transparent),
+    0 18px 56px -14px color-mix(in srgb, var(--link) 55%, transparent);
+}
+.looks[data-look="creative"] [data-part="stage"] {
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 24px 60px -28px var(--s0);
+}
+/* The finished games: a fan of cards, no tray, overlapping a little, each lifting under the pointer. */
+.looks[data-look="creative"] [data-part="tpls"] {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 18px 0 4px;
+  border: 0;
+  background: none;
+}
+.looks[data-look="creative"] [data-part="tpl"] {
+  position: relative;
+  flex: 0 1 180px;
+  min-width: 0;
+  margin-left: -14px;
+  transform: translateY(var(--fan-y, 0)) rotate(var(--fan-turn, 0deg));
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 220ms ease;
+}
+.looks[data-look="creative"] [data-part="tpl"]:first-child {
+  margin-left: 0;
+}
+.looks[data-look="creative"] [data-part="tpl"]:nth-child(odd) {
+  --fan-turn: -1.6deg;
+}
+.looks[data-look="creative"] [data-part="tpl"]:nth-child(even) {
+  --fan-turn: 1.4deg;
+  --fan-y: 6px;
+}
+.looks[data-look="creative"] [data-part="tplPic"] {
+  border: 0;
+  border-radius: 9px;
+  box-shadow: 0 14px 30px -16px var(--s0);
+}
+.looks[data-look="creative"] [data-part="tpl"]:hover {
+  z-index: 3;
+  transform: translateY(-8px) rotate(0deg) scale(1.04);
+}
+/* The picked one comes forward, toward the stage over it. */
+.looks[data-look="creative"] [data-part="tpl"][aria-selected="true"] {
+  z-index: 4;
+  transform: translateY(-14px) rotate(0deg) scale(1.08);
+}
+.looks[data-look="creative"] [data-part="tpl"][aria-selected="true"] [data-part="tplPic"] {
+  outline: 0;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--link) 55%, transparent),
+    0 20px 40px -16px var(--s0);
+}
+.looks[data-look="creative"] [data-part="tpl"] b {
+  text-align: center;
+}
+/* Your games: a calm row of covers, no lines. */
+.looks[data-look="creative"] [data-part="cardPic"] {
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px -18px var(--s0);
+  transition: transform 220ms ease;
+}
+.looks[data-look="creative"] [data-part="card"]:hover [data-part="cardPic"] {
+  transform: translateY(-3px);
+}
+.looks[data-look="creative"] [data-part="cardRail"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .looks [data-part] {
+    transition: none !important;
+  }
+  .looks[data-look="creative"] [data-part="tpl"] {
+    --fan-turn: 0deg;
+    --fan-y: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ landing */
+/*
+ * The landing (the default; home.html, w1 and w9): at the right, the full height, the finished
+ * games' column with the composer at its foot (the column's width is room.ts's); at the left the
+ * game in front's words, 40 in, the stage 31 after them with the session's rail under it, and
+ * your games as a row of covers under both, the whole set in the middle of the height.
+ */
+/* The stage's picture is the room's width, inside its 1 px line (home.html: 640 by 360 in 642). */
+.looks[data-look="landing"] [data-part="page"] {
+  grid-template-columns: var(--meta-w, 282px) calc(var(--stage-w, 640px) + 2px);
+  grid-template-areas:
+    "front front"
+    "away away"
+    "yours yours";
+  justify-content: start;
+  align-content: center;
+  column-gap: 31px;
+  row-gap: 24px;
+  padding: 24px 35px 24px 40px;
+}
+.looks[data-look="landing"] [data-part="front"] {
+  grid-template-columns: var(--meta-w, 282px) calc(var(--stage-w, 640px) + 2px);
+  column-gap: 31px;
+}
+.looks[data-look="landing"] [data-part="stage"] {
+  width: calc(var(--stage-w, 640px) + 2px);
+  height: calc(var(--stage-w, 640px) * 9 / 16 + 2px);
+  aspect-ratio: auto;
+}
+/* The words stand the stage's height: Continue, or Make it, on the stage's foot line. */
+.looks[data-look="landing"] [data-part="meta"] {
+  height: calc(var(--stage-w, 640px) * 9 / 16 + 2px);
+}
+.looks[data-look="landing"] [data-part="meta"] > [class*="gap"] {
+  flex: 1;
+}
+/* The column: its head, the finished games as rows with their pictures and one line, the note,
+   and at its foot what an agent does with what is said, over the composer. */
+.looks[data-look="landing"] [data-part="ask"] > div:first-child {
+  height: 32px;
+  padding: 0 6px 0 12px;
+}
+.askList {
+  flex: none;
+  min-height: 0;
+  overflow-y: auto;
+}
+.askOr {
+  margin: auto 0 0;
+  padding: 12px 12px 0;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+.looks[data-look="landing"] [data-part="ask"] [data-part="composer"],
+.looks[data-look="landing"] [data-part="ask"] > div:last-child {
+  margin-top: 10px;
+}
+.looks[data-look="landing"] [data-part="tpls"] {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.looks[data-look="landing"] [data-part="tpl"] {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  height: 66px;
+  padding: 0 12px;
+  border-radius: 0;
+}
+.looks[data-look="landing"] [data-part="tpl"]:hover {
+  background: var(--s2);
+}
+.looks[data-look="landing"] [data-part="tpl"][aria-selected="true"] {
+  background: var(--s4);
+}
+.looks[data-look="landing"] [data-part="tplPic"],
+.looks[data-look="landing"] [data-part="tpl"] > span:first-child {
+  width: 104px;
+  height: 58px;
+  aspect-ratio: auto;
+  border-radius: 3px;
+  outline: 0;
+}
+.looks[data-look="landing"] [data-part="tpl"] > span:last-child {
+  margin: 0;
+}
+.looks[data-look="landing"] [data-part="tpl"] b {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+.looks[data-look="landing"] [data-part="tpl"][aria-selected="true"] b {
+  font-weight: 600;
+}
+.looks[data-look="landing"] [data-part="tpl"] span span {
+  display: block;
+  overflow: hidden;
+  margin-top: 1px;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.looks[data-look="landing"] [data-part="tpl"][aria-selected="true"] span span {
+  color: var(--ink2);
+}
+/* A window too short for the rows and the composer: the rows are 60, their pictures with them. */
+@media (max-height: 840px) {
+  .looks[data-look="landing"] [data-part="tpl"] {
+    grid-template-columns: 94px minmax(0, 1fr);
+    height: 60px;
+  }
+  .looks[data-look="landing"] [data-part="tplPic"],
+  .looks[data-look="landing"] [data-part="tpl"] > span:first-child {
+    width: 94px;
+    height: 52px;
+  }
+}
+/* Narrow: the stage over its words, the column keeps the right. */
+.looks[data-look="landing"][data-narrow] [data-part="front"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stage" "under" "meta";
+}
+.looks[data-look="landing"][data-narrow] [data-part="page"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "front" "away" "yours";
+  padding: 20px 24px 24px;
+}
+.looks[data-look="landing"][data-narrow] [data-part="meta"] {
+  height: auto;
+}
+.looks[data-look="landing"][data-narrow] [data-part="stage"] {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.looks[data-look="landing"][data-narrow] [data-part="tpl"] {
+  grid-template-columns: 72px minmax(0, 1fr);
+  height: 52px;
+}
+.looks[data-look="landing"][data-narrow] [data-part="tplPic"],
+.looks[data-look="landing"][data-narrow] [data-part="tpl"] > span:first-child {
+  width: 72px;
+  height: 40px;
+}
+.looks[data-look="landing"] [data-part="ask"] .askList > p {
+  margin: 0;
+  padding: 12px 12px 0;
+}
+/* The landing fits its window as the frame draws it: no room kept for a scroll bar it rarely has
+   (shown all, your games scroll over the right margin's 35). */
+.looks[data-look="landing"] [data-part="scroll"] {
+  scrollbar-gutter: auto;
+}
+.looks[data-look="landing"][data-narrow] [data-part="meta"] > [class*="gap"] {
+  flex: none;
+}
+/* The count stands 6 in from the head's end, as the frame draws it (home.html's inline margin). */
+.looks[data-look="landing"] [data-part="ask"] > div:first-child > span:last-child {
+  margin-right: 6px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+/* The composer's add (frame.css, .vx-cr .ad): a quiet mark, here waiting for the game to be made. */
+.add {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink3);
+}
+.add:disabled {
+  cursor: default;
+}
+
+/* On the kept picture: an agent's name on the thing its hand was on, as the game's window tags
+   it (studio Hands.module.css, .tag): filled while it worked, outlined once its turn was over. */
+.hold {
+  --hand: var(--blu);
+  position: absolute;
+  height: 18px;
+  margin: -6px 0 0 -3px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: var(--hand);
+  color: var(--onblu);
+  font: 500 11px/18px var(--ui);
+  white-space: nowrap;
+  translate: 0 -100%;
+  pointer-events: none;
+}
+.hold[data-tone="ag2"] {
+  --hand: var(--ag2);
+}
+.hold[data-tone="ag3"] {
+  --hand: var(--ag3);
+}
+.hold[data-mark="changed"] {
+  padding: 0 5px;
+  border: 1px solid var(--hand);
+  background: var(--s0);
+  color: var(--hand);
+  line-height: 16px;
+}
+
+/* While you were away: under the session it is about, one quiet line an agent, what waits first. */
+.away {
+  grid-area: away;
+  min-width: 0;
+}
+.awayHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 24px;
+  color: var(--ink);
+}
+.awayLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 11.5px/16px var(--ui);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.awayList {
+  display: grid;
+  gap: var(--space-0-5);
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.awayItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  border-radius: 5px;
+}
+.awayItem:hover {
+  background: var(--s2);
+}
+.awayGo {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 5px 6px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.awayWho {
+  --hand: var(--blu);
+  flex: none;
+  color: var(--hand);
+  font-weight: 500;
+}
+.awayWho[data-tone="ag2"] {
+  --hand: var(--ag2);
+}
+.awayWho[data-tone="ag3"] {
+  --hand: var(--ag3);
+}
+.awayState {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink);
+}
+.awayState > svg {
+  align-self: center;
+  color: var(--ink3);
+}
+.awayState[data-tone="warn"] > svg {
+  color: var(--amb);
+}
+.awayState[data-tone="bad"] > svg {
+  color: var(--red);
+}
+.awayState[data-tone="ok"] > svg {
+  color: var(--grn);
+}
+.awaySays,
+.awayAsked {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.awaySays {
+  flex: none;
+  max-width: 40%;
+  color: var(--ink);
+}
+.awayAsked {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink3);
+}
+.awayFacts {
+  flex: none;
+  color: var(--ink4);
+  font-size: 10.5px;
+}

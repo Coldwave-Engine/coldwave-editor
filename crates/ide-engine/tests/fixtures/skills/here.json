@@ -1,0 +1,9 @@
+{
+  "args": [
+    "skills",
+    "--here"
+  ],
+  "exit": 0,
+  "stdout": "wrote ./.claude/skills/frost-3d/SKILL.md\nwrote ./.claude/skills/frost-3d/examples.md\nwrote ./.claude/skills/frost-animation/SKILL.md\nwrote ./.claude/skills/frost-animation/examples.md\nkept ./.claude/skills/frost-core/SKILL.md (edited, deleted or not previously generated)\nwrote ./.claude/skills/frost-csharp/SKILL.md\nwrote ./.claude/skills/frost-csharp/examples.md\nwrote ./.claude/skills/frost-drawing/SKILL.md\nwrote ./.claude/skills/frost-drawing/examples.md\nwrote ./.claude/skills/frost-ecs/SKILL.md\nwrote ./.claude/skills/frost-event-flow/SKILL.md\nwrote ./.claude/skills/frost-export/SKILL.md\nwrote ./.claude/skills/frost-input/SKILL.md\nwrote ./.claude/skills/frost-input/examples.md\nwrote ./.claude/skills/frost-joints/SKILL.md\nwrote ./.claude/skills/frost-optimize/SKILL.md\nwrote ./.claude/skills/frost-physics/SKILL.md\nwrote ./.claude/skills/frost-physics/examples.md\nwrote ./.claude/skills/frost-project/SKILL.md\nwrote ./.claude/skills/frost-project/examples.md\nwrote ./.claude/skills/frost-protocol/SKILL.md\nwrote ./.claude/skills/frost-render/SKILL.md\nwrote ./.claude/skills/frost-scripts/SKILL.md\nwrote ./.claude/skills/frost-scripts/examples.md\nwrote ./.claude/skills/frost-sound/SKILL.md\nwrote ./.claude/skills/frost-state/SKILL.md\nwrote ./.claude/skills/frost-state/examples.md\nwrote ./.claude/skills/frost-ui/SKILL.md\nwrote ./.claude/skills/frost-ui/examples.md\nwrote ./.claude/skills/frost-words/SKILL.md\nwrote ./.mcp.json\nwrote ./AGENTS.md\n",
+  "stderr": "next: frost reference\n"
+}

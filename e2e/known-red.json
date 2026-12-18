@@ -1,0 +1,347 @@
+{
+  "everyTool": [
+    "build-output-layout.spec.ts",
+    "buildToolToolbar.spec.ts",
+    "clickhouse-source.spec.ts",
+    "coverageLayout.spec.ts",
+    "crew-account.spec.ts",
+    "crew.spec.ts",
+    "crewTaskCreation.spec.ts",
+    "crewTasks.spec.ts",
+    "databaseAverages.spec.ts",
+    "databaseDialogLayout.spec.ts",
+    "databaseIntrospectionChooser.spec.ts",
+    "databaseJsonExport.spec.ts",
+    "databaseJsonValue.spec.ts",
+    "databaseNumericSort.spec.ts",
+    "databaseRequestLifecycle.spec.ts",
+    "databaseResultSpacing.spec.ts",
+    "databaseResultTabs.spec.ts",
+    "debugTableLayout.spec.ts",
+    "deployment.spec.ts",
+    "feignNavigation.spec.ts",
+    "fileTemplateLayout.spec.ts",
+    "flutterDevices.spec.ts",
+    "gitLogCommitChecks.spec.ts",
+    "jdbc-source.spec.ts",
+    "keymap.spec.ts",
+    "linkedGradle.spec.ts",
+    "mainToolbarLayout.spec.ts",
+    "mavenPluginRows.spec.ts",
+    "oracle-source.spec.ts",
+    "pluginEndpoints.spec.ts",
+    "pluginViews.spec.ts",
+    "remoteClose.spec.ts",
+    "remoteHostUpload.spec.ts",
+    "run.spec.ts",
+    "runAnything.spec.ts",
+    "runConfigChooser.spec.ts",
+    "services.spec.ts",
+    "snowflake-source.spec.ts",
+    "submitReviewLayout.spec.ts",
+    "terminalSessionTabsLayout.spec.ts"
+  ],
+  "red": [
+    {
+      "spec": "agentVersion.spec.ts",
+      "line": 59,
+      "title": "refreshes an upgraded agent's version on window focus without losing the draft",
+      "kind": "ours, meant",
+      "reason": "Opening a project starts no agent (c35748ddc): the probe that reads the agent's version starts its program, so it waits until the person uses the composer. Upstream's test asks for the version in the picker's tooltip as soon as New Agent Task opens; the tooltip then has the name alone, and the probe was not called (traced)."
+    },
+    {
+      "spec": "agentVersion.spec.ts",
+      "line": 71,
+      "title": "refreshes an upgraded agent's version when New Task is reopened",
+      "kind": "ours, meant",
+      "reason": "Opening a project starts no agent (c35748ddc): the probe that reads the agent's version starts its program, so it waits until the person uses the composer. Upstream's test asks for the version in the picker's tooltip as soon as New Agent Task opens; the tooltip then has the name alone, and the probe was not called (traced)."
+    },
+    {
+      "spec": "compactMode.spec.ts",
+      "line": 22,
+      "title": "Compact Mode shrinks rows, toolbars, stripes and the status bar like IDEA",
+      "kind": "ours, meant",
+      "reason": "The frame's sizes and the plain editor: the title bar is 37px where 40px is asked, the status bar 38px where 30px is asked, and a folder that is not a game has no run button in its toolbar."
+    },
+    {
+      "spec": "editorLineNumbersLayout.spec.ts",
+      "line": 3,
+      "title": "line numbers stay smaller than the code and leave room for a breakpoint",
+      "kind": "ours, meant",
+      "reason": "A size of the frame: line numbers are 13px where upstream's test asks for 12px (the kit's text size, a recorded seam)."
+    },
+    {
+      "spec": "emptyEditorLayout.spec.ts",
+      "line": 3,
+      "title": "empty editor hints form a readable block and reveal the Project shortcut when needed",
+      "kind": "ours, meant",
+      "reason": "A size of the frame: the empty editor's hints are 13px where upstream's test asks for 16px (the kit's text size, a recorded seam)."
+    },
+    {
+      "spec": "emptyEditorLayout.spec.ts",
+      "line": 42,
+      "title": "the empty LightEdit window keeps its file actions at the same readable size",
+      "kind": "ours, meant",
+      "reason": "A size of the frame: the empty editor's actions are 13px where upstream's test asks for 16px (the kit's text size, a recorded seam)."
+    },
+    {
+      "spec": "openProject.spec.ts",
+      "line": 10,
+      "title": "Close Project shows the Welcome screen; a recent project opens from it once trusted",
+      "kind": "ours, meant",
+      "reason": "Our start screen stands where upstream's Projects list was."
+    },
+    {
+      "spec": "runConfigChooser.spec.ts",
+      "line": 58,
+      "title": "in a short window only the list scrolls, leaving the search and shortcuts visible",
+      "kind": "ours, meant",
+      "reason": "A size of the frame: our title bar is 37px high (the kit, written by the branding step), upstream's 40px. A 24px control centred in 37 sits on a half pixel, so the chooser that hangs under it gets 236.5px of room where upstream's gets 235, and its list is 143.516px high. The list's last scroll position is then not a whole number and the browser stops at 426: the last row ends 0.5px under the list's edge, 98% in view where all of it is asked. Measured on both trees with the test's own steps (on upstream's the list scrolls to 428 and the row ends 0.016px inside)."
+    },
+    {
+      "spec": "statusBarLayout.spec.ts",
+      "line": 39,
+      "title": "status bar uses its row height and widget insets in both densities",
+      "kind": "ours, meant",
+      "reason": "A size of the frame: the status bar is 38px high where upstream's test asks for 30px (src/workbench/StatusBar.module.css)."
+    },
+    {
+      "spec": "toolWindowHeaderLayout.spec.ts",
+      "line": 69,
+      "title": "Project options expose behavior, appearance, and sorting as submenus",
+      "kind": "ours, meant",
+      "reason": "A size of the frame: our menu rows are 28px high (the kit, a recorded seam), upstream's 24px. The pointer rests where the test's click in the tree left it, at 160,233; the options menu opens under it, and with our rows it lies on Maximize (221 to 249), whose hover takes the active item from the arrow key. With upstream's rows it lies on the separator (234 to 243). Measured on both trees; with the pointer moved away first the steps pass."
+    },
+    {
+      "spec": "toolbarHover.spec.ts",
+      "line": 4,
+      "title": "dark: toolbar icon buttons provide hover feedback without changing their layout or icons",
+      "kind": "ours, meant",
+      "reason": "Our two themes carry our names (the branding step, _THEME_NAMES in scripts/fork_visuals.py). Upstream's test picks the theme by upstream's name in the Theme menu and waits out its 30 s; past that it asks for the toolbar's Run button, which a folder that is not a game does not draw."
+    },
+    {
+      "spec": "toolbarHover.spec.ts",
+      "line": 4,
+      "title": "light: toolbar icon buttons provide hover feedback without changing their layout or icons",
+      "kind": "ours, meant",
+      "reason": "Our two themes carry our names (the branding step, _THEME_NAMES in scripts/fork_visuals.py). Upstream's test picks the theme by upstream's name in the Theme menu and waits out its 30 s; past that it asks for the toolbar's Run button, which a folder that is not a game does not draw."
+    },
+    {
+      "spec": "welcomeProjectsLayout.spec.ts",
+      "line": 3,
+      "title": "Welcome keeps project search and actions on one row at a narrow width",
+      "kind": "ours, meant",
+      "reason": "Our start screen stands where upstream's Projects list was."
+    },
+    {
+      "spec": "crew-account.spec.ts",
+      "line": 42,
+      "title": "Crew account is listed and opening Accounts preserves the active editor",
+      "kind": "carried, a maintainer's decision",
+      "reason": "A test of the carried Crew, which upstream does not have; red with every tool on and the whole chrome drawn. Not traced. The Accounts dialog's Crew row does not name the signed-in user."
+    },
+    {
+      "spec": "crew-account.spec.ts",
+      "line": 89,
+      "title": "explicit stubbed Crew sign-out updates Accounts without sending or reopening the surface",
+      "kind": "carried, a maintainer's decision",
+      "reason": "A test of the carried Crew, which upstream does not have; red with every tool on and the whole chrome drawn. Not traced. The Accounts dialog has no Open Crew button after sign-out."
+    },
+    {
+      "spec": "crewTaskCreation.spec.ts",
+      "line": 108,
+      "title": "a blank Crew task uses the shared composer and opens one native task with a working reply",
+      "kind": "carried, a maintainer's decision",
+      "reason": "A test of the carried Crew, which upstream does not have; red with every tool on and the whole chrome drawn. Not traced. The test runs into its 30 s limit."
+    },
+    {
+      "spec": "crewTaskCreation.spec.ts",
+      "line": 157,
+      "title": "a prepared source keeps its typed metadata and settings through the same native composer",
+      "kind": "carried, a maintainer's decision",
+      "reason": "A test of the carried Crew, which upstream does not have; red with every tool on and the whole chrome drawn. Not traced. The new task's tab is not the selected one."
+    },
+    {
+      "spec": "crewTasks.spec.ts",
+      "line": 95,
+      "title": "Crew task creation focuses one native chat, follows progress and uses the shared reply and question UI",
+      "kind": "carried, a maintainer's decision",
+      "reason": "A test of the carried Crew, which upstream does not have; red with every tool on and the whole chrome drawn. Not traced. The new task's tab is not the selected one."
+    },
+    {
+      "spec": "databaseIntrospectionChooser.spec.ts",
+      "line": 262,
+      "title": "editing the Properties defaults preserves the per-database override",
+      "kind": "carried, a maintainer's decision",
+      "reason": "Carried behaviour in upstream's file: the carried data tool saves one source by its own command (db_save_source, with the project's session; src/features/database/store.ts) where upstream saves the whole list (db_save_sources). Upstream's test stands in for upstream's command and reads its calls, so the save fails and the dialog stays open. Read from the code; not confirmed by a run with the command stood in for."
+    },
+    {
+      "spec": "databaseIntrospectionChooser.spec.ts",
+      "line": 283,
+      "title": "an older remote server refuses the picker save without falling back",
+      "kind": "carried, a maintainer's decision",
+      "reason": "Carried behaviour: the carried data tool ends what was opened under one project and machine when the remote machine changes (src/features/database/scope.ts, which upstream does not have). The test opens the chooser, then names a remote machine, and the chooser is gone before its Apply is pressed (traced). Past that it asks for upstream's product name in the message, which the branding step renames."
+    },
+    {
+      "spec": "jdbc-source.spec.ts",
+      "line": 4,
+      "title": "uses a local JDBC profile for a named data source through mocked IPC",
+      "kind": "carried, a maintainer's decision",
+      "reason": "Carried behaviour in upstream's file: the carried data tool saves one source by its own command (db_save_source, with the project's session; src/features/database/store.ts) where upstream saves the whole list (db_save_sources). Upstream's test stands in for upstream's command and reads its calls, so the save fails and the dialog stays open. Read from the code; not confirmed by a run with the command stood in for."
+    },
+    {
+      "spec": "pluginFileTemplates.spec.ts",
+      "line": 74,
+      "title": "a plugin drawing is initialized before its registered custom editor opens",
+      "kind": "carried, a maintainer's decision",
+      "reason": "A carried test inside upstream's spec file: the carried drawing plugin's new file is written empty. Not traced."
+    },
+    {
+      "spec": "projectNewMenu.spec.ts",
+      "line": 5,
+      "title": "offers file templates for the selected workspace member",
+      "kind": "carried, a maintainer's decision",
+      "reason": "Carried behaviour in upstream's file: the carried file-creation code (src/features/templates/files/create.ts) opens the new file before the name dialog closes and shows a failed open in the dialog. Upstream's test does not stub doc_open, so the dialog stays open; in the app the call exists."
+    },
+    {
+      "spec": "projectNewMenu.spec.ts",
+      "line": 179,
+      "title": "names a file from a template and keeps keyboard kind selection visible in a short window",
+      "kind": "carried, a maintainer's decision",
+      "reason": "Carried behaviour in upstream's file: the carried file-creation code (src/features/templates/files/create.ts) opens the new file before the name dialog closes and shows a failed open in the dialog. Upstream's test does not stub doc_open, so the dialog stays open; in the app the call exists."
+    },
+    {
+      "spec": "console-selection.spec.ts",
+      "line": 61,
+      "title": "preserves all lines in a drag selection across virtual windows",
+      "kind": "upstream's own",
+      "reason": "A drag across the log selects nothing; the same on upstream's tree. Cause not looked for.",
+      "upstream": "8bc7fd76b"
+    },
+    {
+      "spec": "editorGitMenu.spec.ts",
+      "line": 3,
+      "title": "editor Git submenu offers the registered file and repository actions in groups",
+      "kind": "upstream's own",
+      "reason": "Upstream's Git submenu ends with \"Get from Version Control…\" and its own test asks for \"Clone…\".",
+      "upstream": "8bc7fd76b"
+    },
+    {
+      "spec": "editorGitMenu.spec.ts",
+      "line": 41,
+      "title": "editor Git submenu keeps repository actions disabled without Git",
+      "kind": "upstream's own",
+      "reason": "Upstream's Git submenu ends with \"Get from Version Control…\" and its own test asks for \"Clone…\".",
+      "upstream": "8bc7fd76b"
+    },
+    {
+      "spec": "editorGitMenu.spec.ts",
+      "line": 68,
+      "title": "Project view Git submenu ends with Manage Remotes and Clone",
+      "kind": "upstream's own",
+      "reason": "Upstream's Git submenu ends with \"Get from Version Control…\" and its own test asks for \"Clone…\".",
+      "upstream": "8bc7fd76b"
+    },
+    {
+      "spec": "foldPreviewLayout.spec.ts",
+      "line": 42,
+      "title": "fold previews fit a narrow split and use its zoomed text size",
+      "kind": "upstream's own",
+      "reason": "The fold's preview is outside the view after a zoom; the same on upstream's tree. Cause not looked for.",
+      "upstream": "8bc7fd76b"
+    },
+    {
+      "spec": "menuLayout.spec.ts",
+      "line": 3,
+      "title": "keyboard navigation reveals items in a short Git submenu",
+      "kind": "upstream's own",
+      "reason": "Upstream's Git submenu ends with \"Get from Version Control…\" and its own test asks for \"Clone…\".",
+      "upstream": "8bc7fd76b"
+    },
+    {
+      "spec": "stickyLinesLayout.spec.ts",
+      "line": 21,
+      "title": "Sticky Lines follows editor text, line numbers and the viewport below Find",
+      "kind": "upstream's own",
+      "reason": "Sticky lines are 16px where the test asks for 15px; the same on upstream's tree.",
+      "upstream": "8bc7fd76b"
+    },
+    {
+      "spec": "agentScroll.spec.ts",
+      "line": 70,
+      "title": "lets small upward wheel steps leave the end while replies stream in the editor",
+      "kind": "unsteady",
+      "reason": "Red when the whole set runs at once (12px where at most 1px is asked), green alone (25 Nov 2026)."
+    },
+    {
+      "spec": "agentScroll.spec.ts",
+      "line": 70,
+      "title": "lets small upward wheel steps leave the end while replies stream in the toolWindow",
+      "kind": "unsteady",
+      "reason": "Scrolls 12px where at most 1px is asked. Red in four runs here and in the one on upstream's tree, green in the whole run of 25 Nov 2026 at 20:22: upstream's, and not steady."
+    },
+    {
+      "spec": "codeInsight.spec.ts",
+      "line": 505,
+      "title": "Find Usages from the editor context menu lists every usage by file and opens one",
+      "kind": "unsteady",
+      "reason": "Red in the whole run of 25 Nov 2026 at 20:22, on a machine under load; green in that afternoon's whole run and green alone on one worker. The request it reads went out for another position than the caret's."
+    },
+    {
+      "spec": "commit.spec.ts",
+      "line": 1162,
+      "title": "commit message history shows compact message previews above the editor",
+      "kind": "unsteady",
+      "reason": "Red in the whole run and with every tool on, green alone (25 Nov 2026)."
+    },
+    {
+      "spec": "diff.spec.ts",
+      "line": 199,
+      "title": "small cases (side-by-side, Highlight words) › an edit in the middle of a 44,000-character minified line",
+      "kind": "unsteady",
+      "reason": "Red in the whole run of 25 Nov 2026 at 20:22, on a machine under load; green in that afternoon's whole run and green alone on one worker."
+    },
+    {
+      "spec": "editor.spec.ts",
+      "line": 92,
+      "title": "Go to Line keeps its label beside the selected coordinates and returns focus to the editor",
+      "kind": "unsteady",
+      "reason": "Red in the whole run of 25 Nov 2026 at 20:22, on a machine under load; green in that afternoon's whole run and green alone on one worker. A label 2.13px from its field where under 2px is asked."
+    },
+    {
+      "spec": "fileTemplateLayout.spec.ts",
+      "line": 39,
+      "title": "file template tabs share a remembered, keyboard-adjustable divider",
+      "kind": "unsteady",
+      "reason": "A divider at 184.05px where 184.00px is asked: red in one of two runs with every tool on (25 Nov 2026)."
+    },
+    {
+      "spec": "gitLogToolbarMenus.spec.ts",
+      "line": 78,
+      "title": "the Git Log path editor anchors to its filter and wraps long paths",
+      "kind": "unsteady",
+      "reason": "Red in the whole run, green alone; red in one run on upstream's tree too (25 Nov 2026)."
+    },
+    {
+      "spec": "newBranch.spec.ts",
+      "line": 198,
+      "title": "the branch name and options line up, and prefix completion follows the field",
+      "kind": "unsteady",
+      "reason": "Two boxes 1.4px apart where under 1px is asked: red in one of two runs alone (25 Nov 2026)."
+    },
+    {
+      "spec": "notificationSettingsLayout.spec.ts",
+      "line": 10,
+      "title": "notification group controls stay inside narrow settings",
+      "kind": "unsteady",
+      "reason": "Red only when the whole set runs at once; red in one run on upstream's tree too (25 Nov 2026)."
+    },
+    {
+      "spec": "settingsPaneLayout.spec.ts",
+      "line": 10,
+      "title": "editor.inspections keeps its details usable beside the list",
+      "kind": "unsteady",
+      "reason": "Red in the whole run and with every tool on, green alone (25 Nov 2026)."
+    }
+  ]
+}

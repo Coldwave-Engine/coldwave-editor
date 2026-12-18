@@ -1,0 +1,141 @@
+/* The card at a pixel (PixelCard.tsx), as depth frame 4 draws it: the frame's Why? card, 340 wide. */
+.card {
+  overflow-y: auto;
+  position: absolute;
+  z-index: 6;
+  box-sizing: border-box;
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s2);
+  color: var(--ink2);
+  font: 400 11.5px/17px var(--ui);
+  cursor: default;
+}
+
+/* Its head: what is there, the pixel and the step, the close. */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--space-1-5);
+  height: 30px;
+  padding: 0 4px 0 10px;
+  border-bottom: 1px solid var(--ln2);
+  white-space: nowrap;
+}
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.title code {
+  color: var(--ink);
+  font: 500 11.5px/17px var(--mn);
+  letter-spacing: -0.01em;
+}
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border: 1px solid var(--ln3);
+  border-radius: 2px;
+  box-sizing: border-box;
+  vertical-align: -2px;
+}
+.where {
+  color: var(--ink3);
+  font: 400 11.5px/17px var(--mn);
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink3);
+}
+.close:hover {
+  color: var(--ink);
+}
+
+/* A row: its name in a column of 62, then what the engine says. */
+.row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-2);
+  padding: 5px 10px 4px;
+}
+.head + .row {
+  padding-top: 7px;
+}
+.row:last-child {
+  padding-bottom: 8px;
+}
+.row b {
+  color: var(--ink);
+  font: 500 11.5px/17px var(--mn);
+  letter-spacing: -0.01em;
+}
+.label,
+.quiet {
+  color: var(--ink3);
+}
+.mono {
+  color: var(--ink);
+  font: 400 11.5px/17px var(--mn);
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 11.5px/17px var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+}
+
+/* The ring at the pixel asked about: the frame's ring of 7, white on a dark halo, and four ticks. */
+.ring {
+  position: absolute;
+  z-index: 5;
+  overflow: visible;
+  pointer-events: none;
+}
+.ring circle {
+  fill: none;
+}
+.halo {
+  stroke: var(--pit);
+  stroke-width: 3px;
+}
+.line {
+  stroke: var(--stage-fg);
+  stroke-width: 1.4px;
+}
+
+.lights {
+  min-width: 0;
+}
+.light {
+  display: grid;
+  grid-template-columns: 44px 40px minmax(0, 1fr);
+  column-gap: var(--space-1-5);
+}
+/* The lights that give nothing: one quiet line under the ones that light the pixel. */
+.nothing {
+  display: block;
+}
+.row > span,
+.light > span {
+  overflow-wrap: anywhere;
+}
+
+/* One line of what the engine said of how it drew the pixel, under Details. */
+.saidLine {
+  display: block;
+}

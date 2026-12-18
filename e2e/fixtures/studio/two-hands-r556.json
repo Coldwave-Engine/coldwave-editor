@@ -1,0 +1,865 @@
+{
+  "engine": "frost 0.5.0 r556 (commit 72e3d52d8764, source c6147a1ccfceb6c5) +csharp +dotnet",
+  "transport": "stdio; no listening socket",
+  "list": {
+    "copies": [
+      {
+        "about": "A lip on the ledge, 4 px",
+        "base": {
+          "checksum": "e1aa154fa801bcbf",
+          "landing": 0,
+          "step": 0
+        },
+        "behind": 0,
+        "busy": false,
+        "bytes": 5536,
+        "checksum": "e1aa154fa801bcbf",
+        "claims": null,
+        "copy": "lip",
+        "files": [
+          {
+            "added": 1,
+            "line": 27,
+            "path": "game.toml",
+            "removed": 1
+          }
+        ],
+        "folder": "{root}/.frost/copies/lip",
+        "hand": null,
+        "held": null,
+        "idle_s": 0.013380708,
+        "last_change": null,
+        "last_run": null,
+        "mode": null,
+        "moment": null,
+        "of": null,
+        "says": [],
+        "shared": null,
+        "state": "live",
+        "step": 0,
+        "test": null,
+        "tests": {
+          "failed": 0,
+          "run": 0
+        },
+        "who": null
+      },
+      {
+        "about": "The hero falls faster by the ledge",
+        "base": {
+          "checksum": "e1aa154fa801bcbf",
+          "landing": 0,
+          "step": 0
+        },
+        "behind": 0,
+        "busy": false,
+        "bytes": 5594,
+        "checksum": "e1aa154fa801bcbf",
+        "claims": null,
+        "copy": "thud",
+        "files": [
+          {
+            "added": 1,
+            "line": 30,
+            "path": "demo.luau",
+            "removed": 0
+          }
+        ],
+        "folder": "{root}/.frost/copies/thud",
+        "hand": null,
+        "held": null,
+        "idle_s": 0.000641208,
+        "last_change": null,
+        "last_run": null,
+        "mode": null,
+        "moment": null,
+        "of": null,
+        "says": [],
+        "shared": null,
+        "state": "live",
+        "step": 0,
+        "test": null,
+        "tests": {
+          "failed": 0,
+          "run": 0
+        },
+        "who": null
+      }
+    ],
+    "landing": 0,
+    "next": null,
+    "queued": []
+  },
+  "alone": {
+    "lip": {
+      "baseline": "as served",
+      "differs": null,
+      "differs_all": [],
+      "game": "{root}/game.toml",
+      "hands": [
+        {
+          "copy": "lip",
+          "lines": [
+            {
+              "from": 27,
+              "path": "game.toml",
+              "to": 27
+            }
+          ],
+          "who": null
+        }
+      ],
+      "line": "differs from the game as served nowhere; 360 steps, 0 shots",
+      "ms": 10.219834,
+      "next": [
+        {
+          "args": {
+            "copy": "lip",
+            "says": []
+          },
+          "tool": "copy_land",
+          "why": "it holds: land it (the landing reuses this test)"
+        }
+      ],
+      "on": {
+        "landing": 0,
+        "with": []
+      },
+      "passes": true,
+      "said": [],
+      "saved": [],
+      "says": "",
+      "shots": [],
+      "stages": [
+        {
+          "line": "the change loads",
+          "name": "loads",
+          "passes": true
+        },
+        {
+          "line": "360 steps, none failed",
+          "name": "plays",
+          "passes": true
+        },
+        {
+          "line": "it differs only where it said",
+          "name": "said",
+          "passes": true
+        },
+        {
+          "line": "0 shots, each as said",
+          "name": "pictures",
+          "passes": true
+        },
+        {
+          "line": "steps 256 to 316 played twice, put back at step 256 between: the same",
+          "name": "put_back",
+          "passes": true
+        },
+        {
+          "line": "no saved test of the game",
+          "name": "tests",
+          "passes": true
+        }
+      ],
+      "steps": 360,
+      "warnings": []
+    },
+    "thud": {
+      "baseline": "as served",
+      "differs": null,
+      "differs_all": [],
+      "game": "{root}/game.toml",
+      "hands": [
+        {
+          "copy": "thud",
+          "lines": [
+            {
+              "from": 30,
+              "path": "demo.luau",
+              "to": 30
+            }
+          ],
+          "who": null
+        }
+      ],
+      "line": "differs from the game as served nowhere; 360 steps, 0 shots",
+      "ms": 9.749042,
+      "next": [
+        {
+          "args": {
+            "copy": "thud",
+            "says": []
+          },
+          "tool": "copy_land",
+          "why": "it holds: land it (the landing reuses this test)"
+        }
+      ],
+      "on": {
+        "landing": 0,
+        "with": []
+      },
+      "passes": true,
+      "said": [],
+      "saved": [],
+      "says": "",
+      "shots": [],
+      "stages": [
+        {
+          "line": "the change loads",
+          "name": "loads",
+          "passes": true
+        },
+        {
+          "line": "360 steps, none failed",
+          "name": "plays",
+          "passes": true
+        },
+        {
+          "line": "it differs only where it said",
+          "name": "said",
+          "passes": true
+        },
+        {
+          "line": "0 shots, each as said",
+          "name": "pictures",
+          "passes": true
+        },
+        {
+          "line": "steps 256 to 316 played twice, put back at step 256 between: the same",
+          "name": "put_back",
+          "passes": true
+        },
+        {
+          "line": "no saved test of the game",
+          "name": "tests",
+          "passes": true
+        }
+      ],
+      "steps": 360,
+      "warnings": []
+    }
+  },
+  "together": {
+    "baseline": "as served",
+    "differs": {
+      "comparison": {
+        "alone": [
+          {
+            "copy": "lip",
+            "error": null,
+            "present": true,
+            "samples": [
+              {
+                "present": true,
+                "step": 72,
+                "value": 0.0,
+                "writer": {
+                  "callers": [
+                    {
+                      "file": "demo.luau",
+                      "function": "step",
+                      "line": 70,
+                      "text": "move(player, dt)"
+                    }
+                  ],
+                  "file": "demo.luau",
+                  "first": 1,
+                  "function": "move",
+                  "kind": "script",
+                  "last": 72,
+                  "line": 51,
+                  "new": 0.0,
+                  "old": 0.0,
+                  "old_step": null,
+                  "text": "set(player, \"Player\", \"vy\", vy)",
+                  "writes": 72
+                }
+              },
+              {
+                "present": true,
+                "step": 73,
+                "value": 0.0,
+                "writer": {
+                  "callers": [
+                    {
+                      "file": "demo.luau",
+                      "function": "step",
+                      "line": 70,
+                      "text": "move(player, dt)"
+                    }
+                  ],
+                  "file": "demo.luau",
+                  "first": 1,
+                  "function": "move",
+                  "kind": "script",
+                  "last": 73,
+                  "line": 51,
+                  "new": 0.0,
+                  "old": 0.0,
+                  "old_step": null,
+                  "text": "set(player, \"Player\", \"vy\", vy)",
+                  "writes": 73
+                }
+              },
+              {
+                "present": true,
+                "step": 74,
+                "value": 0.0,
+                "writer": {
+                  "callers": [
+                    {
+                      "file": "demo.luau",
+                      "function": "step",
+                      "line": 70,
+                      "text": "move(player, dt)"
+                    }
+                  ],
+                  "file": "demo.luau",
+                  "first": 1,
+                  "function": "move",
+                  "kind": "script",
+                  "last": 74,
+                  "line": 51,
+                  "new": 0.0,
+                  "old": 0.0,
+                  "old_step": null,
+                  "text": "set(player, \"Player\", \"vy\", vy)",
+                  "writes": 74
+                }
+              },
+              {
+                "present": true,
+                "step": 75,
+                "value": 0.0,
+                "writer": {
+                  "callers": [
+                    {
+                      "file": "demo.luau",
+                      "function": "step",
+                      "line": 70,
+                      "text": "move(player, dt)"
+                    }
+                  ],
+                  "file": "demo.luau",
+                  "first": 1,
+                  "function": "move",
+                  "kind": "script",
+                  "last": 75,
+                  "line": 51,
+                  "new": 0.0,
+                  "old": 0.0,
+                  "old_step": null,
+                  "text": "set(player, \"Player\", \"vy\", vy)",
+                  "writes": 75
+                }
+              },
+              {
+                "present": true,
+                "step": 76,
+                "value": 590.0,
+                "writer": {
+                  "callers": [
+                    {
+                      "file": "demo.luau",
+                      "function": "step",
+                      "line": 70,
+                      "text": "move(player, dt)"
+                    }
+                  ],
+                  "file": "demo.luau",
+                  "first": 1,
+                  "function": "move",
+                  "kind": "script",
+                  "last": 76,
+                  "line": 51,
+                  "new": 590.0,
+                  "old": 0.0,
+                  "old_step": null,
+                  "text": "set(player, \"Player\", \"vy\", vy)",
+                  "writes": 76
+                }
+              }
+            ],
+            "value": 590.0,
+            "who": null,
+            "writer": {
+              "callers": [
+                {
+                  "file": "demo.luau",
+                  "function": "step",
+                  "line": 70,
+                  "text": "move(player, dt)"
+                }
+              ],
+              "file": "demo.luau",
+              "first": 1,
+              "function": "move",
+              "kind": "script",
+              "last": 76,
+              "line": 51,
+              "new": 590.0,
+              "old": 0.0,
+              "old_step": null,
+              "text": "set(player, \"Player\", \"vy\", vy)",
+              "writes": 76
+            }
+          },
+          {
+            "copy": "thud",
+            "error": null,
+            "present": true,
+            "samples": [
+              {
+                "present": true,
+                "step": 72,
+                "value": 0.0,
+                "writer": {
+                  "callers": [
+                    {
+                      "file": "demo.luau",
+                      "function": "step",
+                      "line": 71,
+                      "text": "move(player, dt)"
+                    }
+                  ],
+                  "file": "demo.luau",
+                  "first": 1,
+                  "function": "move",
+                  "kind": "script",
+                  "last": 72,
+                  "line": 52,
+                  "new": 0.0,
+                  "old": 0.0,
+                  "old_step": null,
+                  "text": "set(player, \"Player\", \"vy\", vy)",
+                  "writes": 72
+                }
+              },
+              {
+                "present": true,
+                "step": 73,
+                "value": 0.0,
+                "writer": {
+                  "callers": [
+                    {
+                      "file": "demo.luau",
+                      "function": "step",
+                      "line": 71,
+                      "text": "move(player, dt)"
+                    }
+                  ],
+                  "file": "demo.luau",
+                  "first": 1,
+                  "function": "move",
+                  "kind": "script",
+                  "last": 73,
+                  "line": 52,
+                  "new": 0.0,
+                  "old": 0.0,
+                  "old_step": null,
+                  "text": "set(player, \"Player\", \"vy\", vy)",
+                  "writes": 73
+                }
+              },
+              {
+                "present": true,
+                "step": 74,
+                "value": 0.0,
+                "writer": {
+                  "callers": [
+                    {
+                      "file": "demo.luau",
+                      "function": "step",
+                      "line": 71,
+                      "text": "move(player, dt)"
+                    }
+                  ],
+                  "file": "demo.luau",
+                  "first": 1,
+                  "function": "move",
+                  "kind": "script",
+                  "last": 74,
+                  "line": 52,
+                  "new": 0.0,
+                  "old": 0.0,
+                  "old_step": null,
+                  "text": "set(player, \"Player\", \"vy\", vy)",
+                  "writes": 74
+                }
+              },
+              {
+                "present": true,
+                "step": 75,
+                "value": 0.0,
+                "writer": {
+                  "callers": [
+                    {
+                      "file": "demo.luau",
+                      "function": "step",
+                      "line": 71,
+                      "text": "move(player, dt)"
+                    }
+                  ],
+                  "file": "demo.luau",
+                  "first": 1,
+                  "function": "move",
+                  "kind": "script",
+                  "last": 75,
+                  "line": 52,
+                  "new": 0.0,
+                  "old": 0.0,
+                  "old_step": null,
+                  "text": "set(player, \"Player\", \"vy\", vy)",
+                  "writes": 75
+                }
+              },
+              {
+                "present": true,
+                "step": 76,
+                "value": 590.0,
+                "writer": {
+                  "callers": [
+                    {
+                      "file": "demo.luau",
+                      "function": "step",
+                      "line": 71,
+                      "text": "move(player, dt)"
+                    }
+                  ],
+                  "file": "demo.luau",
+                  "first": 1,
+                  "function": "move",
+                  "kind": "script",
+                  "last": 76,
+                  "line": 52,
+                  "new": 590.0,
+                  "old": 0.0,
+                  "old_step": null,
+                  "text": "set(player, \"Player\", \"vy\", vy)",
+                  "writes": 76
+                }
+              }
+            ],
+            "value": 590.0,
+            "who": null,
+            "writer": {
+              "callers": [
+                {
+                  "file": "demo.luau",
+                  "function": "step",
+                  "line": 71,
+                  "text": "move(player, dt)"
+                }
+              ],
+              "file": "demo.luau",
+              "first": 1,
+              "function": "move",
+              "kind": "script",
+              "last": 76,
+              "line": 52,
+              "new": 590.0,
+              "old": 0.0,
+              "old_step": null,
+              "text": "set(player, \"Player\", \"vy\", vy)",
+              "writes": 76
+            }
+          }
+        ],
+        "extra_steps": 228,
+        "from": 72,
+        "to": 76,
+        "together": {
+          "error": null,
+          "present": true,
+          "samples": [
+            {
+              "present": true,
+              "step": 72,
+              "value": 0.0,
+              "writer": {
+                "callers": [
+                  {
+                    "file": "demo.luau",
+                    "function": "step",
+                    "line": 71,
+                    "text": "move(player, dt)"
+                  }
+                ],
+                "file": "demo.luau",
+                "first": 1,
+                "function": "move",
+                "kind": "script",
+                "last": 72,
+                "line": 52,
+                "new": 0.0,
+                "old": 0.0,
+                "old_step": null,
+                "text": "set(player, \"Player\", \"vy\", vy)",
+                "writes": 72
+              }
+            },
+            {
+              "present": true,
+              "step": 73,
+              "value": 0.0,
+              "writer": {
+                "callers": [
+                  {
+                    "file": "demo.luau",
+                    "function": "step",
+                    "line": 71,
+                    "text": "move(player, dt)"
+                  }
+                ],
+                "file": "demo.luau",
+                "first": 1,
+                "function": "move",
+                "kind": "script",
+                "last": 73,
+                "line": 52,
+                "new": 0.0,
+                "old": 0.0,
+                "old_step": null,
+                "text": "set(player, \"Player\", \"vy\", vy)",
+                "writes": 73
+              }
+            },
+            {
+              "present": true,
+              "step": 74,
+              "value": 0.0,
+              "writer": {
+                "callers": [
+                  {
+                    "file": "demo.luau",
+                    "function": "step",
+                    "line": 71,
+                    "text": "move(player, dt)"
+                  }
+                ],
+                "file": "demo.luau",
+                "first": 1,
+                "function": "move",
+                "kind": "script",
+                "last": 74,
+                "line": 52,
+                "new": 0.0,
+                "old": 0.0,
+                "old_step": null,
+                "text": "set(player, \"Player\", \"vy\", vy)",
+                "writes": 74
+              }
+            },
+            {
+              "present": true,
+              "step": 75,
+              "value": 0.0,
+              "writer": {
+                "callers": [
+                  {
+                    "file": "demo.luau",
+                    "function": "step",
+                    "line": 71,
+                    "text": "move(player, dt)"
+                  }
+                ],
+                "file": "demo.luau",
+                "first": 1,
+                "function": "move",
+                "kind": "script",
+                "last": 75,
+                "line": 52,
+                "new": 0.0,
+                "old": 0.0,
+                "old_step": null,
+                "text": "set(player, \"Player\", \"vy\", vy)",
+                "writes": 75
+              }
+            },
+            {
+              "present": true,
+              "step": 76,
+              "value": 586.0,
+              "writer": {
+                "callers": [
+                  {
+                    "file": "demo.luau",
+                    "function": "step",
+                    "line": 71,
+                    "text": "move(player, dt)"
+                  }
+                ],
+                "file": "demo.luau",
+                "first": 1,
+                "function": "move",
+                "kind": "script",
+                "last": 76,
+                "line": 52,
+                "new": 586.0,
+                "old": 0.0,
+                "old_step": null,
+                "text": "set(player, \"Player\", \"vy\", vy)",
+                "writes": 76
+              }
+            }
+          ],
+          "value": 586.0,
+          "writer": {
+            "callers": [
+              {
+                "file": "demo.luau",
+                "function": "step",
+                "line": 71,
+                "text": "move(player, dt)"
+              }
+            ],
+            "file": "demo.luau",
+            "first": 1,
+            "function": "move",
+            "kind": "script",
+            "last": 76,
+            "line": 52,
+            "new": 586.0,
+            "old": 0.0,
+            "old_step": null,
+            "text": "set(player, \"Player\", \"vy\", vy)",
+            "writes": 76
+          }
+        },
+        "window": 5
+      },
+      "component": "Player",
+      "entity": "player",
+      "field": "vy",
+      "part": "Player.vy",
+      "step": 76,
+      "value": "586.0",
+      "was": "590.0",
+      "writer": "script demo.luau:52 in move, called from demo.luau:71 in step"
+    },
+    "differs_all": [
+      {
+        "component": "Player",
+        "entity": "player",
+        "field": "vy",
+        "part": "Player.vy",
+        "step": 76,
+        "value": 586.0,
+        "was": 590.0,
+        "writer": "script demo.luau:52 in move, called from demo.luau:71 in step"
+      },
+      {
+        "component": "Transform",
+        "entity": "player",
+        "field": "y",
+        "part": "Transform.y",
+        "step": 76,
+        "value": 127.76667,
+        "was": 127.833336,
+        "writer": "script demo.luau:51 in move, called from demo.luau:71 in step"
+      },
+      {
+        "component": "Player",
+        "entity": "player",
+        "field": "grounded",
+        "part": "Player.grounded",
+        "step": 111,
+        "value": true,
+        "was": false,
+        "writer": "script demo.luau:53 in move, called from demo.luau:71 in step"
+      }
+    ],
+    "game": "{root}/game.toml",
+    "hands": [
+      {
+        "copy": "lip",
+        "lines": [
+          {
+            "from": 27,
+            "path": "game.toml",
+            "to": 27
+          }
+        ],
+        "who": null
+      },
+      {
+        "copy": "thud",
+        "lines": [
+          {
+            "from": 30,
+            "path": "demo.luau",
+            "to": 30
+          }
+        ],
+        "who": null
+      }
+    ],
+    "line": "at step 76 player.Player.vy is 586.0 and was 590.0 (1 more value differs there); last written by script demo.luau:52 in move, called from demo.luau:71 in step. It differs where the change did not say (it said: ).\n  at step 76 player.Transform.y is 127.76667 and was 127.833336; last written by script demo.luau:51 in move, called from demo.luau:71 in step. It differs where the change did not say (it said: Player.vy).\n  at step 111 player.Player.grounded is true and was false; last written by script demo.luau:53 in move, called from demo.luau:71 in step. It differs where the change did not say (it said: Player.vy, Transform.y).\nhelp: if meant, --says Player.vy,Transform.y,Player.grounded",
+    "ms": 22.578917,
+    "next": [
+      {
+        "args": {
+          "copy": "thud",
+          "says": [],
+          "with": [
+            {
+              "copy": "lip"
+            }
+          ]
+        },
+        "tool": "change_prove",
+        "why": "every part the change moved, not only the first, and how the run's ending changed"
+      },
+      {
+        "args": {
+          "component": "Player",
+          "entity": "player",
+          "field": "vy",
+          "step": 76
+        },
+        "tool": "blame_value",
+        "why": "who wrote the first value that differs, and what it was before"
+      }
+    ],
+    "on": {
+      "landing": 0,
+      "with": [
+        "lip"
+      ]
+    },
+    "passes": false,
+    "said": [],
+    "says": "Player.vy,Transform.y,Player.grounded",
+    "shots": [],
+    "stages": [
+      {
+        "line": "the change loads",
+        "name": "loads",
+        "passes": true
+      },
+      {
+        "line": "no step of the change failed before the test stopped",
+        "name": "plays",
+        "passes": true
+      },
+      {
+        "line": "at step 76 player.Player.vy is 586.0 and was 590.0 (1 more value differs there); last written by script demo.luau:52 in move, called from demo.luau:71 in step. It differs where the change did not say (it said: ).\n  at step 76 player.Transform.y is 127.76667 and was 127.833336; last written by script demo.luau:51 in move, called from demo.luau:71 in step. It differs where the change did not say (it said: Player.vy).\n  at step 111 player.Player.grounded is true and was false; last written by script demo.luau:53 in move, called from demo.luau:71 in step. It differs where the change did not say (it said: Player.vy, Transform.y).\nhelp: if meant, --says Player.vy,Transform.y,Player.grounded",
+        "name": "said",
+        "passes": false
+      },
+      {
+        "line": null,
+        "name": "pictures",
+        "passes": null
+      },
+      {
+        "line": null,
+        "name": "put_back",
+        "passes": null
+      }
+    ],
+    "steps": 360,
+    "warnings": []
+  }
+}

@@ -1,0 +1,77 @@
+import { create } from "zustand";
+import { tx, useTx } from "@/platform/i18n";
+import { commands, isTauri, type WindowButtonLayout } from "@/platform/ipc";
+import { isWebMode } from "@/platform/webBridge";
+
+interface PlatformInfo {
+  /** `macos` | `windows` | `linux` | `web`. */
+  os: string;
+  version: string | null;
+  windowsBuildNumber: number | null;
+  /** Native traffic lights overlay the title bar (Tauri, macOS, Overlay style). */
+  overlayTitleBar: boolean;
+  /** Frameless window: the title bar draws the main menu and caption buttons (Tauri, Windows and Linux). */
+  framelessTitleBar: boolean;
+  /** Linux on a Wayland display: GTK draws the frameless windows' shadow and resize edges. */
+  wayland: boolean;
+  /** Caption buttons per side of the frameless title bar, left to right (the desktop's layout on Linux). */
+  windowButtons: WindowButtonLayout;
+}
+
+const DEFAULT_WINDOW_BUTTONS: WindowButtonLayout = { left: [], right: ["minimize", "maximize", "close"] };
+
+/** OS from the user agent (before the backend answers, or in a browser). "darwin" must not read as Windows. */
+export function guessOs(): "macos" | "windows" | "linux" | "web" {
+  if (typeof navigator === "undefined") return "web";
+  const ua = navigator.userAgent;
+  if (/Mac|darwin/i.test(ua)) return "macos";
+  if (/Windows|Win32|Win64/i.test(ua)) return "windows";
+  if (/Linux/i.test(ua)) return "linux";
+  return "web";
+}
+
+/** Translated label for the local machine, adapted to the current OS. */
+export function localMachineLabel(os: string = usePlatform.getState().os, translate: typeof tx = tx): string {
+  if (os === "macos") return translate("This Mac");
+  if (os === "windows") return translate("This PC");
+  return translate("This computer");
+}
+
+/** Reactive OS-based local machine label for React components. */
+export function useLocalMachineLabel(): string {
+  const os = usePlatform((s) => s.os);
+  return localMachineLabel(os, useTx());
+}
+
+export const usePlatform = create<PlatformInfo>(() => {
+  const os = guessOs();
+  const desktop = isTauri() && !isWebMode();
+  return {
+    os,
+    version: null,
+    windowsBuildNumber: null,
+    overlayTitleBar: desktop && os === "macos",
+    framelessTitleBar: desktop && (os === "windows" || os === "linux"),
+    wayland: false,
+    windowButtons: isWebMode() ? { left: [], right: [] } : DEFAULT_WINDOW_BUTTONS,
+  };
+});
+
+export async function loadPlatformInfo() {
+  if (!isTauri()) return;
+  try {
+    const info = await commands.appInfo();
+    const web = isWebMode();
+    usePlatform.setState({
+      os: info.platform,
+      version: info.version,
+      windowsBuildNumber: info.windowsBuildNumber,
+      overlayTitleBar: !web && info.platform === "macos",
+      framelessTitleBar: !web && (info.platform === "windows" || info.platform === "linux"),
+      wayland: !web && info.wayland,
+      windowButtons: web ? { left: [], right: [] } : (info.windowButtons ?? DEFAULT_WINDOW_BUTTONS),
+    });
+  } catch {
+    /* keep the user-agent guess */
+  }
+}

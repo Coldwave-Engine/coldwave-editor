@@ -1,0 +1,145 @@
+/* The Debug layout's stop: under the ruler, the stop's head, its lines and its call path. */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 334px;
+  min-height: 0;
+  border-top: 1px solid var(--ln);
+  background: var(--s1);
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid var(--ln2);
+  white-space: nowrap;
+}
+.square,
+.mark {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--red);
+}
+.mark {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+}
+.where {
+  color: var(--ink);
+  font-weight: 600;
+}
+.grow {
+  flex: 1;
+}
+.move {
+  gap: 5px;
+  height: 22px;
+  padding: 0 7px;
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 416px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.source {
+  overflow: hidden;
+  padding: 6px 0 0;
+  border-right: 1px solid var(--ln2);
+  color: var(--ink2);
+  font: 400 11.5px/18px var(--mn);
+  font-variant-ligatures: none;
+}
+.line {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  white-space: pre;
+}
+.line[data-at] {
+  background: var(--s2);
+}
+.gutter {
+  display: grid;
+  flex: none;
+  grid-template-columns: 14px 24px 8px;
+  align-items: center;
+  width: 46px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+.gutter i {
+  display: grid;
+  place-items: center;
+}
+.gutter b {
+  font-weight: 400;
+  text-align: right;
+}
+.line[data-at] .gutter b {
+  color: var(--ink);
+}
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.k {
+  color: var(--ink);
+  font-weight: 600;
+}
+.n {
+  color: var(--ink);
+}
+.c {
+  color: var(--ink3);
+}
+.s {
+  color: var(--nm);
+}
+
+.path {
+  min-width: 0;
+  overflow: hidden;
+  padding: 6px 10px 0 12px;
+}
+.pathHead {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+.pathRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  height: 20px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+}
+/* At rest the stop's own function is where the path starts, drawn as the rest; a caller picked is marked. */
+.pathRow[aria-selected="true"]:not(:nth-child(2)) {
+  background: var(--s4);
+  color: var(--ink);
+}
+.place {
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+}

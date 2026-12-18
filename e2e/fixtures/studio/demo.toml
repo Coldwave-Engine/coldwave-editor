@@ -1,0 +1,31 @@
+# the first level
+[ground]
+Solid = {}
+
+[player]
+Player = { grounded = true }
+
+[platform]
+Transform = { x = 640, y = 172 }
+Rect = { w = 200, h = 12, color = 0x5d606b }
+Solid = {}
+
+[note_1]
+Transform = { x = 260, y = 118 }
+Rect = { w = 14, h = 14, color = 0xd9b98a, layer = 1 }
+Note = {}
+
+[note_2]
+Transform = { x = 400, y = 200 }
+Rect = { w = 14, h = 14, color = 0xd9b98a, layer = 1 }
+Note = {}
+
+[score]
+Transform = { x = 480, y = 500 }
+Text = { text = "Notes 0", size = 2, color = 0xd9b98a }
+
+[walker]
+Transform = { x = 40, y = 60 }
+Sprite = { image = "walker.png", w = 32, h = 32, src_w = 8, layer = 3 }
+Collider = { shape = "capsule", w = 12, h = 24, layer = 2 }
+Mover = { push = 2 }

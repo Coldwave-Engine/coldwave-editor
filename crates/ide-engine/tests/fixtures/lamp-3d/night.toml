@@ -1,0 +1,24 @@
+# The eye looks at the wall from 7 in front; the lamp stands a metre high, 0.8 in front of it.
+
+[eye]
+Transform = { x = 0, y = 2.5, z = 7, turn = { x = -12, y = 0, z = 0 } }
+Camera = { fov = 60 }
+
+[sun]
+Transform = { x = 0, y = 10, z = 0, turn = { x = -55, y = 180, z = 0 } }
+Light = { kind = "sun", energy = 2 }
+
+[sky]
+Light = { kind = "ambient", energy = 0.15 }
+
+[ground]
+Transform = { x = 0, y = -0.5, z = 0, sx = 30, sy = 1, sz = 30 }
+Mesh = { file = "box.glb", tint = 0x8a8f99 }
+
+[wall]
+Transform = { x = 0, y = 1.5, z = -2, sx = 8, sy = 3, sz = 0.3 }
+Mesh = { file = "box.glb", tint = 0xb8bcc4 }
+
+[lamp]
+Transform = { x = 0, y = 1, z = -1.2 }
+Light = { kind = "point", color = 0xffc070, energy = 3, range = 5 }

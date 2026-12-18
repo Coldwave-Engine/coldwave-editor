@@ -1,0 +1,81 @@
+/* The watched value's lane over the whole run (time frame 2): its point at the playhead with
+   the value beside it, the point under the pointer with its tag, and the Why? card of a point. */
+
+.hereText {
+  fill: var(--ink);
+  font-family: var(--mn);
+  font-size: 10.5px;
+}
+
+.hereDot {
+  fill: var(--ink);
+  stroke: var(--s1);
+  stroke-width: 1.5;
+}
+
+/* The scale's numbers stand clear of the line under them. */
+.scale {
+  fill: var(--ink3);
+  font-family: var(--ui);
+  font-size: 10.5px;
+  stroke: var(--s1);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.pointer {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.pointDot {
+  fill: var(--s1);
+  stroke: var(--ink);
+}
+
+/* The faint line down the lane under the pointer. */
+.pointLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ln3);
+  pointer-events: none;
+}
+
+/* What the point under the pointer is: over the lane's top, as the frame's hover tag. */
+/* Inside the lane's own top, never over the Events row above it. */
+.pointTag {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  height: 18px;
+  padding: 0 6px;
+  background: var(--s2);
+  border: 1px solid var(--ln3);
+  border-radius: 4px;
+  font: 400 10.5px/16px var(--mn);
+  color: var(--ink2);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.pointTag b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.why {
+  position: absolute;
+  z-index: 6;
+  background: var(--s2);
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  color: var(--ink2);
+  font-size: 11.5px;
+  line-height: 17px;
+  cursor: default;
+}

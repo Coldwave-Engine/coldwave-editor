@@ -1,0 +1,31 @@
+.said {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.plain {
+  color: inherit;
+}
+.details {
+  color: var(--ink3);
+}
+.details > summary {
+  width: max-content;
+  color: var(--ink2);
+  cursor: default;
+}
+.details > summary:hover {
+  color: var(--ink);
+}
+.sentence {
+  display: block;
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.code {
+  margin-right: var(--space-1);
+  font-family: var(--mn);
+  font-weight: 500;
+}

@@ -1,0 +1,303 @@
+/* A script stopped at a line: a card at the corner of the picture, like a thing's. */
+
+.card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 448px;
+  /* In a narrow column (the game beside the code) the card is the column's width, no more. */
+  max-width: calc(100% - 2 * var(--space-3));
+  /* The picture stays the larger part of what is seen; in a short picture (the column beside
+     the code) the card may take what its place, its first values, the watches' field and its
+     moves need, and no more than the picture. */
+  max-height: max(40%, min(100% - 2 * var(--space-3), 360px));
+  padding: var(--space-3);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  background: var(--s2);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.topStart {
+  left: var(--space-3);
+  top: var(--space-3);
+}
+
+.topEnd {
+  right: var(--space-3);
+  top: var(--space-3);
+}
+
+.bottomStart {
+  left: var(--space-3);
+  bottom: var(--space-3);
+}
+
+.bottomEnd {
+  right: var(--space-3);
+  bottom: var(--space-3);
+}
+
+/* Over the code: clear of the scroll bar, and under the mark the editor keeps at the top. */
+.inCode.topEnd,
+.inCode.bottomEnd {
+  right: var(--space-4);
+}
+
+.inCode.topStart,
+.inCode.topEnd {
+  top: calc(2 * var(--space-4) + var(--space-2));
+}
+
+.title {
+  flex: none;
+  cursor: grab;
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+
+.error {
+  margin: calc(-1 * var(--space-2)) 0 0;
+  color: var(--ink3);
+  line-height: 1.5;
+  user-select: text;
+}
+
+/* The lists scroll inside the card; its title and its controls stay. */
+.lists {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* However short the card is, the place it stopped, who called it and the first values stay
+     in view: four rows and the line between the two lists. */
+  min-height: calc(4 * 22px + 2 * var(--space-3) + 1px);
+  overflow-y: auto;
+}
+
+/* Not what it was at the stop before: the value alone says so. */
+.changed {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The functions it is in, then their values: two lists of plain rows, a line between. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--mn);
+  font-size: 11px;
+  line-height: 22px;
+}
+
+.rows + .rows {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--ln);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+/* The function whose values are shown is marked by weight alone. */
+.row[aria-current="true"] .name {
+  font-weight: 600;
+}
+
+button.row:hover .name {
+  text-decoration: underline;
+}
+
+.name {
+  flex: none;
+  width: 128px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: text;
+}
+
+.controls {
+  display: flex;
+  flex: none;
+  /* One row where the card has the room; in a narrow column the moves take a second row
+     rather than going past the card's edge. A move's words never break. */
+  flex-wrap: wrap;
+  white-space: nowrap;
+  gap: var(--space-2);
+}
+
+/* Words for the agent stand apart from the moves, at the far end of the row. */
+.card .controls .ask {
+  margin-left: auto;
+}
+
+/* On the card's own surface, not the stage's: the stage's quiet buttons are drawn for the dark. */
+.card .controls .step {
+  border-color: var(--ln3);
+  color: var(--ink);
+}
+
+.card .controls .step:hover {
+  border-color: var(--ink3);
+}
+
+.note {
+  margin: 0;
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+/* Watches, as the Code plate draws the column: a head with + at its right, a row a watch
+   (the expression whole in mono --ink2, its value at the right edge in --ink, Why? on
+   hover), and the field for another; below the lists that scroll, a line above them, at
+   most six rows before they scroll too. */
+.watches {
+  /* Shrinks first, down to its head and field. */
+  flex: 0 1 auto;
+  min-height: calc(24px + 30px);
+  max-height: calc(6 * 22px + 24px + 30px);
+  overflow-y: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--ln);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  color: var(--ink3);
+  font-family: var(--ui);
+  font-size: 11px;
+}
+
+.watchAdd {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink3);
+  cursor: default;
+}
+
+.watchAdd:hover {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.watchAdd svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.watchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 22px;
+  cursor: default;
+}
+
+.watchRow:focus-visible,
+.watchAdd:focus-visible,
+.watchWhy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.watchText {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.watchValue {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  color: var(--ink);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: text;
+}
+
+.failed {
+  color: var(--red);
+}
+
+.watchWhy {
+  display: none;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font-family: var(--ui);
+  font-size: 11px;
+  cursor: default;
+}
+
+.watchRow:hover .watchWhy,
+.watchRow:focus-within .watchWhy {
+  display: block;
+}
+
+.watchWhy:hover {
+  color: var(--ink2);
+}
+
+.watchInput {
+  box-sizing: border-box;
+  width: 100%;
+  height: 24px;
+  margin-top: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--ln);
+  border-radius: 5px;
+  background: var(--s0);
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+
+.watchInput:focus {
+  border-color: var(--ln3);
+}
+
+.watchInput::placeholder {
+  color: var(--ink4);
+}

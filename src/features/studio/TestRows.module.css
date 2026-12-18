@@ -1,0 +1,34 @@
+/* The Tests panel's rows, each a press that puts its test on screen (its two runs on the
+   timeline, its card over the picture). The test on screen is marked as the tree marks its
+   picked row: the third surface under the whole row, its words in the ink at 500. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% + 12px);
+  min-height: 22px;
+  /* The fill reaches past the words; the words stay where the panel's head begins. */
+  margin: 0 -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--s2);
+}
+
+.row[aria-pressed="true"] {
+  background: var(--s3);
+}
+
+.row[aria-pressed="true"] .words {
+  color: var(--ink);
+  font-weight: 500;
+}

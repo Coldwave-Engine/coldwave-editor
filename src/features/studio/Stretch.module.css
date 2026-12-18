@@ -1,0 +1,53 @@
+/* A run the engine places only in a stretch, between two of its checkpoints: the card's words
+   with the engine's reason as a second line, and the stretch on the Differs row, dashed. */
+.words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 16px;
+}
+
+.reason {
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+/* Over the card's own one-row height (Surface.module.css .testCard): two lines. */
+.card[data-stretch] {
+  height: auto;
+  min-height: 40px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.line {
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+/* An Accept that left changed pictures: its sentence is read whole at every width, over as many
+   lines as it takes, and its buttons go under it when they have no room beside it. */
+.held[data-held] {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 40px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  white-space: normal;
+}
+
+.heldWords {
+  flex: 1 1 200px;
+  min-width: 0;
+  line-height: 16px;
+}
+
+.heldDo {
+  display: flex;
+  flex: none;
+  gap: var(--space-1-5);
+  margin-left: auto;
+}

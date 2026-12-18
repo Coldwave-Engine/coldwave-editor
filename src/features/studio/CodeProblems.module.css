@@ -1,0 +1,108 @@
+/* What the check finds, under its line (codeProblems.ts), as code frame 1 draws W0309 under line 17:
+   no box, the text's column wide (the width Why? under a line takes, CodePeek.module.css); the mark
+   of 14 in the caution's (or the error's) hue, the first sentence in the second ink and the rest
+   in the third, 11.5 on 18 in the interface's type; at the right the code in the code face and
+   the fix as a quiet button of 18 under it. */
+.problem {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  column-gap: var(--space-1-5);
+  align-items: start;
+  width: calc(var(--studio-trial-view, 560px) - var(--studio-trial-numbers, 58px) + 4px);
+  /* Room inside, not a margin: the editor measures a block's own box, and the numbers after it follow that. */
+  padding: 1px 0 5px;
+  padding-right: 8px;
+  font: 400 11.5px/18px var(--ui);
+  white-space: normal;
+  cursor: default;
+}
+
+.icon {
+  margin-top: 2px;
+  color: var(--amb);
+}
+
+.problem[data-severity="error"] .icon {
+  color: var(--red);
+}
+
+.says {
+  min-width: 0;
+}
+
+.first {
+  color: var(--ink2);
+}
+
+.rest {
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-0-5);
+}
+
+.code {
+  color: var(--ink3);
+  font: 500 10.5px/18px var(--mn);
+}
+
+.fix {
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--ln3);
+  border-radius: 4px;
+  background: none;
+  color: var(--ink2);
+  font: 400 11px/16px var(--ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ask {
+  height: 18px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink3);
+  font: 400 11px/16px var(--ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ask:hover {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.fix:hover {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.fix:focus-visible,
+.ask:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+/* What Fusion's refusal names to write instead (fusion.ts): the third ink, the code in the code face. */
+.instead {
+  color: var(--ink3);
+}
+
+.instead code {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--s3);
+  color: var(--ink2);
+  font: 400 11px/18px var(--mn);
+}

@@ -1,0 +1,84 @@
+.workspace {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fg);
+  font: var(--fs-ui) var(--font-ui);
+}
+.unavailable {
+  padding: var(--space-3);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.hint {
+  color: var(--fg-muted);
+}
+.workspace [role="alert"] {
+  color: var(--danger);
+}
+.section {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.section header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1-5);
+  margin-bottom: 8px;
+}
+.section header button {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--h-control);
+  padding-top: 4px;
+  padding-bottom: 4px;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.4;
+}
+.section h3 {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+.section header h3 {
+  margin: 0;
+}
+.deviceList {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  max-height: 240px;
+  overflow: auto;
+}
+.deviceList li {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 4px;
+  text-align: left;
+}
+.deviceList span {
+  flex: 1;
+  min-width: 0;
+}
+.deviceList strong {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deviceList small {
+  display: block;
+  font-size: var(--fs-tiny);
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}

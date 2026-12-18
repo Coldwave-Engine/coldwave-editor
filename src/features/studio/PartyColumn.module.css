@@ -1,0 +1,176 @@
+/* Party in the left column (agents frame 6, at 1442 by 862): rows on a 60 pitch, the state's
+   word at the row's right, a mono third line; the foot under a rule, its button at its end. */
+.party {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.note {
+  margin: 0;
+  padding: 6px 11px 0 13px;
+  color: var(--ink3);
+}
+
+/* "People 2": 6 under the head, its count at the pane's right. */
+.groupHead {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 7px 11px 2px 12px;
+  color: var(--ink3);
+  font: 400 11.5px/16px var(--ui);
+}
+
+.groupCount {
+  font-family: var(--mn);
+  font-size: 11px;
+}
+
+.row {
+  display: grid;
+  grid-template-rows: 17px 17px 16px;
+  height: 60px;
+  box-sizing: border-box;
+  padding: 4px 10px 6px 12px;
+  cursor: default;
+}
+
+.row[aria-selected="true"] {
+  background: var(--s3);
+}
+
+.row:focus-visible {
+  outline: 1px solid var(--ink3);
+  outline-offset: -1px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font: 400 12.5px/17px var(--ui);
+}
+
+.who {
+  /* Gives way to the state's word, which keeps its place at the row's right. */
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What runs under an agent's name, always beside it: its harness and model. */
+.runs {
+  color: var(--ink3);
+  font-weight: 400;
+}
+
+.state {
+  flex: none;
+  color: var(--ink3);
+}
+
+.state[data-state="working"] {
+  color: var(--grn);
+}
+
+.state[data-state="needsYou"] {
+  color: var(--amb);
+}
+
+.state[data-state="done"] {
+  color: var(--ink);
+}
+
+.state[data-state="failed"] {
+  color: var(--red);
+}
+
+.state[data-state="idle"] {
+  color: var(--ink4);
+}
+
+.said,
+.third {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.said {
+  color: var(--ink2);
+  font: 400 13px/17px var(--ui);
+}
+
+.said[data-quiet] {
+  color: var(--ink4);
+}
+
+.third {
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+}
+
+/* The foot: Today, under a rule; the button 9 under it, 17 in from the pane's left. */
+.foot {
+  flex: none;
+  padding: 5px 11px 10px 12px;
+  border-top: 1px solid var(--ln2);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 0;
+  font: 400 12px/18px var(--ui);
+}
+
+.facts dt {
+  color: var(--ink3);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink2);
+  font: 400 11px/18px var(--mn);
+  text-align: right;
+}
+
+.bring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  width: calc(100% - 8px);
+  height: 24px;
+  margin: 9px 0 0 4px;
+  padding: 0;
+  border: 1px solid var(--ln2);
+  border-radius: 5px;
+  background: none;
+  color: var(--ink2);
+  font: 400 13px/16px var(--ui);
+}
+
+.bring:hover {
+  color: var(--ink);
+}
+
+.bring svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.4;
+}

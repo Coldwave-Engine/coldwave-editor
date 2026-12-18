@@ -1,0 +1,38 @@
+.control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space-2) / 2) var(--space-2);
+  min-width: 0;
+  padding: calc(var(--space-2) / 2) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+  font-size: var(--fs-tiny);
+}
+.pointer {
+  display: inline-flex;
+  flex: none;
+  color: var(--accent);
+}
+.status {
+  display: flex;
+  align-items: baseline;
+  flex: 1 1 100px;
+  flex-wrap: wrap;
+  gap: calc(var(--space-2) / 2) var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.label {
+  color: var(--fg);
+  font-weight: 500;
+}
+.activity {
+  color: var(--fg-muted);
+}
+.control > button {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--h-control-small);
+  white-space: normal;
+}

@@ -1,0 +1,8 @@
+{
+  "format": "atelier",
+  "schemaVersion": 1,
+  "documentId": "$ATELIER_DOCUMENT_ID$",
+  "revision": 0,
+  "scene": { "elements": [], "assets": [] },
+  "provenance": []
+}

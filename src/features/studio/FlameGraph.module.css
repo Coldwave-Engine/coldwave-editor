@@ -1,0 +1,165 @@
+/*
+ * The Profiler's Flame (FlameGraph.tsx): an icicle of the steps' work or time, a node a button,
+ * the work in the processor's blue and the time in the second surface; compared, a node that
+ * grew is amber, one that shrank green, one that is new red. The switch is the Frames head's.
+ */
+
+.pad {
+  padding: 0 12px;
+}
+
+.seg {
+  display: flex;
+  gap: var(--space-0-5);
+}
+
+.seg > button,
+.toggle {
+  height: 20px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink3);
+  font: 400 11.5px/20px var(--ui);
+}
+
+.seg > button:hover,
+.toggle:hover {
+  color: var(--ink);
+}
+
+.seg > button[aria-pressed="true"],
+.toggle[aria-pressed="true"] {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.seg > button:focus-visible,
+.toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.icicle {
+  position: relative;
+  margin: 6px 0 8px;
+}
+
+.node {
+  position: absolute;
+  height: 17px;
+  min-width: 1px;
+  padding: 0 4px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  clip-path: inset(0 1px 0 0);
+  background: var(--s3);
+  color: var(--ink);
+  font: 400 10.5px/17px var(--mn);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.node[data-tree="work"] {
+  background: color-mix(in srgb, var(--blu) 45%, var(--s2));
+}
+
+.node[data-place] {
+  cursor: pointer;
+}
+
+.node[data-change="more"] {
+  background: color-mix(in srgb, var(--amb) 55%, var(--s2));
+}
+
+.node[data-change="less"] {
+  background: color-mix(in srgb, var(--grn) 45%, var(--s2));
+}
+
+.node[data-change="new"] {
+  background: color-mix(in srgb, var(--red) 50%, var(--s2));
+}
+
+.node:hover,
+.node[data-on] {
+  outline: 1px solid var(--ink);
+  outline-offset: -1px;
+}
+
+.node:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.looked {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-left: 6px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5) var(--space-2);
+  margin: 3px 0;
+}
+
+.name {
+  overflow: hidden;
+  color: var(--ink);
+  font: 600 11.5px/18px var(--mn);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 18px;
+  align-items: center;
+  font-size: 11.5px;
+}
+
+.fact > span:last-child {
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: 11px;
+}
+
+.fact[data-change="more"] > span:last-child,
+.fact[data-change="new"] > span:last-child {
+  color: var(--amb);
+}
+
+.fact[data-change="less"] > span:last-child {
+  color: var(--grn);
+}
+
+.looked > .line {
+  align-self: stretch;
+  margin: 0;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 11px/18px var(--mn);
+  text-align: left;
+  cursor: pointer;
+}
+
+.line:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}

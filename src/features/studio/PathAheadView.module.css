@@ -1,0 +1,76 @@
+/* Tuning's path ahead over the picture: the new value's path in ink, the old one's dashed. */
+.paths {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Dotted, as the frame draws where the hero will be. */
+.line {
+  fill: none;
+  stroke: var(--stage-fg);
+  stroke-width: 1.5;
+  stroke-dasharray: 0.5 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line[data-kind="old"] {
+  stroke: var(--stage-mute);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.end {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* The new value's end above its point, the old one's below: two ends at one place both read. */
+  transform: translate(-4px, -100%);
+  color: var(--stage-fg);
+  font: 400 11px/16px var(--mn);
+  white-space: nowrap;
+}
+
+/* The new path's end: a ring, its words on a tag as the picture's tags are. */
+.end > i {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--stage-fg);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.end[data-kind="now"] > span {
+  padding: 0 5px;
+  border-radius: 3px;
+  border: 1px solid var(--stage-card-line);
+  background: var(--stage-card);
+  color: var(--stage-fg);
+}
+
+.end[data-kind="old"] {
+  flex-direction: row;
+  transform: translate(-4px, 0);
+  color: var(--stage-mute);
+}
+
+.end[data-kind="old"] > i {
+  border-color: var(--stage-mute);
+}
+
+/* Under the numbers, from the edge their names start at, as the card's line is. */
+.said {
+  margin: 4px 8px 6px 28px;
+  color: var(--ink3);
+  font-size: 11.5px;
+}

@@ -1,0 +1,159 @@
+/* Agents frame 6 over the stage: the switch at its top right, the pill at its bottom left
+   (as the frame's tags over the picture), and each copy's column over the whole stage. */
+.switch {
+  position: absolute;
+  top: 28px;
+  right: 56px;
+  z-index: 6;
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--ln2);
+  border-radius: 6px;
+  background: var(--s1);
+}
+
+.switch button {
+  height: 22px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink3);
+  font: 400 12.5px/22px var(--ui);
+}
+
+.switch button[aria-checked="true"] {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.pill {
+  position: absolute;
+  bottom: 22px;
+  left: 26px;
+  z-index: 4;
+  padding: 2px 8px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s1);
+  color: var(--ink3);
+  font: 400 11.5px/18px var(--ui);
+}
+
+.pill b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Under the switch's row (its top 28, 28 high, 8 clear), to the stage's foot: a place a copy,
+   in the columns columnsFor says, the rows sharing the height. */
+.columns {
+  position: absolute;
+  inset: 64px 0 0;
+  z-index: 5;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--space-0-5);
+  background: var(--ln2);
+}
+
+/* Each copy's whole game, fitted inside its place on the stage's own ground. */
+.column {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--stage, var(--pit));
+}
+
+.column > img {
+  flex: 1;
+  display: block;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.more {
+  display: grid;
+  place-items: center;
+  background: var(--stage, var(--pit));
+  color: var(--ink3);
+  font: 400 12px/16px var(--ui);
+}
+
+/* The copy's name and step, on a line of its own above its picture: nothing over the game. */
+.tag {
+  flex: none;
+  align-self: flex-start;
+  margin: 6px 8px;
+  padding: 2px 6px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s1);
+  color: var(--ink3);
+  font: 400 11px/16px var(--ui);
+  white-space: nowrap;
+}
+
+.tag b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* The together tag may be long: it wraps inside the stage, never over its edge. */
+.pill[data-together] {
+  right: 26px;
+  width: fit-content;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Party, alive (slice 2): a copy's place in its hand's colour, a line round it; breathing while
+   its agent works, amber while it waits for you. The tag opens its conversation. */
+.column[data-tone="blu"] {
+  --hand: var(--blu);
+}
+.column[data-tone="ag2"] {
+  --hand: var(--ag2);
+}
+.column[data-tone="ag3"] {
+  --hand: var(--ag3);
+}
+.column[data-tone]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--hand);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.column[data-state="working"]::after {
+  animation: copyWorking 2.4s ease-in-out infinite;
+}
+.column[data-state="needsYou"]::after {
+  border-color: var(--amb);
+  opacity: 1;
+}
+@keyframes copyWorking {
+  50% {
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .column[data-state="working"]::after {
+    animation: none;
+  }
+}
+.column[data-tone] .tag b {
+  color: var(--hand);
+}
+button.tag {
+  border-style: solid;
+  text-align: left;
+  cursor: default;
+}
+button.tag:not(:disabled) {
+  cursor: pointer;
+}

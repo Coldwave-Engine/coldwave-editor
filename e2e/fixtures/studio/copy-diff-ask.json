@@ -1,0 +1,38 @@
+{
+  "about": "copy.diff for a landing in the shape the party engine's protocol writes it (party3 479b2dbc; r198 refuses the command): frame 7's three lines of ball.luau, the last cut. To be replaced by a recording at the pin.",
+  "landing": {
+    "files": [
+      {
+        "path": "ball.luau",
+        "added": 2,
+        "removed": 1,
+        "binary": false,
+        "hunks": [
+          {
+            "old_from": 14,
+            "new_from": 14,
+            "lines": [
+              {
+                "op": "-",
+                "text": "set(ball, \"Transform\", \"x\", x + state.vx * dt)"
+              },
+              {
+                "op": "+",
+                "text": "if x <= RADIUS or x >= 320 - RADIUS then state.vx = -state.vx end"
+              },
+              {
+                "op": "+",
+                "text": "set(ball, \"Transform\", \"x\", math.clamp(x + state.vx * dt, RADIUS, 320 - RADIUS))",
+                "cut": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "truncated": false,
+    "copy": "lip",
+    "landing": 1,
+    "undone": false
+  }
+}

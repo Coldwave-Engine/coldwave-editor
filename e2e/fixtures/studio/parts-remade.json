@@ -1,0 +1,1802 @@
+{
+  "added": {
+    "entities": [
+      {
+        "id": "e0.0",
+        "name": "ground"
+      },
+      {
+        "id": "e1.0",
+        "name": "note_1"
+      },
+      {
+        "id": "e2.0",
+        "name": "note_2"
+      },
+      {
+        "id": "e3.0",
+        "name": "note_3"
+      },
+      {
+        "id": "e4.0",
+        "name": "note_4"
+      },
+      {
+        "id": "e5.0",
+        "name": "note_5"
+      },
+      {
+        "id": "e6.0",
+        "name": "platform"
+      },
+      {
+        "id": "e7.1",
+        "name": "player"
+      }
+    ],
+    "player": [
+      {
+        "component": "Transform",
+        "fields": [
+          {
+            "name": "x",
+            "value": {
+              "kind": "number",
+              "value": 120.0
+            }
+          },
+          {
+            "name": "y",
+            "value": {
+              "kind": "number",
+              "value": 118.0
+            }
+          }
+        ]
+      },
+      {
+        "component": "Rect",
+        "fields": [
+          {
+            "name": "w",
+            "value": {
+              "kind": "number",
+              "value": 36.0
+            }
+          },
+          {
+            "name": "h",
+            "value": {
+              "kind": "number",
+              "value": 36.0
+            }
+          },
+          {
+            "name": "color",
+            "value": {
+              "kind": "int",
+              "value": 15873611
+            }
+          },
+          {
+            "name": "layer",
+            "value": {
+              "kind": "int",
+              "value": 2
+            }
+          }
+        ]
+      },
+      {
+        "component": "Opacity",
+        "fields": [
+          {
+            "name": "alpha",
+            "value": {
+              "kind": "number",
+              "value": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "component": "Player",
+        "fields": [
+          {
+            "name": "grounded",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          },
+          {
+            "name": "vy",
+            "value": {
+              "kind": "number",
+              "value": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "before": {
+    "entities": [
+      {
+        "id": "e0.0",
+        "name": "ground"
+      },
+      {
+        "id": "e1.0",
+        "name": "note_1"
+      },
+      {
+        "id": "e2.0",
+        "name": "note_2"
+      },
+      {
+        "id": "e3.0",
+        "name": "note_3"
+      },
+      {
+        "id": "e4.0",
+        "name": "note_4"
+      },
+      {
+        "id": "e5.0",
+        "name": "note_5"
+      },
+      {
+        "id": "e6.0",
+        "name": "platform"
+      },
+      {
+        "id": "e7.0",
+        "name": "player"
+      }
+    ],
+    "player": [
+      {
+        "component": "Transform",
+        "fields": [
+          {
+            "name": "x",
+            "value": {
+              "kind": "number",
+              "value": 120.0
+            }
+          },
+          {
+            "name": "y",
+            "value": {
+              "kind": "number",
+              "value": 118.0
+            }
+          }
+        ]
+      },
+      {
+        "component": "Rect",
+        "fields": [
+          {
+            "name": "w",
+            "value": {
+              "kind": "number",
+              "value": 36.0
+            }
+          },
+          {
+            "name": "h",
+            "value": {
+              "kind": "number",
+              "value": 36.0
+            }
+          },
+          {
+            "name": "color",
+            "value": {
+              "kind": "int",
+              "value": 15873611
+            }
+          },
+          {
+            "name": "layer",
+            "value": {
+              "kind": "int",
+              "value": 2
+            }
+          }
+        ]
+      },
+      {
+        "component": "Player",
+        "fields": [
+          {
+            "name": "grounded",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          },
+          {
+            "name": "vy",
+            "value": {
+              "kind": "number",
+              "value": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "x",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "y",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Transform"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "w",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "h",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 16777215
+          },
+          "name": "color",
+          "range": null,
+          "role": "color",
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "layer",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        }
+      ],
+      "name": "Rect"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "image",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "w",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "h",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "src_x",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "src_y",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "src_w",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "src_h",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 16777215
+          },
+          "name": "tint",
+          "range": null,
+          "role": "color",
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "flip_x",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "flip_y",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "layer",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        }
+      ],
+      "name": "Sprite"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "text",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 1
+          },
+          "name": "size",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 16777215
+          },
+          "name": "color",
+          "range": null,
+          "role": "color",
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.5
+          },
+          "name": "align",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "layer",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        }
+      ],
+      "name": "Text"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "image",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 16
+          },
+          "name": "tile",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "tile_h",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "legend",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "rows",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "layer",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        }
+      ],
+      "name": "Tilemap"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "zoom",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Camera"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [],
+      "name": "Screen"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "alpha",
+          "range": {
+            "max": 1.0,
+            "min": 0.0,
+            "step": null
+          },
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Opacity"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "angle",
+          "range": {
+            "max": 360.0,
+            "min": 0.0,
+            "step": null
+          },
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Rotation"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "color",
+          "range": null,
+          "role": "color",
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 2.0
+          },
+          "name": "x",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": -2.0
+          },
+          "name": "y",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Shadow"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "x",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "y",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Pivot"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "add",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Blend"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "left",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "right",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "top",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "bottom",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        }
+      ],
+      "name": "Slice"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "foot",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "YSort"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "x",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "y",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Scale"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "w",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Wrap"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "name",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "time",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "speed",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "frame",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        }
+      ],
+      "name": "Clip"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "slot",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "generation",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "component",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "field",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "from",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "to",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "time",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "seconds",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": "linear"
+          },
+          "name": "ease",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "loop",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "done",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        }
+      ],
+      "name": "Tween"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "text",
+            "value": "dynamic"
+          },
+          "name": "kind",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "vx",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "vy",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "spin",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "gravity",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "damping",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "fixed",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "bullet",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        }
+      ],
+      "name": "Body"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "text",
+            "value": "box"
+          },
+          "name": "shape",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 16.0
+          },
+          "name": "w",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 16.0
+          },
+          "name": "h",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "points",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "sensor",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": "moving"
+          },
+          "name": "senses",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "one_way",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 1
+          },
+          "name": "layer",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 65535
+          },
+          "name": "mask",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.6
+          },
+          "name": "friction",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "bounce",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "density",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "surface",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Collider"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "solid",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "one_way",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 1
+          },
+          "name": "layer",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "int",
+            "value": 65535
+          },
+          "name": "mask",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.6
+          },
+          "name": "friction",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "bounce",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "TileCollider"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "vx",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "vy",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "grounded",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "crushed",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 50.0
+          },
+          "name": "slope",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "step",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "air",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "push",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "mass",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "drop",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        }
+      ],
+      "name": "Mover"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "default": {
+            "kind": "text",
+            "value": "revolute"
+          },
+          "name": "kind",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "from",
+          "range": null,
+          "role": "entity",
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "to",
+          "range": null,
+          "role": "entity",
+          "ty": "str"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "x",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "y",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "to_x",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "to_y",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "angle",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "length",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "limit",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "min",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "max",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "speed",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "power",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "spring",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "damping",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "collide",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        }
+      ],
+      "name": "Joint"
+    },
+    {
+      "about": null,
+      "declared": {
+        "file": "/tmp/.tmpOCRrgW/game.toml",
+        "line": 12
+      },
+      "fields": [],
+      "name": "Note"
+    },
+    {
+      "about": null,
+      "declared": {
+        "file": "/tmp/.tmpOCRrgW/game.toml",
+        "line": 10
+      },
+      "fields": [
+        {
+          "default": {
+            "kind": "bool",
+            "value": false
+          },
+          "name": "grounded",
+          "range": null,
+          "role": null,
+          "ty": "bool"
+        },
+        {
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "vy",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Player"
+    },
+    {
+      "about": null,
+      "declared": {
+        "file": "/tmp/.tmpOCRrgW/game.toml",
+        "line": 11
+      },
+      "fields": [],
+      "name": "Solid"
+    }
+  ],
+  "engine": "frost 0.0.1 r69 (commit 5a16e2501bca, source acfabec1f163a06a)",
+  "partsInPlace": false,
+  "refused": "E1111: the `Joint` of entity e8.1 is on an entity with no `Collider`, and has no `from`. A joint joins the entity `Joint.from` names (left empty: the entity the joint is on) to the entity `Joint.to` names (left empty: the world); both need a `Collider`.",
+  "removed": {
+    "entities": [
+      {
+        "id": "e0.0",
+        "name": "ground"
+      },
+      {
+        "id": "e1.0",
+        "name": "note_1"
+      },
+      {
+        "id": "e2.0",
+        "name": "note_2"
+      },
+      {
+        "id": "e3.0",
+        "name": "note_3"
+      },
+      {
+        "id": "e4.0",
+        "name": "note_4"
+      },
+      {
+        "id": "e5.0",
+        "name": "note_5"
+      },
+      {
+        "id": "e6.0",
+        "name": "platform"
+      },
+      {
+        "id": "e7.2",
+        "name": "player"
+      }
+    ],
+    "player": [
+      {
+        "component": "Transform",
+        "fields": [
+          {
+            "name": "x",
+            "value": {
+              "kind": "number",
+              "value": 120.0
+            }
+          },
+          {
+            "name": "y",
+            "value": {
+              "kind": "number",
+              "value": 118.0
+            }
+          }
+        ]
+      },
+      {
+        "component": "Opacity",
+        "fields": [
+          {
+            "name": "alpha",
+            "value": {
+              "kind": "number",
+              "value": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "component": "Player",
+        "fields": [
+          {
+            "name": "grounded",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          },
+          {
+            "name": "vy",
+            "value": {
+              "kind": "number",
+              "value": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "undone": {
+    "entities": [
+      {
+        "id": "e0.0",
+        "name": "ground"
+      },
+      {
+        "id": "e1.0",
+        "name": "note_1"
+      },
+      {
+        "id": "e2.0",
+        "name": "note_2"
+      },
+      {
+        "id": "e3.0",
+        "name": "note_3"
+      },
+      {
+        "id": "e4.0",
+        "name": "note_4"
+      },
+      {
+        "id": "e5.0",
+        "name": "note_5"
+      },
+      {
+        "id": "e6.0",
+        "name": "platform"
+      },
+      {
+        "id": "e7.3",
+        "name": "player"
+      }
+    ],
+    "player": [
+      {
+        "component": "Transform",
+        "fields": [
+          {
+            "name": "x",
+            "value": {
+              "kind": "number",
+              "value": 120.0
+            }
+          },
+          {
+            "name": "y",
+            "value": {
+              "kind": "number",
+              "value": 118.0
+            }
+          }
+        ]
+      },
+      {
+        "component": "Rect",
+        "fields": [
+          {
+            "name": "w",
+            "value": {
+              "kind": "number",
+              "value": 36.0
+            }
+          },
+          {
+            "name": "h",
+            "value": {
+              "kind": "number",
+              "value": 36.0
+            }
+          },
+          {
+            "name": "color",
+            "value": {
+              "kind": "int",
+              "value": 15873611
+            }
+          },
+          {
+            "name": "layer",
+            "value": {
+              "kind": "int",
+              "value": 2
+            }
+          }
+        ]
+      },
+      {
+        "component": "Opacity",
+        "fields": [
+          {
+            "name": "alpha",
+            "value": {
+              "kind": "number",
+              "value": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "component": "Player",
+        "fields": [
+          {
+            "name": "grounded",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          },
+          {
+            "name": "vy",
+            "value": {
+              "kind": "number",
+              "value": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

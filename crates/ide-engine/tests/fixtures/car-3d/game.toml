@@ -1,0 +1,13 @@
+# A small 3D game with a car and one joint of each kind a 3D game has, for the tests of what
+# the editor draws over a 3D picture: the car's wheels and each joint's two points and line.
+#
+# Run it with no window:
+#   frost run --headless --steps 120 game.toml
+
+scene = "road.toml"
+space = "3d"
+scripts = ["drive.luau"]
+title = "Car"
+models = ["wheel.glb"]
+
+[physics]

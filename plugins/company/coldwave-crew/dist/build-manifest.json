@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "plugin": {
+    "id": "coldwave.crew",
+    "version": "0.1.0"
+  },
+  "locks": {
+    "plugin/Cargo.lock": "6db2ed9bb1e2ab69d4b8ed8e169949a6834462c82f3f758fa937193096586647"
+  },
+  "ui": {
+    "name": "@crew/embedded-workspace",
+    "version": "0.1.0",
+    "bridgeVersion": 1,
+    "entry": "index.html",
+    "sha256": "1172bee3f7a464f6634e0278d2f7bf7dd6c9b73a5a84ca21c24e1efca6e426ac",
+    "bytes": 328407
+  },
+  "wasm": {
+    "sha256": "3bdb6d8acc613b39ede5a16cf64a226fe4261aaa7d4140c9254fef880f7deef4",
+    "bytes": 601700
+  },
+  "mode": "wasm-only"
+}

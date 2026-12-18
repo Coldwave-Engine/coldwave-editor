@@ -1,0 +1,214 @@
+/*
+ * The editor's kit, for every part of the product (loaded with the global styles): five
+ * steps of surface, three of line and four of ink (cold greys, the Coldwave kit's), and five
+ * colours that each mean one state everywhere (red: now, and a failure; green: working, and
+ * passing; amber: needs you, and a caution; blue: an agent's hand; teal: a body's shape).
+ * The game's own art is the only other colour on screen. Two families of type: Inter for
+ * what is read, JetBrains Mono for values, files and steps. Every size is on a 4 px grid.
+ */
+:root {
+  --s0: #0a0e13;
+  --s1: #10161d;
+  --s2: #151d26;
+  --s3: #1a232e;
+  --s4: #232c38;
+  --ln: #232c38;
+  --ln2: #1a222c;
+  --ln3: #2f3a48;
+  --ink: #e5e9f0;
+  --ink2: #c0cbd4;
+  --ink3: #93a9b9;
+  --ink4: #5f6c7a;
+  --red: #f2364b;
+  /* Words on the failure colour, in either theme. */
+  --onred: #fff;
+  --grn: #7fd6a4;
+  --amb: #d9b98a;
+  --blu: #8fb7ff;
+  --onblu: #0b1220;
+  /* The second agent's hand (Codex), as the frame draws it. */
+  --ag2: #c9a3ff;
+  /* The third agent's hand, as the frame draws it. */
+  --ag3: #f0a0c6;
+  --tel: #35c3d6;
+  /* A string in a script's text. */
+  --nm: #c9a6d6;
+  /* What a floating card casts over the window. */
+  --sh: rgb(0 0 0 / 0.5);
+  /* What lies behind the game's picture, in either theme: darker than any surface. */
+  --pit: #06080c;
+  --ui: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mn: "JetBrains Mono", "JetBrains Mono Variable", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+  --s0: #d7dfe4;
+  --s1: #f7f9fa;
+  --s2: #eef2f4;
+  --s3: #e4eaee;
+  --s4: #d7dfe4;
+  --ln: #d0d8de;
+  --ln2: #e1e7eb;
+  --ln3: #b3bfc8;
+  --ink: #0a0e13;
+  --ink2: #2b3640;
+  --ink3: #56636f;
+  --ink4: #8b97a1;
+  --red: #d21f3c;
+  --grn: #2a7a50;
+  --amb: #8a6a34;
+  --blu: #2b5fc0;
+  --onblu: #fff;
+  --ag2: #7045c4;
+  --ag3: #b0357c;
+  --tel: #0b7285;
+  --nm: #7a3d92;
+  --sh: rgb(10 20 30 / 0.24);
+}
+
+/*
+ * A dialog of the editor underneath, opened in a game (Push, Update, the branches): the kit's
+ * surface, lines, ink and type; the kit's filled button and its check in ink, never in the
+ * accent's red (red in the kit is "now" and a failure); a pressed tool is a quiet mark with no
+ * fill; and no window dots in its head, since the frame draws no window controls inside the
+ * app (Escape and the dialog's own buttons close it). In a folder that is not a game the root
+ * has no layout mark and the dialogs are upstream's, untouched.
+ */
+:root[data-studio-layout] [role="dialog"][data-platform] {
+  --bg-dialog: var(--s2);
+  --border-dialog: var(--ln);
+  --border: var(--ln);
+  --border-strong: var(--ln3);
+  --border-popup: var(--ln);
+  --fg-strong: var(--ink);
+  --fg: var(--ink);
+  --fg-secondary: var(--ink2);
+  --fg-muted: var(--ink3);
+  --fg-subtle: var(--ink3);
+  --fg-faint: var(--ink4);
+  --bg-button-primary: var(--ink);
+  --bg-button-primary-hover: var(--ink2);
+  --fg-button-primary: var(--s1);
+  --font-ui: var(--ui);
+  --fs-ui: 12px;
+  font-family: var(--ui);
+  font-size: 12px;
+}
+/*
+ * Settings, in its own window or in the dialog of the browser build, in every folder and on the
+ * start screen: one look over all its pages, upstream's and ours. Red in the kit is "now" and a
+ * failure, so the filled buttons (OK, Add Server), a picked tab, a count and a notice are not red:
+ * a filled button is ink with the surface's words, a picked tab a grey pill, a count and a notice
+ * a quiet grey. Links keep their colour, so a page's list of pages still reads as links. The tree
+ * of pages (`aria-label="Settings pages"`) marks it: the window's root holds it outside any dialog.
+ */
+:root:has([aria-label="Settings pages"]):not(:has([role="dialog"] [aria-label="Settings pages"])),
+[role="dialog"]:has([aria-label="Settings pages"]) {
+  --accent: var(--ink3);
+  --accent-soft: color-mix(in srgb, var(--ink) 8%, transparent);
+  --accent-hover: var(--ink2);
+  --fg-on-accent: var(--s1);
+  --match: var(--ink);
+  --focus-ring: var(--ln3);
+  --bg-tab-selected: var(--s4);
+  --border-tab-selected: var(--ln3);
+  --bg-tab-selected-inactive: var(--s3);
+  --border-tab-selected-inactive: var(--ln2);
+  --bg-button-primary: var(--ink);
+  --bg-button-primary-hover: var(--ink2);
+  --fg-button-primary: var(--s1);
+}
+/* A group's page lists its pages under its words, from the same edge, not 32 in. */
+:root:has([aria-label="Settings pages"]) [class*="_groupLinks_"] {
+  padding-left: 0;
+}
+
+/*
+ * A menu opened in a game is the kit's, as the frame draws the + menu: words 12, a row's mark 8
+ * from its words, a head 8 in, the rule 5 under its rows and 4 over the next, and the mark of a
+ * list that opens in the fourth ink.
+ */
+:root[data-studio-layout] [role="menu"] {
+  --fs-ui: 12px;
+  font-size: 12px;
+}
+/* A row that is checked is a row all the same: its words start where the others' do. */
+:root[data-studio-layout] [role="menu"] > [role^="menuitem"] {
+  gap: var(--space-2);
+}
+:root[data-studio-layout] [role="menu"] > [role="presentation"] {
+  padding-left: 8px;
+}
+:root[data-studio-layout] [role="menu"] > [role="separator"] {
+  height: 5px;
+  margin: 0 4px 4px;
+  border-bottom: 1px solid var(--ln2);
+  background: none;
+}
+/* A key stands at the row's end, 8 from its words at the least: no column kept for a mark it has not. */
+:root[data-studio-layout]
+  [role="menu"]
+  > [role^="menuitem"]
+  > span[aria-hidden="true"]:last-child:not([data-menu-submenu-arrow]) {
+  display: none;
+}
+:root[data-studio-layout] [role="menu"] > [role^="menuitem"] > span[aria-hidden="true"]:last-child {
+  margin-inline-start: 0;
+}
+:root[data-studio-layout] [role="menu"] > [role^="menuitem"] > span[title] {
+  margin-left: 0;
+}
+/* The + menu is 248 wide. */
+:root[data-studio-layout]:has([data-testid="studio-add"][data-context-menu-open])
+  [role="presentation"]
+  > [role="menu"] {
+  width: 238px;
+}
+:root[data-studio-layout] [role="menu"] [data-menu-submenu-arrow] {
+  color: var(--ink4);
+}
+:root[data-studio-layout] [role="dialog"][data-platform] button[aria-pressed="true"] {
+  background: none;
+  color: var(--ink3);
+  --icon-color: currentColor;
+}
+
+/*
+ * The column of line numbers keeps the measures the frames were drawn with: 32 px at least,
+ * 10 before the number and 8 after it, the number at the code's size, a breakpoint centred on
+ * the number. Upstream's v0.1.51 made the column more compact (a435be54e: 24 px, numbers 1 px
+ * smaller, the breakpoint at the trailing edge); a layout's sizes are its frame's to set, so
+ * they do not move with upstream's. Upstream places the breakpoint at
+ * 100% - --space-1 - 0.5em; the value given here puts it back at 50% + 1px.
+ */
+.cm-editor .cm-gutters .cm-lineNumbers .cm-gutterElement,
+.cm-editor .cm-openidea-stickyGutter .cm-openidea-stickyNumber {
+  min-width: 32px;
+  padding: 0 8px 0 10px;
+  font-size: inherit;
+  --space-1: calc(50% - 1px - 0.5em);
+}
+
+/*
+ * The toolbar's Run and Debug are drawn in ink like the glyphs beside them, the fourth ink
+ * while there is nothing to run: in the kit green means only that something works or passes.
+ * Upstream draws both in its green (their pictures carry the colour, and Run's rule adds it),
+ * so the outline takes the button's colour here and the pale inside is left clear.
+ */
+button[data-kit-glyph]:not(:disabled) {
+  color: var(--ink3);
+}
+button[data-kit-glyph]:disabled {
+  color: var(--ink4);
+  opacity: 1;
+}
+button[data-kit-glyph] svg [stroke] {
+  stroke: currentColor;
+  fill: transparent;
+}
+button[data-kit-glyph] svg [fill]:not([stroke]) {
+  fill: transparent;
+}
+button[data-kit-glyph] svg [fill][fill-rule] {
+  fill: currentColor;
+}

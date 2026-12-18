@@ -1,0 +1,92 @@
+/* A "!" command in a game's conversation: one row like a step's, and its last lines in a well. */
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 2px 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink2);
+  font: 400 12px/24px var(--ui);
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--s2);
+}
+
+.row:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}
+
+.state {
+  display: inline-flex;
+  flex: none;
+  width: 14px;
+  justify-content: center;
+  color: var(--ink3);
+}
+
+.step[data-state="failed"] .state,
+.who[data-failed] {
+  color: var(--danger);
+}
+
+.command {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font: 400 12px/24px var(--mn);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.who {
+  flex: none;
+  color: var(--ink3);
+  font: 400 11px/24px var(--mn);
+}
+
+.well {
+  margin-left: 24px;
+  padding: 6px 8px;
+  border: 1px solid var(--ln2);
+  border-radius: 6px;
+  background: var(--s1);
+}
+
+.out {
+  margin: 0;
+  overflow-x: auto;
+  color: var(--ink2);
+  font: 400 11.5px/17px var(--mn);
+  white-space: pre;
+}
+
+.quiet {
+  margin: 0;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.all {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 11.5px/16px var(--ui);
+  text-decoration: underline dotted;
+}

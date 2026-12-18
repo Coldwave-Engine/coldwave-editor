@@ -1,0 +1,496 @@
+{
+  "test": {
+    "lines": [
+      "./game.toml: ok: 3509 steps to run checksum 17ad4c834b971183, 3 shots the same",
+      "./export/desktop/game/game.toml: skipped: an exported copy of a game; name the file to test it",
+      "./export/web/game/game.toml: skipped: an exported copy of a game; name the file to test it",
+      "tested 1 game: all passed"
+    ],
+    "result": {
+      "passed": true,
+      "runs": 1,
+      "each": [
+        {
+          "line": "3509 steps",
+          "passed": true,
+          "noReplay": false,
+          "run": "game.toml",
+          "step": null,
+          "stretch": null,
+          "steps": null,
+          "until": null,
+          "against": null,
+          "reason": null,
+          "problem": null
+        }
+      ],
+      "failed": 0,
+      "noReplay": 0,
+      "run": "game.toml",
+      "own": true,
+      "line": "3509 steps to run checksum 17ad4c834b971183, 3 shots the same",
+      "said": "3509 steps to run checksum 17ad4c834b971183, 3 shots the same",
+      "step": null,
+      "problem": null,
+      "steps": null,
+      "until": null,
+      "against": null,
+      "stretch": null,
+      "reason": null,
+      "accepted": null,
+      "tookMs": null
+    }
+  },
+  "web": {
+    "lines": [
+      "using the gpu player that came with frost, in /opt/coldwave-r59/players: nothing is built",
+      "using the gl player that came with frost, in /opt/coldwave-r59/players: nothing is built",
+      "frost export: warning: W0452: the game saves and its project file gives no `id`, so the exported game keeps its saves under \"acme-api\", from the folder's name. Two games with one id share saves on a player's machine. Add an `id` only this game has at the top of the project file, like id = \"com.example.acme-api\", before the game ships: changing it later leaves the saves players have behind.",
+      "exported /dev/acme-api/game.toml to /dev/acme-api/export/web",
+      "a browser with WebGPU downloads 2,124,389 bytes, 898,350 with gzip:",
+      "  index.html                    20,090       6,488",
+      "  gpu/frost_player.js           20,209       8,489",
+      "  gpu/frost_player.wasm      1,838,240     778,836",
+      "  game/art/glow.png                320         343",
+      "  game/art/hero.png                378         401",
+      "  game/art/shade.png                75          98",
+      "  game/art/sky.png               9,795       9,796",
+      "  game/art/things.png              907         930",
+      "  game/art/tiles.png               595         618",
+      "  game/game.toml                 5,986       1,296",
+      "  game/kit.luau                 10,901       3,513",
+      "  game/level.toml                7,460       1,509",
+      "  game/main.luau                24,576       7,625",
+      "  game/sounds/ember.wav          1,863         659",
+      "  game/sounds/hurt.wav           3,792       2,002",
+      "  game/sounds/jump.wav           1,477         407",
+      "  game/sounds/lantern.wav        5,004       3,309",
+      "  game/sounds/stomp.wav          1,367       1,015",
+      "  game/sounds/theme.wav        160,396      66,342",
+      "  game/sounds/win.wav           10,958       4,674",
+      "a browser without it (WebGL2) downloads 4,192,747 bytes, 1,632,055 with gzip:",
+      "  index.html                    20,090       6,488",
+      "  gl/frost_player.js            32,612      11,607",
+      "  gl/frost_player.wasm       3,894,195   1,509,423",
+      "  game/art/glow.png                320         343",
+      "  game/art/hero.png                378         401",
+      "  game/art/shade.png                75          98",
+      "  game/art/sky.png               9,795       9,796",
+      "  game/art/things.png              907         930",
+      "  game/art/tiles.png               595         618",
+      "  game/game.toml                 5,986       1,296",
+      "  game/kit.luau                 10,901       3,513",
+      "  game/level.toml                7,460       1,509",
+      "  game/main.luau                24,576       7,625",
+      "  game/sounds/ember.wav          1,863         659",
+      "  game/sounds/hurt.wav           3,792       2,002",
+      "  game/sounds/jump.wav           1,477         407",
+      "  game/sounds/lantern.wav        5,004       3,309",
+      "  game/sounds/stomp.wav          1,367       1,015",
+      "  game/sounds/theme.wav        160,396      66,342",
+      "  game/sounds/win.wav           10,958       4,674"
+    ],
+    "folder": "/dev/acme-api/export/web",
+    "result": {
+      "target": "web",
+      "folder": "/dev/acme-api/export/web",
+      "end": {
+        "code": 0,
+        "stopped": false,
+        "refusal": null
+      },
+      "exported": true,
+      "groups": [
+        {
+          "said": "a browser with WebGPU downloads 2,124,389 bytes, 898,350 with gzip",
+          "who": "a browser with WebGPU",
+          "bytes": 2124389,
+          "gzip": 898350,
+          "files": [
+            {
+              "path": "index.html",
+              "bytes": 20090,
+              "gzip": 6488
+            },
+            {
+              "path": "gpu/frost_player.js",
+              "bytes": 20209,
+              "gzip": 8489
+            },
+            {
+              "path": "gpu/frost_player.wasm",
+              "bytes": 1838240,
+              "gzip": 778836
+            },
+            {
+              "path": "game/art/glow.png",
+              "bytes": 320,
+              "gzip": 343
+            },
+            {
+              "path": "game/art/hero.png",
+              "bytes": 378,
+              "gzip": 401
+            },
+            {
+              "path": "game/art/shade.png",
+              "bytes": 75,
+              "gzip": 98
+            },
+            {
+              "path": "game/art/sky.png",
+              "bytes": 9795,
+              "gzip": 9796
+            },
+            {
+              "path": "game/art/things.png",
+              "bytes": 907,
+              "gzip": 930
+            },
+            {
+              "path": "game/art/tiles.png",
+              "bytes": 595,
+              "gzip": 618
+            },
+            {
+              "path": "game/game.toml",
+              "bytes": 5986,
+              "gzip": 1296
+            },
+            {
+              "path": "game/kit.luau",
+              "bytes": 10901,
+              "gzip": 3513
+            },
+            {
+              "path": "game/level.toml",
+              "bytes": 7460,
+              "gzip": 1509
+            },
+            {
+              "path": "game/main.luau",
+              "bytes": 24576,
+              "gzip": 7625
+            },
+            {
+              "path": "game/sounds/ember.wav",
+              "bytes": 1863,
+              "gzip": 659
+            },
+            {
+              "path": "game/sounds/hurt.wav",
+              "bytes": 3792,
+              "gzip": 2002
+            },
+            {
+              "path": "game/sounds/jump.wav",
+              "bytes": 1477,
+              "gzip": 407
+            },
+            {
+              "path": "game/sounds/lantern.wav",
+              "bytes": 5004,
+              "gzip": 3309
+            },
+            {
+              "path": "game/sounds/stomp.wav",
+              "bytes": 1367,
+              "gzip": 1015
+            },
+            {
+              "path": "game/sounds/theme.wav",
+              "bytes": 160396,
+              "gzip": 66342
+            },
+            {
+              "path": "game/sounds/win.wav",
+              "bytes": 10958,
+              "gzip": 4674
+            }
+          ]
+        },
+        {
+          "said": "a browser without it (WebGL2) downloads 4,192,747 bytes, 1,632,055 with gzip",
+          "who": "a browser without it (WebGL2)",
+          "bytes": 4192747,
+          "gzip": 1632055,
+          "files": [
+            {
+              "path": "index.html",
+              "bytes": 20090,
+              "gzip": 6488
+            },
+            {
+              "path": "gl/frost_player.js",
+              "bytes": 32612,
+              "gzip": 11607
+            },
+            {
+              "path": "gl/frost_player.wasm",
+              "bytes": 3894195,
+              "gzip": 1509423
+            },
+            {
+              "path": "game/art/glow.png",
+              "bytes": 320,
+              "gzip": 343
+            },
+            {
+              "path": "game/art/hero.png",
+              "bytes": 378,
+              "gzip": 401
+            },
+            {
+              "path": "game/art/shade.png",
+              "bytes": 75,
+              "gzip": 98
+            },
+            {
+              "path": "game/art/sky.png",
+              "bytes": 9795,
+              "gzip": 9796
+            },
+            {
+              "path": "game/art/things.png",
+              "bytes": 907,
+              "gzip": 930
+            },
+            {
+              "path": "game/art/tiles.png",
+              "bytes": 595,
+              "gzip": 618
+            },
+            {
+              "path": "game/game.toml",
+              "bytes": 5986,
+              "gzip": 1296
+            },
+            {
+              "path": "game/kit.luau",
+              "bytes": 10901,
+              "gzip": 3513
+            },
+            {
+              "path": "game/level.toml",
+              "bytes": 7460,
+              "gzip": 1509
+            },
+            {
+              "path": "game/main.luau",
+              "bytes": 24576,
+              "gzip": 7625
+            },
+            {
+              "path": "game/sounds/ember.wav",
+              "bytes": 1863,
+              "gzip": 659
+            },
+            {
+              "path": "game/sounds/hurt.wav",
+              "bytes": 3792,
+              "gzip": 2002
+            },
+            {
+              "path": "game/sounds/jump.wav",
+              "bytes": 1477,
+              "gzip": 407
+            },
+            {
+              "path": "game/sounds/lantern.wav",
+              "bytes": 5004,
+              "gzip": 3309
+            },
+            {
+              "path": "game/sounds/stomp.wav",
+              "bytes": 1367,
+              "gzip": 1015
+            },
+            {
+              "path": "game/sounds/theme.wav",
+              "bytes": 160396,
+              "gzip": 66342
+            },
+            {
+              "path": "game/sounds/win.wav",
+              "bytes": 10958,
+              "gzip": 4674
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "code": "W0452",
+          "message": "the game saves and its project file gives no `id`, so the exported game keeps its saves under \"acme-api\", from the folder's name. Two games with one id share saves on a player's machine. Add an `id` only this game has at the top of the project file, like id = \"com.example.acme-api\", before the game ships: changing it later leaves the saves players have behind."
+        }
+      ],
+      "player": null
+    }
+  },
+  "desktop": {
+    "lines": [
+      "using the desktop player that came with frost, in /opt/coldwave-r59/players: nothing is built",
+      "frost export: warning: W0452: the game saves and its project file gives no `id`, so the exported game keeps its saves under \"acme-api\", from the folder's name. Two games with one id share saves on a player's machine. Add an `id` only this game has at the top of the project file, like id = \"com.example.acme-api\", before the game ships: changing it later leaves the saves players have behind.",
+      "exported /dev/acme-api/game.toml to /dev/acme-api/export/desktop",
+      "the folder is 4,225,434 bytes:",
+      "  acme-api                   3,979,584",
+      "  game/game.toml                 5,986",
+      "  game/level.toml                7,460",
+      "  game/main.luau                24,576",
+      "  game/kit.luau                 10,901",
+      "  game/sounds/jump.wav           1,477",
+      "  game/sounds/ember.wav          1,863",
+      "  game/sounds/hurt.wav           3,792",
+      "  game/sounds/stomp.wav          1,367",
+      "  game/sounds/lantern.wav        5,004",
+      "  game/sounds/win.wav           10,958",
+      "  game/sounds/theme.wav        160,396",
+      "  game/art/hero.png                378",
+      "  game/art/things.png              907",
+      "  game/art/glow.png                320",
+      "  game/art/shade.png                75",
+      "  game/art/sky.png               9,795",
+      "  game/art/tiles.png               595"
+    ],
+    "folder": "/dev/acme-api/export/desktop",
+    "result": {
+      "target": "desktop",
+      "folder": "/dev/acme-api/export/desktop",
+      "end": {
+        "code": 0,
+        "stopped": false,
+        "refusal": null
+      },
+      "exported": true,
+      "groups": [
+        {
+          "said": "the folder is 4,225,434 bytes",
+          "who": "the folder",
+          "bytes": 4225434,
+          "gzip": null,
+          "files": [
+            {
+              "path": "acme-api",
+              "bytes": 3979584,
+              "gzip": null
+            },
+            {
+              "path": "game/game.toml",
+              "bytes": 5986,
+              "gzip": null
+            },
+            {
+              "path": "game/level.toml",
+              "bytes": 7460,
+              "gzip": null
+            },
+            {
+              "path": "game/main.luau",
+              "bytes": 24576,
+              "gzip": null
+            },
+            {
+              "path": "game/kit.luau",
+              "bytes": 10901,
+              "gzip": null
+            },
+            {
+              "path": "game/sounds/jump.wav",
+              "bytes": 1477,
+              "gzip": null
+            },
+            {
+              "path": "game/sounds/ember.wav",
+              "bytes": 1863,
+              "gzip": null
+            },
+            {
+              "path": "game/sounds/hurt.wav",
+              "bytes": 3792,
+              "gzip": null
+            },
+            {
+              "path": "game/sounds/stomp.wav",
+              "bytes": 1367,
+              "gzip": null
+            },
+            {
+              "path": "game/sounds/lantern.wav",
+              "bytes": 5004,
+              "gzip": null
+            },
+            {
+              "path": "game/sounds/win.wav",
+              "bytes": 10958,
+              "gzip": null
+            },
+            {
+              "path": "game/sounds/theme.wav",
+              "bytes": 160396,
+              "gzip": null
+            },
+            {
+              "path": "game/art/hero.png",
+              "bytes": 378,
+              "gzip": null
+            },
+            {
+              "path": "game/art/things.png",
+              "bytes": 907,
+              "gzip": null
+            },
+            {
+              "path": "game/art/glow.png",
+              "bytes": 320,
+              "gzip": null
+            },
+            {
+              "path": "game/art/shade.png",
+              "bytes": 75,
+              "gzip": null
+            },
+            {
+              "path": "game/art/sky.png",
+              "bytes": 9795,
+              "gzip": null
+            },
+            {
+              "path": "game/art/tiles.png",
+              "bytes": 595,
+              "gzip": null
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "code": "W0452",
+          "message": "the game saves and its project file gives no `id`, so the exported game keeps its saves under \"acme-api\", from the folder's name. Two games with one id share saves on a player's machine. Add an `id` only this game has at the top of the project file, like id = \"com.example.acme-api\", before the game ships: changing it later leaves the saves players have behind."
+        }
+      ],
+      "player": "/dev/acme-api/export/desktop/acme-api"
+    }
+  },
+  "refused": {
+    "lines": [
+      "frost export: E0517: this `frost` was built from the engine at commit 0502bda95149, and the checkout it builds players from (/src/coldwave) is now at commit c81bfcc92148. A player built from it would not be the engine this `frost` runs and tests games with: the same input can come to another checksum. Build `frost` again from that checkout (`cargo build -p frost_cli`, or run it as `cargo run -p frost_cli --`), or put the checkout back at 0502bda95149. `--any-engine` exports all the same."
+    ],
+    "folder": "/dev/acme-api/export/desktop",
+    "result": {
+      "target": "desktop",
+      "folder": "/dev/acme-api/export/desktop",
+      "end": {
+        "code": 2,
+        "stopped": false,
+        "refusal": {
+          "code": "E0517",
+          "message": "this `frost` was built from the engine at commit 0502bda95149, and the checkout it builds players from (/src/coldwave) is now at commit c81bfcc92148. A player built from it would not be the engine this `frost` runs and tests games with: the same input can come to another checksum. Build `frost` again from that checkout (`cargo build -p frost_cli`, or run it as `cargo run -p frost_cli --`), or put the checkout back at 0502bda95149. `--any-engine` exports all the same."
+        }
+      },
+      "exported": false,
+      "groups": [],
+      "warnings": [],
+      "player": null
+    }
+  }
+}

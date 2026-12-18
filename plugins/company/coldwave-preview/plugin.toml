@@ -1,0 +1,16 @@
+id = "coldwave.preview"
+name = "Device Preview"
+version = "0.1.0"
+description = "Apps, iOS Simulators and Android emulators, with device discovery and Logcat access."
+authors = ["Coldwave"]
+license = "Apache-2.0"
+engines.openidea = "^1.7"
+host-features = ["native-workspace-views"]
+
+[[contributes.views]]
+id = "preview"
+title = "Device Preview"
+icon = "layout"
+location = "left"
+native = "preview.workspace"
+when = "projectOpen"

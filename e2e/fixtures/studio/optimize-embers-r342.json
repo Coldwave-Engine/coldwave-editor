@@ -1,0 +1,80 @@
+{
+ "$comment": "optimize.levers and optimize.try of the engine's profiler (r342, branch profiler, commit 81442001), recorded over stdio on a copy of Embers after 900 steps: a copy made with no change, tried over 300 steps, two rounds.",
+ "optimize.levers": {
+  "bound": "cpu",
+  "levers": [
+   {
+    "how": "[render] cull = true and samplers = true in the project file: a glTF that is not doubleSided draws its back faces no more (Bistro: 60 % of its GPU time)",
+    "name": "cull back faces and use the files' samplers",
+    "picture": "same",
+    "score": 0.161,
+    "why": "23676 triangles a frame"
+   },
+   {
+    "how": "[lods] sizes, far and band in the project file, or a packer's levels in the cook: fewer triangles far off",
+    "name": "levels of detail and a far cut",
+    "picture": "trade",
+    "score": 0.161,
+    "why": "23676 triangles a frame"
+   },
+   {
+    "how": "[render.ao] and [render.bloom]: a smaller radius or strength, or the pass left out of the graph",
+    "name": "lighter ambient occlusion or bloom",
+    "picture": "trade",
+    "score": 0.131,
+    "why": "pass bloom takes 13 % of the frame"
+   },
+   {
+    "how": "[render] msaa = 1 (or 2) in the project file",
+    "name": "a lower MSAA",
+    "picture": "trade",
+    "score": 0.12,
+    "why": "pass meshes takes 12 % of the frame"
+   },
+   {
+    "how": "lights with a smaller range, or fewer of them: past 16 that reach the view the rest are left out anyway",
+    "name": "fewer lights reaching the view",
+    "picture": "trade",
+    "score": 0.12,
+    "why": "pass meshes takes 12 % of the frame"
+   },
+   {
+    "how": "bodies that rest are let sleep, scenery made static (no Body), fewer contacts between things that never meet",
+    "name": "physics: sleeping bodies and static colliders",
+    "picture": "same",
+    "score": 0.085,
+    "why": "physics is 8 % of the frame"
+   }
+  ],
+  "text": "6 levers apply; the first: cull back faces and use the files' samplers (23676 triangles a frame). Try each in a copy (copy.make) and ask optimize.try: only its verdict counts."
+ },
+ "optimize.try": {
+  "ab": {
+   "identical": true,
+   "timed": {
+    "ms": [
+     56.239,
+     59.116
+    ],
+    "quartiles": [
+     0.995,
+     1.021
+    ],
+    "ratio": 1.005,
+    "verdict": "within_noise"
+   },
+   "work": [
+    34262,
+    34262
+   ]
+  },
+  "says": [],
+  "test": {
+   "line": "differs from the game as served nowhere; 2653 steps, 4 shots",
+   "passes": true
+  },
+  "text": "REJECTED: the same game, but not faster beyond the noise by time. The game and copy quieter play the same world at every one of 300 steps. The scripts' work is the same, step for step (34262 loop turns and calls). Time, each step against the same step, the fastest of 2 rounds each: copy quieter is within noise (+0.5 % at the median, -0.5 % to +2.1 % between the quartiles; 59.1 ms against 56.2 ms in all).",
+  "verdict": "rejected",
+  "why": "the same game, but not faster beyond the noise by time."
+ }
+}

@@ -1,0 +1,227 @@
+/* The game's own card in the Inspector, as rest frame 4 draws it: the head and the folding
+   heads are the Inspector's own (Studio.module.css); here only what the game's card adds. */
+
+/* Under the game's name: its project file and what it holds, quiet. */
+.holds {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: var(--fs-tiny);
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The game's picture as it stands, filling the head's square. */
+.picture {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.rows {
+  padding: 0;
+}
+
+/* A tuning number's name, as a script writes it. */
+.name {
+  overflow: hidden;
+  color: var(--ink3);
+  font-family: var(--mn);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* In a thing's Script section the name is a part's row's, in a person's words: the row's name sets it. */
+.titled {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Its value as it runs, in the box of a number. */
+.value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 22px;
+  padding: 0 var(--space-1-5);
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  color: var(--ink);
+  font: 500 11.5px/16px var(--mn);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The name and the value scrub the number when dragged; the digits are typed over when pressed. */
+.scrub > .titled,
+.scrub > .name,
+.scrub .value {
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.digits {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: text;
+}
+
+.value:hover {
+  border-color: var(--ln3);
+}
+
+.value:focus-visible,
+.value[data-typing] {
+  border-color: var(--ink3);
+  outline: none;
+}
+
+.value[aria-invalid] {
+  border-color: var(--red);
+}
+
+/* The value while it is typed over: the box's own face, nothing of a field's. */
+.typed {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* What the engine refused, in its words, under the number it refused. */
+.refused {
+  margin: 0;
+  padding: 2px var(--space-2) var(--space-1) 28px;
+  color: var(--red);
+  font-size: var(--fs-tiny);
+  line-height: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Set while the game runs: the border steps up and the box carries the frame's mark at its end. */
+.value[data-changed] {
+  border-color: var(--ln3);
+}
+
+.value[data-changed]::after {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+/* The one line under the numbers: whether the project file has each as it runs. */
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 26px;
+  margin: 2px var(--space-2) var(--space-1-5) 28px;
+  padding: 0 var(--space-2);
+  border-radius: 5px;
+  background: var(--s2);
+  color: var(--ink2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.line > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* "Write it": the kit's quiet go, at the line's end. */
+.go {
+  flex: none;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 10.5px/14px var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.go:hover {
+  color: var(--ink);
+}
+
+.go:disabled {
+  color: var(--ink4);
+}
+
+.ok {
+  flex: none;
+  color: var(--grn);
+}
+
+/* What a table holds, read only: the values' face, in the second ink. */
+.says {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink2);
+  font-family: var(--mn);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A clip's line: what it says of its frames, pressed to open where it is written. */
+.clip {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 11px/16px var(--mn);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.clip:hover {
+  color: var(--ink);
+}
+
+.problem {
+  margin: var(--space-2) var(--space-3);
+  color: var(--red);
+}
+
+/* The keyboard's place on any control of the card: the kit's ring, never the accent. */
+.card button:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+/* The focus ring's colour in the Interface table: a chip and its six letters. */
+.ring {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}

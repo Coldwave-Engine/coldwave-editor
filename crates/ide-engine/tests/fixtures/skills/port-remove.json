@@ -1,0 +1,12 @@
+{
+  "args": [
+    "skills",
+    "remove",
+    "port-from-godot",
+    "--port",
+    "--json"
+  ],
+  "exit": 0,
+  "stdout": "{\"kept\":[],\"written\":[\"port-from-godot/SKILL.md\",\"port-from-godot/coldwave_scene.py\",\"port-from-godot/gltf_scene.py\",\"port-from-godot/godot-api.md\",\"port-from-godot/godot_scene.py\",\"port-from-godot/loop.md\",\"port-from-godot/models.py\",\"port-from-godot/port_expect.py\",\"port-from-godot/port_status.py\"]}\n",
+  "stderr": ""
+}

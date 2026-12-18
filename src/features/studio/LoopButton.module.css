@@ -1,0 +1,6 @@
+/* Loop on: the kit's pressed fill, as the frame's pressed icon buttons. */
+.loop[aria-pressed="true"],
+.loop[aria-pressed="true"]:hover {
+  background: var(--s4);
+  color: var(--ink);
+}

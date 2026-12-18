@@ -1,0 +1,236 @@
+/* Party's Copies group and the line: each agent's copy of the game with its change, test and
+   landing, and the engine's log of what landed and what was held. Rows as Party's rows (A4, A6):
+   a 28 high head line, 12 px names, 11.5 px facts; an answer is a state word in its ink and one
+   short line in --ink2, never a paragraph in red. */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ln2);
+}
+
+/* A group's head, as Party's "People 2" and "Agents 6": its name, its count at the right. */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 10px 0 12px;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.head > b {
+  color: var(--ink3);
+  font-weight: 400;
+}
+
+.count {
+  margin-left: auto;
+  font: 400 10.5px/16px var(--mn);
+}
+
+.note {
+  margin: 0 12px 8px;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px 8px 12px;
+  border-top: 1px solid var(--ln2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 28px;
+}
+
+.who {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.state,
+.word {
+  color: var(--ink3);
+  font-size: 11.5px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.state[data-state="passes"],
+.word[data-state="passes"],
+.word[data-state="landed"] {
+  color: var(--grn);
+}
+
+.state[data-state="fails"],
+.state[data-state="behind"],
+.state[data-state="busy"],
+.word[data-state="fails"],
+.word[data-state="held"],
+.word[data-state="waits"],
+.word[data-state="refused"] {
+  color: var(--amb);
+}
+
+.about {
+  overflow-wrap: anywhere;
+  color: var(--ink2);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-0-5) 10px;
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.facts > dt {
+  color: var(--ink3);
+}
+
+.facts > dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink2);
+}
+
+.facts > dd[data-state="quiet"] {
+  color: var(--ink3);
+}
+
+.mono {
+  font: 400 10.5px/16px var(--mn);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  margin-top: 6px;
+}
+
+.actions > button {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s1);
+  color: var(--ink);
+  font: 400 11.5px/20px var(--ui);
+  cursor: default;
+}
+
+.actions > button:hover:not(:disabled) {
+  background: var(--s3);
+}
+
+.actions > button:focus-visible,
+.why:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+.actions > button:disabled {
+  color: var(--ink4);
+}
+
+/* The answer to a press, on the row pressed: the word, one short line, and Why. */
+.answer {
+  margin-top: 6px;
+}
+
+.said {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink2);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.why {
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: 400 11.5px/16px var(--ui);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+}
+
+.why:hover {
+  color: var(--ink);
+}
+
+/* The engine's own sentence: quiet, three lines at most, then it scrolls. */
+.because {
+  max-height: 48px;
+  margin: 2px 0 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+button.who:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+}
+
+button.who:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+/* Party, alive: a copy's name in its hand's colour, breathing while its agent works, and a
+   quiet line of who is at work on it and when its last change came in. */
+.copy[data-tone="blu"] .who {
+  color: var(--blu);
+}
+.copy[data-tone="ag2"] .who {
+  color: var(--ag2);
+}
+.copy[data-tone="ag3"] .who {
+  color: var(--ag3);
+}
+.copy[data-working] .who {
+  animation: working 2.4s ease-in-out infinite;
+}
+@keyframes working {
+  50% {
+    opacity: 0.65;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy[data-working] .who {
+    animation: none;
+  }
+}
+.live {
+  display: block;
+  margin-top: -4px;
+  color: var(--ink3);
+  font: 400 11px/16px var(--ui);
+}

@@ -1,0 +1,108 @@
+{
+  "engine": "frost 0.5.0 r556 (commit 72e3d52d8764, source c6147a1ccfceb6c5) +csharp +dotnet",
+  "made": "scripts/record_assets.py repeats real_assets.rs's sources recipe: car-3d over stdio with wheel.glb brought/from and box.glb service/model/asked/seed notes; assets.sources and assets.from for wheel.glb, box.glb and drive.luau. FROST_CACHE=off; no socket.",
+  "sources": {
+    "files": [
+      {
+        "by": "hand",
+        "changed": false,
+        "licence": "",
+        "model": "",
+        "noted": false,
+        "path": "game.toml",
+        "problem": null,
+        "service": "",
+        "terms": ""
+      },
+      {
+        "by": "hand",
+        "changed": false,
+        "licence": "",
+        "model": "",
+        "noted": false,
+        "path": "road.toml",
+        "problem": null,
+        "service": "",
+        "terms": ""
+      },
+      {
+        "by": "hand",
+        "changed": false,
+        "licence": "",
+        "model": "",
+        "noted": false,
+        "path": "drive.luau",
+        "problem": null,
+        "service": "",
+        "terms": ""
+      },
+      {
+        "by": "brought",
+        "changed": false,
+        "licence": "",
+        "model": "",
+        "noted": true,
+        "path": "wheel.glb",
+        "problem": null,
+        "service": "",
+        "terms": ""
+      },
+      {
+        "by": "service",
+        "changed": false,
+        "licence": "",
+        "model": "box-maker",
+        "noted": true,
+        "path": "box.glb",
+        "problem": null,
+        "service": "stub",
+        "terms": ""
+      }
+    ],
+    "unlicensed": [
+      "wheel.glb",
+      "box.glb"
+    ]
+  },
+  "from": {
+    "wheel.glb": {
+      "by": "brought",
+      "came": null,
+      "changed": false,
+      "hash": "sha256:67df03f4a4caa3af5192d7d40cabfc529298f962d9d310ba6eff3f16b3ae1818",
+      "note": {
+        "by": "brought",
+        "from": "a model pack from a friend"
+      },
+      "note_file": "wheel.glb.from.toml",
+      "path": "wheel.glb",
+      "problem": null
+    },
+    "box.glb": {
+      "by": "service",
+      "came": null,
+      "changed": false,
+      "hash": "sha256:b34b36dbde4008e15eef9d35eb0b4010edaa0323414d823c08853015531c804e",
+      "note": {
+        "asked": "a box",
+        "by": "service",
+        "model": "box-maker",
+        "seed": 7,
+        "service": "stub"
+      },
+      "note_file": "box.glb.from.toml",
+      "path": "box.glb",
+      "problem": null
+    },
+    "drive.luau": {
+      "by": "hand",
+      "came": null,
+      "changed": false,
+      "hash": "sha256:1f2500a921de1c56b1641c0391ad434691f193c14792eb722f7b891955e1868d",
+      "note": null,
+      "note_file": null,
+      "path": "drive.luau",
+      "problem": null
+    }
+  }
+}

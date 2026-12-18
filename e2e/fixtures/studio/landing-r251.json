@@ -1,0 +1,188 @@
+{
+  "engine": "frost 0.0.1 r251 (commit 3c5ba2ca1c1d, source 84a289f9d32a7832)",
+  "made": "Streams only, no pictures or sockets: first-2d with a 360-step replay written by frost test --write; lip changes note_5.Rect.w = 14 to 16, paint changes color = 0x5d616b to 0x7d816b, wider changes note_5.Rect.w = 14 to 18 in demo.toml. copy.diff for each, then copy.land lip saying Rect and copy.diff landing 1.",
+  "copies": {
+    "lip": {
+      "copy": "lip",
+      "files": [
+        {
+          "added": 1,
+          "binary": false,
+          "hunks": [
+            {
+              "lines": [
+                {
+                  "op": "+",
+                  "text": "Rect = { w = 16, h = 14, color = 0xd9b98a, layer = 1 }"
+                },
+                {
+                  "op": "-",
+                  "text": "Rect = { w = 14, h = 14, color = 0xd9b98a, layer = 1 }"
+                }
+              ],
+              "new_from": 45,
+              "old_from": 45
+            }
+          ],
+          "path": "demo.toml",
+          "removed": 1
+        }
+      ],
+      "truncated": false
+    },
+    "paint": {
+      "copy": "paint",
+      "files": [
+        {
+          "added": 1,
+          "binary": false,
+          "hunks": [
+            {
+              "lines": [
+                {
+                  "op": "+",
+                  "text": "Rect = { w = 200, h = 12, color = 0x7d816b }"
+                },
+                {
+                  "op": "-",
+                  "text": "Rect = { w = 200, h = 12, color = 0x5d616b }"
+                }
+              ],
+              "new_from": 15,
+              "old_from": 15
+            }
+          ],
+          "path": "demo.toml",
+          "removed": 1
+        }
+      ],
+      "truncated": false
+    },
+    "wider": {
+      "copy": "wider",
+      "files": [
+        {
+          "added": 1,
+          "binary": false,
+          "hunks": [
+            {
+              "lines": [
+                {
+                  "op": "+",
+                  "text": "Rect = { w = 18, h = 14, color = 0xd9b98a, layer = 1 }"
+                },
+                {
+                  "op": "-",
+                  "text": "Rect = { w = 14, h = 14, color = 0xd9b98a, layer = 1 }"
+                }
+              ],
+              "new_from": 45,
+              "old_from": 45
+            }
+          ],
+          "path": "demo.toml",
+          "removed": 1
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "landing": {
+    "copy": "lip",
+    "files": [
+      {
+        "added": 1,
+        "binary": false,
+        "hunks": [
+          {
+            "lines": [
+              {
+                "op": "+",
+                "text": "Rect = { w = 16, h = 14, color = 0xd9b98a, layer = 1 }"
+              },
+              {
+                "op": "-",
+                "text": "Rect = { w = 14, h = 14, color = 0xd9b98a, layer = 1 }"
+              }
+            ],
+            "new_from": 45,
+            "old_from": 45
+          }
+        ],
+        "path": "demo.toml",
+        "removed": 1
+      },
+      {
+        "added": 2,
+        "binary": false,
+        "hunks": [
+          {
+            "lines": [
+              {
+                "op": "+",
+                "text": "replay = { steps = 360, checksum = \"94fae6f1fbdcbf77\", engine = \"0.0.1 r251\" }"
+              },
+              {
+                "op": "-",
+                "text": "replay = { steps = 360, checksum = \"15af8e07f524405c\", engine = \"0.0.1 r251\" }"
+              }
+            ],
+            "new_from": 9,
+            "old_from": 9
+          },
+          {
+            "lines": [
+              {
+                "op": "+",
+                "text": "    [256, \"e60c2a4b6d95c567\"],"
+              },
+              {
+                "op": "-",
+                "text": "    [256, \"666f700dd2053fd8\"],"
+              }
+            ],
+            "new_from": 13,
+            "old_from": 13
+          }
+        ],
+        "path": "game.toml",
+        "removed": 2
+      }
+    ],
+    "landing": 1,
+    "truncated": false,
+    "undone": false
+  },
+  "stages": [
+    {
+      "line": "the change loads",
+      "name": "loads",
+      "passes": true
+    },
+    {
+      "line": "360 steps, none failed",
+      "name": "plays",
+      "passes": true
+    },
+    {
+      "line": "it differs only where it said",
+      "name": "said",
+      "passes": true
+    },
+    {
+      "line": "0 shots, each as said",
+      "name": "pictures",
+      "passes": true
+    },
+    {
+      "line": "steps 0 to 60 played twice, put back at step 0 between: the same",
+      "name": "put_back",
+      "passes": true
+    },
+    {
+      "line": "no saved test of the game",
+      "name": "tests",
+      "passes": true
+    }
+  ]
+}

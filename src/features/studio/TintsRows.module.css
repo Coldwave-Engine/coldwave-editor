@@ -1,0 +1,43 @@
+/* The Tints part's rows: a material's name, its colour, and × to take its tint out. */
+
+.row {
+  grid-template-columns: 76px 22px 22px;
+  column-gap: var(--space-2);
+}
+
+/* A material the list gives no colour: its swatch quiet, white being "as the model paints it". */
+.unset {
+  opacity: 0.45;
+}
+
+.clear {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink3);
+  cursor: default;
+}
+
+.clear svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.clear:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.clear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

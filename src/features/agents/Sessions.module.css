@@ -1,0 +1,160 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  color: var(--fg);
+  font-size: var(--fs-ui);
+}
+.controls {
+  padding: 10px 12px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.searchRow {
+  display: flex;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+.searchRow input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  background: var(--bg-input);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 5px 8px;
+  font: inherit;
+}
+.view button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--fg-secondary);
+  font: inherit;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+.view button:hover {
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+.view button:focus-visible,
+.searchRow input:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.view button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5);
+  margin-top: 8px;
+}
+.filters button[aria-pressed="true"] {
+  background: var(--bg-selected);
+  color: var(--fg-strong);
+}
+.hint,
+.meta,
+.footer {
+  color: var(--fg-muted);
+  font-size: var(--fs-tiny);
+}
+.scopeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 8px 0 2px;
+}
+.hint {
+  margin: 0;
+}
+.scopeToggle {
+  display: inline-flex;
+  gap: var(--space-0-5);
+  font-size: var(--fs-tiny);
+}
+.scopeToggle button {
+  padding: 2px 6px;
+}
+.scopeToggle button[aria-pressed="true"] {
+  background: var(--bg-selected);
+  color: var(--fg-strong);
+}
+.projectBadge {
+  color: var(--fg-secondary);
+}
+.list {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 0 12px;
+}
+.list > p {
+  color: var(--fg-muted);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 90px;
+}
+.title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.row button,
+.viewing {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.viewing {
+  color: var(--fg-muted);
+  padding: 4px 6px;
+}
+.meta {
+  overflow-wrap: anywhere;
+}
+.footer {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  line-height: 1.5;
+}
+.footer p {
+  margin: 6px 0 0;
+}
+.availability {
+  margin-bottom: var(--space-2);
+}
+.availability summary {
+  cursor: pointer;
+}
+.availability summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.error p {
+  margin: var(--space-2) 0;
+}
+.error {
+  color: var(--danger);
+  padding: 0 12px;
+  overflow-wrap: anywhere;
+}

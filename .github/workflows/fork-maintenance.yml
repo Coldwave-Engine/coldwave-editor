@@ -1,0 +1,23 @@
+name: Coldwave maintenance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  branding-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check the fork identity
+        run: python3 scripts/fork.py branding --check
+      - name: Test branding and upstream recovery
+        run: python3 scripts/test_fork.py

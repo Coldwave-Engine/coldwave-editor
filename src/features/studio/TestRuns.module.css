@@ -1,0 +1,24 @@
+/* A failing test's lanes, as the frame's T3 draws them. */
+
+/* The run as it is now: the first ink, where the recorded run is the third, dashed. */
+.now {
+  stroke: var(--ink);
+}
+
+.nowWord {
+  fill: var(--ink);
+}
+
+/* From the first step that differs the run is red, 3 thick, under a mark from the row's top. */
+.differs {
+  stroke-width: 3;
+}
+
+.from {
+  stroke: var(--red);
+}
+
+/* "step 362", in the interface's face as every word of the lanes. */
+.fromWord {
+  font-family: var(--ui);
+}

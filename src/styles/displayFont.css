@@ -1,0 +1,22 @@
+/*
+ * The display serif for the few big lines (welcome headline, studio titles): Instrument Serif,
+ * bundled here so nothing is fetched at runtime. SIL Open Font License 1.1, see
+ * fonts/InstrumentSerif-OFL.txt. Latin subset; other scripts fall back to the system serif.
+ */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+}
+:root {
+  --font-display: "Instrument Serif", "Iowan Old Style", "Songti SC", Georgia, serif;
+}

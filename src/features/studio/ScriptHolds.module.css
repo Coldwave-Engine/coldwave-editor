@@ -1,0 +1,142 @@
+/* What the script in front holds, under the game's rail in Code (ScriptHolds.tsx), as code
+   frame 1 draws it: heads of 22 with what is inside said at their right, rows of 26 with a
+   value in its box. */
+.holds {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 4px;
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 22px;
+  padding: 0 8px 0 10px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 12px/16px var(--ui);
+  text-align: left;
+}
+
+.head:focus-visible {
+  background: var(--s2);
+  outline: 0;
+}
+
+.head svg {
+  width: 12px;
+  height: 12px;
+}
+
+.noChevron {
+  flex: none;
+  width: 12px;
+}
+
+.code {
+  font-family: var(--mn);
+  font-size: 11.5px;
+}
+
+/* What is inside, at the head's right: the script's file, or its state in a line. */
+.sum {
+  overflow: hidden;
+  min-width: 0;
+  margin-left: auto;
+  padding-left: 10px;
+  color: var(--ink3);
+  font: 400 11px/14px var(--ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 8px;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 34px;
+  flex: none;
+  align-items: center;
+  height: 26px;
+  padding: 0 6px 0 28px;
+  border: 0;
+  background: none;
+  font: 400 12px/16px var(--ui);
+  text-align: left;
+}
+
+.label {
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.box {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  color: var(--ink);
+  font: 500 11.5px/16px var(--mn);
+}
+
+.kv:hover .box,
+.kv:focus-visible .box {
+  border-color: var(--ln3);
+}
+
+.kv:focus-visible {
+  outline: 0;
+}
+
+/* Set while the game runs, not the project file's: the mark of a value set by hand. */
+.set {
+  border-color: var(--ln3);
+}
+
+.set::after {
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  background: var(--ink);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.kept {
+  overflow-y: auto;
+  max-height: 110px;
+}
+
+.keptRow {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  height: 20px;
+  padding: 0 10px 0 28px;
+  font: 400 11px/16px var(--mn);
+}
+
+.keptValue {
+  overflow: hidden;
+  margin-left: auto;
+  color: var(--ink);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

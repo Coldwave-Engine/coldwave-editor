@@ -1,0 +1,44 @@
+.submit {
+  --button-radius: var(--radius-toolbar-button);
+  width: var(--h-control);
+  padding: 0;
+}
+/* Where the editor carries the conversation: the frame's send, 24 square, ink on the well,
+   the same while there is nothing to send yet. */
+:global([data-plain]) .submit,
+:global([data-plain]) .submit:disabled {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--s0);
+  opacity: 1;
+}
+/* While the agent works and nothing is written, the send's place is Stop, drawn the same; once
+   there are words the send (Queue) is back beside it. */
+:global([data-plain] button[aria-label="Stop"]) {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--s0);
+}
+:global([data-plain]:has(.cm-placeholder) button[aria-label="Stop"]) + .submit {
+  display: none;
+}
+/* Its square in the well's colour, as the send's arrow: not red, it is not an error. */
+:global([data-plain] button[aria-label="Stop"] svg) {
+  color: var(--s0);
+}
+:global([data-plain] button[aria-label="Stop"] svg [fill]:not([fill="none"])) {
+  fill: currentColor;
+}
+:global([data-plain] button[aria-label="Stop"] svg [stroke]:not([stroke="none"])) {
+  stroke: currentColor;
+}
+
+.submit:disabled {
+  background: var(--bg-toolbar-hover);
+  color: var(--fg-faint);
+  box-shadow: none;
+}

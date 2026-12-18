@@ -1,0 +1,36 @@
+/* Under 700 (the picture column; 680 inside the padding), the frame's second narrow step (.vx-nar):
+   the transport's test line and Record are their marks alone, the words still the text and the
+   title, out of sight. With the clock's time alone from 800, nothing overlaps or is cut at any width. */
+@container transport (width < 680px) {
+  .words {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* A game with no recorded run has no state to show beside the code: no test line at all. */
+  .noRun {
+    display: none;
+  }
+}
+
+/* Its short word stands only in a window under 760, in the Game layout (make frame 10). */
+.short {
+  display: none;
+}
+.short::after {
+  content: attr(data-short);
+}
+@media (width < 760px) {
+  :global(:root[data-studio-layout="studio"]) .short {
+    display: inline;
+  }
+}
+
+/* "No run recorded yet": quieter than a state, and no mark. */
+.noRun > span {
+  color: var(--ink3);
+}

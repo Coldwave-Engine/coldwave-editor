@@ -1,0 +1,6 @@
+{
+  "git": {
+    "sha1": "1535e31de0eb4c1a2a3c231d5d2d359f92a3fe65"
+  },
+  "path_in_vcs": "packages/tauri-plugin-mcp-bridge"
+}

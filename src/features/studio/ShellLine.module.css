@@ -1,0 +1,18 @@
+/* Over the composer while a "!" line is typed: quiet, inset as the composer is, with its key. */
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0 12px 4px;
+  color: var(--ink3);
+  font: 400 11.5px/18px var(--ui);
+}
+
+.key {
+  padding: 0 4px;
+  border: 1px solid var(--ln3);
+  border-radius: 3px;
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+}

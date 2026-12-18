@@ -1,0 +1,21 @@
+/* The engine's numbers at the foot of the window as the way into the Profiler: they read as
+   they did (Surface.module.css, .dockStats), and say they can be pressed only on hover. */
+.stats {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stats:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+}
+
+.stats:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

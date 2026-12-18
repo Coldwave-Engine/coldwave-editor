@@ -1,0 +1,5 @@
+/* Keep the source note's row sizes; a long file name can wrap within its value. */
+.file {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,16 @@
+{
+  "properties": {
+    "origin": {
+      "type": "string",
+      "title": "Crew server",
+      "default": "",
+      "description": "HTTPS address of your Crew server. Empty means not connected. Set the access token under Secrets, then run Connect Crew."
+    },
+    "team": {
+      "type": "string",
+      "title": "Team for issue completion",
+      "default": "",
+      "description": "Crew team slug. Member completion uses your visible directory."
+    }
+  }
+}

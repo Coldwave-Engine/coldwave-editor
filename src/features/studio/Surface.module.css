@@ -1,0 +1,2915 @@
+/*
+ * One surface: the game, and under it the thread. Nothing here is decoration: no stripes,
+ * no tinted fills, no glows. Colour is state (kit.css): red is the line of now and a failure.
+ */
+
+.surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--s1);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+/* The game and its thread; hidden while the export stands in its place. */
+.played {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.played[hidden] {
+  display: none;
+}
+
+/* Under 1180 the left column is a rail of 36 at the surface's left, under the bar. */
+.surface[data-railed] {
+  padding-left: 37px;
+}
+
+/* A picture column under 700: the clock keeps the moment, the dock line its marks. */
+.surface[data-tight] .clockOf,
+.surface[data-tight] .dockStats {
+  display: none;
+}
+
+/* Docked beside the files: the picture sits under the view's header at its own shape,
+   the rail directly beneath; what holds (starts, problems) is said once, in the status bar. */
+/* Docked, the stage takes what the window has and the picture is fitted whole inside it at
+   the game's own shape, the game's colour around it: never cut. The window is given the
+   height its picture needs (layout.ts), so there is little around it. */
+.surface[data-docked] .stage {
+  --pad-top: 0px;
+  --pad-right: 0px;
+  --pad-bottom: 0px;
+  --pad-left: 0px;
+  min-height: 48px;
+}
+
+/* Docked beside the files the picture is small: the tools are the Game layout's. */
+.surface[data-docked] .tools,
+.surface[data-docked] .views {
+  display: none;
+}
+
+.surface[data-docked] .checks,
+.surface[data-docked] .row[data-row="input"],
+.surface[data-docked] .row[data-row="events"],
+.surface[data-docked] .row[data-row="cost"] {
+  display: none;
+}
+
+.surface[data-docked] .lastText {
+  white-space: normal;
+}
+
+/* The game's block ends at the transport: its foot is there only with something to say
+   about the last change. */
+.surface[data-docked] .last > .checkLink,
+.surface[data-docked] .last:not(:has(.lastText[data-ok])) {
+  display: none;
+}
+
+.pic:hover .hint,
+.pic[data-keyboard][data-playing] .hint {
+  opacity: 1;
+}
+
+/* The game */
+
+/*
+ * Around the picture is the frame's dark room, in both themes, as around a screen; the
+ * game's own background is inside its picture, where the engine draws it.
+ */
+.stage {
+  --stage: var(--pit);
+  --stage-fg: rgb(236 234 230);
+  --stage-mute: rgb(185 188 196);
+  --stage-faint: rgb(143 147 157);
+  --stage-line: rgb(255 255 255 / 0.24);
+  /* The arrows a thing is moved by, over the dark room in both themes: the kit's red, green
+     and blue as the dark theme has them. */
+  --axis-x: #f2364b;
+  --axis-y: #7fd6a4;
+  --axis-z: #8fb7ff;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  /* The picture is fitted inside a band of the stage, so what floats at its top and
+     bottom (the tools, the tags) is never over the game. */
+  --pad-top: 68px;
+  --pad-right: 16px;
+  --pad-bottom: 16px;
+  --pad-left: 32px;
+  padding: var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left);
+  background: var(--stage);
+  color: var(--stage-fg);
+  container-type: size;
+}
+
+/* Letterboxed: as large as the stage allows at the picture's own shape. */
+.pic {
+  position: relative;
+  width: var(--fit, min(100cqw, calc(100cqh * var(--ratio))));
+  max-width: 100%;
+  max-height: 100%;
+  cursor: default;
+}
+
+/* Looked at closer: larger than the stage, which cuts it, and moved by the lens. What is
+   written over the picture keeps its own size. */
+.pic[data-close] {
+  width: calc(var(--fit, min(100cqw, calc(100cqh * var(--ratio)))) * var(--zoom));
+  max-width: none;
+  max-height: none;
+  /* From the middle of the band it is fitted in, whatever its size: the lens moves it from there. */
+  position: absolute;
+  left: calc(50% + (var(--pad-left) - var(--pad-right)) / 2);
+  top: calc(50% + (var(--pad-top) - var(--pad-bottom)) / 2);
+}
+
+.pic[data-close] .hint {
+  display: none;
+}
+
+/* While things are picked the pointer is working on them: the keys line waits until a playing game has the keys. */
+.pic[data-working]:not([data-keyboard][data-playing]) .hint {
+  opacity: 0;
+}
+
+/* What floats over the picture (kit's .float and .tag): the tools at the top in the middle,
+   what the picture shows at the top right, the scene and how close in the top left, what
+   the last step cost in the bottom right; over a 3D picture's Orbit layer, which fills the pane. */
+.tools,
+.views {
+  z-index: 4;
+}
+
+.tools {
+  top: 26px;
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* Folded: the tool in hand and "…"; the rest, and the gaps, until "…" is pressed. */
+.tools[data-tight] > :not([aria-pressed="true"]):not(.toolsMore) {
+  display: none;
+}
+/* A window under 760 (make frame 10): Paint tiles and Why? stay beside the tool in hand. */
+@media (width < 760px) {
+  :global(:root[data-studio-layout="studio"]) .tools[data-tight] > [data-action="studio.tiles.brush"],
+  :global(:root[data-studio-layout="studio"]) .tools[data-tight] > [data-action="studio.tool.why"] {
+    display: grid;
+  }
+}
+
+.views {
+  position: absolute;
+  top: 26px;
+  right: 10px;
+}
+
+/* How close, over the rulers' corner and the start of the top ruler. */
+.zoomCorner {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  height: 16px;
+  padding: 0 5px;
+  border: 0;
+  border-right: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+  background: var(--s2);
+  color: var(--ink3);
+  font: 400 10.5px/15px var(--mn);
+  white-space: nowrap;
+}
+
+button.zoomCorner:hover {
+  color: var(--ink);
+}
+
+/* What the picture shows besides the game: one quiet eye, and its switches under it. */
+.viewsOpen {
+  width: 26px;
+  height: 26px;
+  background: color-mix(in srgb, var(--s2) 80%, transparent);
+}
+
+.viewsFloat {
+  top: 30px;
+  right: 0;
+}
+
+/* The rulers along the top and the left of the view, in the world's units. */
+.rulerTop,
+.rulerSide,
+.rulerCorner {
+  position: absolute;
+  z-index: 1;
+  background: var(--s2);
+  color: var(--ink4);
+}
+
+.rulerTop {
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 16px;
+  border-bottom: 1px solid var(--ln);
+}
+
+.rulerSide {
+  top: 16px;
+  left: 0;
+  bottom: 0;
+  width: 16px;
+  border-right: 1px solid var(--ln);
+}
+
+.rulerCorner {
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-right: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+}
+
+.rulerTop svg,
+.rulerSide svg {
+  display: block;
+  overflow: hidden;
+}
+
+.rulerTop path,
+.rulerSide path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+/* The numerals read in the third ink; the ticks stay lines. */
+.rulerTop text,
+.rulerSide text {
+  fill: var(--ink3);
+  font: 10.5px var(--mn);
+}
+
+.rulerPicked {
+  fill: var(--ink);
+}
+
+/* A thing's name: under the picked one's outline, over the outline of the one pointed at. */
+.nameUnder {
+  margin-top: 8px;
+}
+
+.nameOver {
+  translate: 0 -100%;
+  margin-top: -5px;
+}
+
+.pic:focus {
+  outline: none;
+}
+
+.pic[data-keyboard] {
+  outline: 1px solid var(--stage-fg);
+  outline-offset: -1px;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+.picture[data-smooth] {
+  image-rendering: auto;
+}
+
+.pic[data-linking],
+.pic[data-linking] .grip {
+  cursor: crosshair;
+}
+
+.pic[data-dimmed] .picture {
+  opacity: 0.16;
+}
+
+.pic[data-dimmed] .pin {
+  display: none;
+}
+
+.pin {
+  position: absolute;
+  box-sizing: content-box;
+  margin: -3px;
+  padding: 2px;
+  border: 1px solid var(--stage-fg);
+  pointer-events: none;
+}
+
+/* What a press would pick, under the pointer: the picked thing's outline, lighter. */
+.pinHover {
+  position: absolute;
+  box-sizing: content-box;
+  margin: -3px;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, var(--stage-fg) 60%, transparent);
+  pointer-events: none;
+}
+
+/* A thing that draws nothing, shown while "Unseen" is on: where it is, and nothing more. */
+.pinUnseen {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed color-mix(in srgb, var(--stage-fg) 45%, transparent);
+  pointer-events: none;
+}
+
+/* The picked thing in the hand: with Move its body moves it, and nothing is drawn for that;
+   the pointer says it. With Select a press goes through it to the picture. The handles are
+   drawn as the published frame draws them, in the stage's own ink, so they read on any game. */
+.grip {
+  position: absolute;
+  cursor: move;
+  touch-action: none;
+  container-type: size;
+}
+
+.grip[data-tool="select"],
+.grip[data-tool="pan"] {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Pan in hand: the picture is something to take hold of and move. */
+.stage[data-pan] .pic {
+  cursor: grab;
+}
+
+.pic[data-dimmed] .grip {
+  display: none;
+}
+
+/* Its corners, on the outline whatever the tool: a small square of ink ringed with the stage. */
+.corner,
+.edge {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--stage);
+  background: var(--stage-fg);
+}
+
+/* Sizing one way only: the middle of a side, hollow. */
+.edge {
+  border-color: var(--stage-fg);
+  background: var(--stage);
+}
+
+.corner[data-corner="wn"] {
+  left: -6px;
+  top: -6px;
+  cursor: nwse-resize;
+}
+
+.corner[data-corner="en"] {
+  right: -6px;
+  top: -6px;
+  cursor: nesw-resize;
+}
+
+.corner[data-corner="ws"] {
+  left: -6px;
+  bottom: -6px;
+  cursor: nesw-resize;
+}
+
+.corner[data-corner="es"] {
+  right: -6px;
+  bottom: -6px;
+  cursor: nwse-resize;
+}
+
+.corner[data-mark] {
+  cursor: inherit;
+}
+
+.edge[data-edge="n"],
+.edge[data-edge="s"] {
+  left: calc(50% - 3.5px);
+  cursor: ns-resize;
+}
+
+.edge[data-edge="n"] {
+  top: -6px;
+}
+
+.edge[data-edge="s"] {
+  bottom: -6px;
+}
+
+.edge[data-edge="w"],
+.edge[data-edge="e"] {
+  top: calc(50% - 3.5px);
+  cursor: ew-resize;
+}
+
+.edge[data-edge="w"] {
+  left: -6px;
+}
+
+.edge[data-edge="e"] {
+  right: -6px;
+}
+
+/* Moving one way: an arrow to the right and one up from the middle, each held to its way. */
+.arrowX,
+.arrowY {
+  position: absolute;
+}
+
+.arrowX {
+  left: calc(50% + 5px);
+  top: calc(50% - 6px);
+  width: 44px;
+  height: 12px;
+  cursor: ew-resize;
+}
+
+.arrowY {
+  left: calc(50% - 6px);
+  bottom: calc(50% + 5px);
+  width: 12px;
+  height: 44px;
+  cursor: ns-resize;
+}
+
+.arrowX::before,
+.arrowY::before,
+.arrowX::after,
+.arrowY::after {
+  content: "";
+  position: absolute;
+}
+
+.arrowX::before {
+  left: 0;
+  top: 5.25px;
+  width: 36px;
+  height: 1.5px;
+  background: var(--axis-x);
+}
+
+.arrowX::after {
+  right: 0;
+  top: 1.5px;
+  width: 9px;
+  height: 9px;
+  background: var(--axis-x);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.arrowY::before {
+  bottom: 0;
+  left: 5.25px;
+  width: 1.5px;
+  height: 36px;
+  background: var(--axis-y);
+}
+
+.arrowY::after {
+  top: 0;
+  left: 1.5px;
+  width: 9px;
+  height: 9px;
+  background: var(--axis-y);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.middle {
+  position: absolute;
+  left: calc(50% - 5px);
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--stage-fg);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Turning: a ring round the thing and a knob on it at the thing's angle, joined to its middle. */
+.ring {
+  --reach: calc(max(100cqw, 100cqh) / 2 + 12px);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--reach) * 2);
+  height: calc(var(--reach) * 2);
+  translate: -50% -50%;
+  border: 1px solid color-mix(in srgb, var(--stage-fg) 80%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.stem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(max(100cqw, 100cqh) / 2 + 12px);
+  height: 1px;
+  background: var(--stage-fg);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.knob {
+  --reach: calc(max(100cqw, 100cqh) / 2 + 12px);
+  position: absolute;
+  left: calc(50% + var(--reach) * var(--cos) - 5px);
+  top: calc(50% - var(--reach) * var(--sin) - 5px);
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--stage-fg);
+  border-radius: 50%;
+  background: var(--stage);
+  cursor: grab;
+}
+
+/* The box drawn to pick several: a line, nothing filled. */
+.band {
+  position: absolute;
+  border: 1px dashed var(--stage-mute);
+  pointer-events: none;
+}
+
+/* Who has the keys: a quiet plate on the picture's bottom edge, there while the pointer is
+   on the game and while the keys are with it; at rest the picture shows only the game. */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-1);
+  transform: translateX(-50%);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--stage-line);
+  border-radius: 3px;
+  background: var(--stage);
+  opacity: 0;
+  transition: opacity 0.12s;
+  pointer-events: none;
+  color: var(--stage-mute);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Painting a tilemap: a layer over the picture that takes the pointer. */
+.paint {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.paintCells {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+  font-family: var(--mn);
+}
+
+/* The cell under the pointer, or the rectangle being dragged out. */
+.paintCell {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--stage-fg);
+  outline: 1px solid var(--stage);
+  pointer-events: none;
+}
+
+/* The map being painted, at the end of its row in Layers. */
+.painting {
+  color: var(--ink);
+  font: 400 10.5px/16px var(--mn);
+}
+
+.idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 420px;
+  text-align: center;
+}
+
+/* One face for the editor: the kit's name of a thing, 13 and heavier. */
+.idleTitle {
+  margin: 0;
+  font: 600 13px/16px var(--ui);
+  color: var(--stage-fg);
+}
+
+.idleText {
+  margin: 0;
+  color: var(--stage-mute);
+  line-height: 1.5;
+}
+
+/* Buttons: one red primary, the rest outlined and quiet. */
+
+.primary {
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--s1);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.quietButton {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--ln3);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.quietButton:hover {
+  border-color: var(--ink3);
+}
+
+.stage .quietButton {
+  border-color: var(--stage-line);
+  color: var(--stage-fg);
+}
+
+.stage .quietButton:hover {
+  border-color: var(--stage-mute);
+}
+
+.primary:focus-visible,
+.quietButton:focus-visible,
+.key:focus-visible,
+.tab:focus-visible,
+.testRun:focus-visible,
+.testPlace:focus-visible,
+.testDo:focus-visible,
+.metaLink:focus-visible,
+.thing:focus-visible,
+.member:focus-visible,
+.checkLink:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 2px;
+}
+
+/* Why the game is not going on */
+
+.stop,
+.stopOver {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  text-align: center;
+  overflow: auto;
+}
+
+.stopBody {
+  max-width: 560px;
+}
+
+.stopTitle {
+  margin: 0;
+  font: 600 13px/16px var(--ui);
+  color: var(--stage-fg);
+  overflow-wrap: anywhere;
+}
+
+.stopText {
+  margin: var(--space-2) 0 18px;
+  color: var(--stage-mute);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+/* The thing the script was running for: its name, plain; a press picks it. */
+.stopThing {
+  display: block;
+  margin: -10px 0 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--stage-fg);
+  font-family: var(--mn);
+  font-size: 11px;
+  cursor: default;
+}
+
+.stopThing:hover {
+  text-decoration: underline;
+}
+
+.stopActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.stopNote {
+  margin: var(--space-4) 0 0;
+  color: var(--stage-faint);
+  font-size: 11px;
+}
+
+.stopCode {
+  margin-right: var(--space-2);
+  font-family: var(--mn);
+  user-select: text;
+}
+
+/* The things in the game, over the picture */
+
+.list {
+  position: absolute;
+  z-index: 3;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 204px;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: var(--space-2);
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--s1) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.listDocked {
+  min-height: 0;
+  padding: 0 0 var(--space-1);
+  overflow: auto;
+}
+
+/* The frame's tree scrolls on a thumb of 2 in the fourth surface, standing 2 clear of the
+   column's seam: the bar is 4, its right 2 the column's own surface. */
+.listDocked::-webkit-scrollbar,
+.listDocked .members::-webkit-scrollbar {
+  width: 4px;
+  background: transparent;
+}
+
+.listDocked::-webkit-scrollbar-thumb,
+.listDocked::-webkit-scrollbar-thumb:hover,
+.listDocked .members::-webkit-scrollbar-thumb,
+.listDocked .members::-webkit-scrollbar-thumb:hover {
+  min-height: 24px;
+  border: 0;
+  border-right: 2px solid transparent;
+  border-radius: 0;
+  background-clip: padding-box;
+  background-color: var(--s4);
+}
+
+/* Docked, the list is the frame's tree: rows of 22, a step of surface for the picked one
+   and a heavier weight; no tint, no stripe. */
+.listDocked .thing,
+.listDocked .member {
+  justify-content: flex-start;
+  gap: var(--space-1-5);
+  height: 22px;
+  padding: 0 8px 0 12px;
+  border-radius: 0;
+  color: var(--ink2);
+}
+
+/* The frame's tree: a level is 14 to the right of the one above it, from 8 for the scene;
+   a row with nothing to open keeps the opener's room, so every row's mark lines up. */
+.listDocked .thing {
+  padding-left: 22px;
+}
+
+.listDocked .sceneRow {
+  padding-left: 8px;
+}
+
+.listDocked .member,
+.listDocked .layerMember {
+  padding-left: 36px;
+}
+
+/* Grouped by kind, a thing is a level under its kind, and a like thing a level under its group. */
+.listDocked .thing.inKind {
+  padding-left: 36px;
+}
+
+.listDocked .member.inKind {
+  padding-left: 50px;
+}
+
+/* A shut kind says whose hand is inside it, in that agent's colour; a row's right holds what a
+   pointed-at or picked thing has to say there. */
+.kindHand {
+  margin-left: auto;
+  font: 500 11px/16px var(--ui);
+  white-space: nowrap;
+}
+
+.kindHand[data-tone="blu"] {
+  color: var(--blu);
+}
+
+.kindHand[data-tone="ag2"] {
+  color: var(--ag2);
+}
+.kindHand[data-tone="ag3"] {
+  color: var(--ag3);
+}
+
+.kindHand + .count {
+  margin-left: var(--space-1-5);
+}
+
+.rowRight {
+  overflow: hidden;
+  margin-left: auto;
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevronSpace {
+  flex: none;
+  width: 14px;
+}
+
+.listDocked .thing:hover,
+.listDocked .member:hover {
+  background: var(--s2);
+}
+
+.listDocked .thingPicked,
+.listDocked .thingPicked:hover {
+  background: var(--s4);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.listDocked .count {
+  margin-left: auto;
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+}
+
+.listDocked .members {
+  margin: 0;
+}
+
+.chevron {
+  color: var(--ink3);
+}
+
+.rowIcon {
+  color: var(--ink3);
+}
+
+.thingPicked .rowIcon {
+  color: var(--ink);
+}
+
+.thing,
+.member {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+
+.thing:hover,
+.member:hover {
+  background: var(--s3);
+}
+
+.thingPicked,
+.thingPicked:hover {
+  background: var(--s3);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cut {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+}
+
+.groupName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.count {
+  color: var(--ink3);
+  font-variant-numeric: tabular-nums;
+}
+
+.members {
+  overflow: auto;
+  margin: 0 0 var(--space-1) var(--space-3);
+}
+
+.member {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: auto;
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Finds a thing in a long list: a plain field, the list's own width. */
+.listEmpty {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  color: var(--ink3);
+}
+
+/* The picked thing's card, in the picture */
+
+.card {
+  position: absolute;
+  z-index: 3;
+  left: var(--space-3);
+  top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 264px;
+  /* Never more than about half the view: past that it scrolls inside itself. */
+  max-height: 50%;
+  overflow: auto;
+  padding: var(--space-3) var(--space-2) var(--space-2);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  background: var(--s2);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+/* An answer to "Why?" is rows of a name and a place, as wide as a stopped script's card. */
+.card[data-wide] {
+  width: 448px;
+  max-width: calc(100% - 2 * var(--space-3));
+}
+
+/* Until it is placed beside its thing it is not shown: no jump from the corner. */
+.card:not([data-placed]) {
+  visibility: hidden;
+}
+
+/* What appears over the game fades in, briefly; it never slides or bounces. */
+@media (prefers-reduced-motion: no-preference) {
+  .card[data-placed] {
+    animation: appear 0.12s ease-out;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.cardTalk {
+  align-self: flex-start;
+  margin: var(--space-2) var(--space-2) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  color: var(--ink3);
+  cursor: default;
+}
+
+.cardTalk:hover {
+  color: var(--ink);
+}
+
+.cardTalk:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 2px;
+}
+
+.cardNote {
+  margin: var(--space-1) var(--space-2) var(--space-1);
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+/* The foot, as the published frame draws it: the transport row (36), the timeline (a label
+   column of 112 and the tracks, one scale for every row, the moment on screen a red line
+   across them), and the dock line (28). */
+
+.thread {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ln);
+  background: var(--s1);
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+}
+
+.grow {
+  flex: 1;
+}
+
+/* The frame's transport is 36 from its top line to its bottom line: the thread's line over it
+   is one of them, so its own box is 35. */
+.transport {
+  /* The dialog that names a recorded run stands above it. */
+  position: relative;
+  /* Narrow (the game beside the code), its words give way rather than being cut. */
+  container: transport / inline-size;
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  height: 35px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--s2);
+}
+
+.keys {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+}
+
+.key {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink3);
+  cursor: default;
+}
+
+.key:hover:not(:disabled) {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.key:disabled {
+  color: var(--ink4);
+}
+
+/* The speed is drawn in its ink while the game cannot take it yet (home frames 11, 12): it says
+   what the game will run at. */
+.speed:disabled {
+  color: var(--ink2);
+}
+
+/* Play is the one key filled: the ink of the page. */
+.keyMain {
+  width: 28px;
+  margin: 0 4px;
+  background: var(--ink);
+  color: var(--s1);
+}
+
+.keyMain:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--s1);
+}
+
+.keyMain:disabled {
+  background: var(--s4);
+  color: var(--ink4);
+}
+
+/* A game opened only to read has no game to play (home.html, w12). */
+.keys[data-unrun] .keyMain:disabled {
+  background: var(--s3);
+}
+
+/* Its keys close up for the transport's sentence, to 20 at the least (ReadOnly.module.css): their
+   width is where they start from, not what they hold to, so the row's least is theirs at 20. */
+.keys[data-unrun] > .key {
+  flex: 0 1 24px;
+  width: auto;
+  min-width: 20px;
+}
+
+.keys[data-unrun] > .keyMain {
+  flex-basis: 28px;
+}
+
+.keys[data-unrun] > .speed {
+  flex-basis: auto;
+}
+
+.speed {
+  width: auto;
+  min-width: 27px;
+  padding: 0 6px;
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+  /* The window's figures: the frame's "1" is the tabular one (frame.css .vx). */
+  font-variant-numeric: tabular-nums;
+}
+
+.clock {
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+.clockNow {
+  color: var(--ink);
+  font: 500 12px/16px var(--mn);
+}
+
+/* A run being recorded: its moment is now. */
+.clockNow[data-recording] {
+  color: var(--red);
+}
+
+.clockOf {
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+}
+
+/* Under 800 (the picture column; 780 inside the padding) the clock keeps its time alone: "of 0:10.0 ·
+   step 120" and "inside step 257" give way, the frame's first narrow step (.vx-tpn). */
+@container transport (width < 780px) {
+  .clockOf {
+    display: none;
+  }
+}
+
+/* A window under 760 (make frame 10, the frame's own layouts stop at 760), the Game layout's
+   transport keeps from the start, play and step, the clock with its step ("0:02.2 step 132"),
+   and the test's short word: step back, loop, the speed and Record give way. */
+@media (width < 760px) {
+  :global(:root[data-studio-layout="studio"]) .surface .clockOf {
+    display: inline;
+  }
+  :global(:root[data-studio-layout="studio"]) .clockEnd,
+  :global(:root[data-studio-layout="studio"]) .fold {
+    display: none;
+  }
+  /* Redo folds (.fold); the find is its mark alone (BarFind.module.css). The picture has no rulers;
+     its tools stand at its top right, 8 in, clear of a slid pane (the eye's switches: Eye.module.css). */
+  /* A picked thing's card (ours, in no frame) gives way: its values are the shared pane's Inspector tab. */
+  :global(:root[data-studio-layout="studio"]) .card {
+    display: none;
+  }
+  :global(:root[data-studio-layout="studio"]) .tools {
+    top: 8px;
+    right: 8px;
+    left: auto;
+    translate: none;
+  }
+  /* Undo 4 after the find's mark, the bar's gap alone (make frame 10). */
+  :global(:root[data-studio-layout="studio"]) .steps {
+    margin-left: 0;
+  }
+  :global(:root[data-studio-layout="studio"]) .rulerTop,
+  :global(:root[data-studio-layout="studio"]) .rulerSide,
+  :global(:root[data-studio-layout="studio"]) .rulerCorner {
+    display: none;
+  }
+  /* The timeline keeps its ruler (make frame 10's caption): the lanes give the picture their room. */
+  :global(:root[data-studio-layout="studio"]) .rows > .row:not([data-row="time"]) {
+    display: none;
+  }
+}
+
+/* The timeline: a row a kind of thing that happened, as tall as its rows and 10 more. */
+.timeline {
+  --timeline-foot: 10px;
+  position: relative;
+  padding-bottom: var(--timeline-foot);
+}
+
+.rows {
+  position: relative;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+
+.rowName {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 8px 0 12px;
+  border-right: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln2);
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  height: 26px;
+}
+
+/* A track's line is the frame's svg's (frame.js: the paths at 22.5, 48.5, 74.5 of the timeline's
+   svg), a row under the line of its name beside it: drawn over the first row of the track below.
+   The last lane runs on to the dock, as the frame's. */
+.track::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--ln2);
+  pointer-events: none;
+}
+.row:last-child .track::after {
+  content: none;
+}
+
+/* A row's name with what it reads now under it (the Step cost row). */
+/* The name and the line under it fit a row of 26, one under the other, as the frame's Differs row. */
+.rowNameTwo {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  line-height: 12px;
+}
+
+.rowName[data-head],
+.row[data-row="time"] .track {
+  height: 22px;
+  border-bottom-color: var(--ln);
+  background: var(--s2);
+}
+.row[data-row="time"] .track::after {
+  background: var(--ln);
+}
+
+.rowName[data-head] {
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+/* The ruler: a mark a second, its time beside it. */
+.ruler {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rulerMark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 3px 0 0 5px;
+  color: var(--ink3);
+  /* The frame's time over the lanes (frame.js, the timeline's svg): 10.5 px, a mark 10 high
+     each second and 5 high each half second, in --ink4. */
+  font-size: 10.5px;
+  /* 13 so its line stands on the svg text's y 13, as the frame's. */
+  line-height: 13px;
+}
+
+.rulerMark::before,
+.rulerHalf {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 10px;
+  background: var(--ink4);
+}
+.rulerMark::before {
+  left: 0;
+}
+.rulerHalf {
+  height: 5px;
+}
+
+.scrub {
+  position: absolute;
+  inset: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.scrub:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}
+
+.aim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+}
+
+.aimText {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  padding: 0 var(--space-1);
+  background: var(--s2);
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: 10.5px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+/* The moment on screen, across every row, with its head on the ruler. */
+.nowTrack {
+  position: absolute;
+  inset: 0 0 0 112px;
+  pointer-events: none;
+}
+
+/* The moment on screen runs on through the timeline's foot, under the last lane, as the frame's. */
+.nowTrack[data-now] {
+  bottom: calc(-1 * var(--timeline-foot));
+}
+
+/* Beside the text the rail has no foot (CodeGame.module.css): the line ends with the rail. */
+:global([data-docked]) .nowTrack[data-now] {
+  bottom: 0;
+}
+
+/* Under the act strip of a window: the strip has its own line, on the whole run's scale. */
+.nowTrack[data-under-act] {
+  top: 31px;
+}
+
+.now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--red);
+}
+
+.now::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+}
+
+/* What was held: a bar from the step an action was held to the step it was let go. */
+.input {
+  position: absolute;
+  inset: 0;
+}
+
+.held {
+  position: absolute;
+  height: 5px;
+  min-width: 1px;
+  border-radius: 1px;
+  background: var(--ln3);
+}
+
+/* The edits: a diamond on the ruler a change, yours in ink and an agent's in its blue,
+   named with its time when pointed at. Only a mark that leads a cluster takes the pointer;
+   the rest of the ruler is the rail to drag. */
+.time {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 11px;
+  margin-left: -5.5px;
+  font-style: normal;
+  cursor: default;
+}
+
+.tick::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  outline: 1px solid var(--s2);
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+.tick[data-who="other"]::after {
+  background: var(--blu);
+}
+
+.tickFailed::after,
+.tick[data-who="other"].tickFailed::after {
+  background: var(--red);
+}
+
+.tick[data-lead] {
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* The words of a mark are its title, pointed at; here they are kept for a reader only. */
+.tickLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A panel of the dock (the Profiler) opens over the lanes, under the ruler, which stays to
+   drag: the timeline is given room for it, and the picture is that much shorter. */
+.timeline[data-panel] {
+  height: 224px;
+}
+
+.timeline[data-panel] .rows > .row:not([data-row="time"]) {
+  visibility: hidden;
+}
+
+/* The assets opened large take the dock's whole height, ruler and all: the picture is 388. */
+.timeline[data-panel="assets"] {
+  height: 374px;
+  padding: 0;
+}
+
+.timeline[data-panel="assets"] .rows {
+  visibility: hidden;
+}
+
+/* Over the lanes, 201 high with its line, a row of the ruler's ground clear of the ruler's own
+   line (frame.css, .vx-dk). */
+.dockPanel {
+  position: absolute;
+  inset: 23px 0 0;
+  z-index: 3;
+  overflow: auto;
+  border-top: 1px solid var(--ln);
+  background: var(--s1);
+}
+
+/* A long run's act strip (30) stands over the ruler: the panel opens under both, its height
+   kept, so neither the strip's two lines nor the ruler are covered. */
+.timeline[data-panel]:not([data-panel="assets"]):has([data-row="act"]) {
+  height: 254px;
+}
+
+.timeline[data-panel]:not([data-panel="assets"]):has([data-row="act"]) > .dockPanel {
+  top: 53px;
+}
+
+.dockTab[data-on] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* The dock line: what the game said, its problems; the last that happened at the right. */
+/* The frame's dock line is 29 with the line over it. */
+.last {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 29px;
+  padding: 0 12px;
+  border-top: 1px solid var(--ln);
+  background: var(--s2);
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+.dockTab {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  /* The window's type in either layout (frame.css .vx-dt): Code's status row is set larger. */
+  font: 400 12px/16px var(--ui);
+}
+
+.dockTab:hover:not([data-on]) {
+  color: var(--ink2);
+}
+
+/* A space after the tab's word, as the frame sets "Tests 3/3", and its face's -0.01em. */
+.dockCount {
+  font: 400 11px/16px var(--mn);
+  letter-spacing: -0.01em;
+}
+
+/* A script the game is held at is the problem: the whole tab in the failure colour. */
+.dockTab[data-held] {
+  color: var(--red);
+  font-weight: 500;
+}
+
+/* A run that fails is the one failure colour. */
+.dockTab[data-failed] .dockCount,
+.dockCount[data-ok="false"] {
+  color: var(--red);
+}
+
+.lastText,
+.engineLine {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 11.5px/16px var(--ui);
+}
+
+.lastText {
+  color: var(--ink2);
+}
+
+.engineLine {
+  color: var(--ink3);
+}
+
+/* The step a seek reached, in the line that says what it cost. */
+.seekStep {
+  color: var(--ink2);
+  font-weight: 500;
+}
+
+.dockSep {
+  flex: none;
+  width: 1px;
+  height: 14px;
+  background: var(--ln);
+}
+
+.dockStats {
+  flex: none;
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+  white-space: nowrap;
+}
+
+/* Problems is a tab like the others: its count says how many, without a sign. */
+.checks li[data-check="problems"][data-ok]::before {
+  content: none;
+}
+
+.dockCount[data-ok="true"] {
+  color: var(--amb);
+}
+
+.checks {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.checks li::before {
+  content: "– ";
+  color: var(--ink4);
+}
+
+.checks li[data-ok="true"]::before {
+  content: "✓ ";
+  color: var(--grn);
+}
+
+.checks li[data-ok="false"] {
+  color: var(--ink);
+}
+
+.checkLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.checkLink:hover {
+  color: var(--ink);
+}
+
+/* The game's test, at the end of the transport: what it said, in one line. */
+
+.test {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-left: auto;
+  color: var(--ink3);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.testRun {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  cursor: default;
+}
+
+button.testRun:hover:not(:disabled),
+.testRun[data-ok="false"],
+.testSaid[data-ok="false"] {
+  color: var(--ink);
+}
+
+/* A test that passes says so as the frame does: 12 px words in --ink2, 5 after the --grn mark, in
+   the window's figures (frame.css .vx-ok under .vx's tabular-nums, which the shorthand resets). */
+.testRun[data-ok="true"] {
+  gap: 5px;
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.testSign {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-ok="true"] > .testSign {
+  color: var(--grn);
+}
+
+[data-ok="false"] > .testSign {
+  color: var(--red);
+}
+
+.testSaid {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink2);
+  text-overflow: ellipsis;
+}
+
+.testPlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  cursor: default;
+}
+
+.testPlace:hover {
+  text-decoration-color: var(--ink3);
+}
+
+.testDo {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--ln);
+  border-radius: 5px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.testDo:hover:not(:disabled) {
+  border-color: var(--ln3);
+  color: var(--ink);
+}
+
+.testDo:disabled {
+  color: var(--ink4);
+}
+
+/* The header, in the title bar: the mark, the game and its scene as crumbs, the two views as
+   one segmented control; the search in the middle; undo and redo at the right. */
+
+/* The bar's items 4 apart, as the frame's. */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 var(--space-1);
+}
+
+.mark {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  height: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink3);
+  font: 400 12px/16px var(--ui);
+  white-space: nowrap;
+}
+
+.crumb b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The crumb's mark 4 after its words, as the frame's. */
+.crumb svg {
+  margin-left: var(--space-0-5);
+  color: var(--ink4);
+}
+
+.crumb:hover {
+  background: var(--s3);
+}
+
+/* While its menu is open the crumb is drawn plain: the menu under it says it is open (frame's F-game). */
+.crumb[aria-expanded="true"],
+.crumb[aria-expanded="true"]:hover {
+  background: none;
+}
+
+.crumbQuiet {
+  color: var(--ink3);
+}
+
+.barGap {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  margin: 0 8px;
+  background: var(--ln);
+}
+
+:global([data-title-item="studio.find"]) {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+}
+
+/* The search stands in the middle of what the bar's two ends leave, as the frame's: its title
+   item takes all of that room, from the end of the left group to the start of the right one,
+   and the workbench's own drag space beside it is not drawn (it would hold the field 16 px
+   left of the middle). The search's two spaces are the window's drag region in its place. */
+:global([data-title-item="studio.find"]) {
+  flex: 1000 1 0;
+  min-width: 0;
+}
+
+:global([data-title-item="studio.find"] + div:not([data-title-item])) {
+  display: none;
+}
+
+/* Undo and Redo 4 apart, as the bar's own gap (frame.css, .vx-bar): Redo ends 25 before Desktop,
+   the bar's gap, the line between and the gap again; Undo from 1084.53 at 1442 as the main frame's
+   (frames-inter F-rest). The find field stands in the middle of what the bar's two ends leave it. */
+.steps {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: var(--space-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .key,
+  .thing,
+  .member {
+    transition: background 0.12s;
+  }
+}
+
+/* A change on trial: the kept game left of the divider, the game on disk right of it */
+
+.before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  margin-left: -6px;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
+}
+
+/* One hairline, and a grip on it to take hold of. */
+.divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 1px;
+  background: var(--stage-fg);
+}
+
+.divider::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 16px);
+  left: 3px;
+  width: 7px;
+  height: 32px;
+  border-radius: 3px;
+  background: var(--stage-fg);
+}
+
+.divider:focus-visible::after {
+  outline: 2px solid var(--stage-fg);
+  outline-offset: 1px;
+}
+
+.side {
+  position: absolute;
+  top: 10px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--stage);
+  color: var(--stage-fg);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.side[data-side="before"] {
+  left: 10px;
+}
+
+.side[data-side="after"] {
+  right: 10px;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.entry:empty {
+  display: none;
+}
+
+/* The change on trial, as the frame's bar: on the composer, joined to its top edge. */
+.entry .trial {
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  height: 30px;
+  padding: 0 4px 0 10px;
+  border: 1px solid var(--ln3);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--s2);
+}
+
+/* The words are the way to the changes: whole, with the frame's dotted underline. */
+.entry .trialText:has(+ [data-trial-names]) {
+  flex: none;
+}
+
+.entry .trialText {
+  flex: 1;
+  min-width: max-content;
+  max-width: none;
+  overflow: visible;
+  color: var(--ink);
+  text-decoration: underline dotted var(--ink4);
+  text-underline-offset: 3px;
+}
+
+.entry .trial .quietButton,
+.entry .trial .primary {
+  height: 22px;
+  padding: 0 7px;
+  /* The kit's forward button keeps its 1 px line, in its fill (frame.css .vx-btn.pri). */
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.entry .trial .quietButton {
+  border-color: var(--ln);
+  font-weight: 400;
+}
+
+/* In an open conversation the entry stands before the composer's own area, not inside it:
+   there too the bar (and the drawer of changes under it) keeps the composer's inset and the
+   composer joins what stands last, square on top. */
+:global(:root[data-studio-layout]:not([data-studio-focus]))
+  .entry:has(+ div:not([data-plain])):has(> [data-trial-foot]:last-child)
+  > :is([data-trial-bar], [data-trial-drawer]) {
+  margin-right: 10px;
+  margin-left: 10px;
+}
+:global(:root[data-studio-layout]) .entry:has(> [data-trial-foot]:last-child) + div:not([data-plain]) {
+  padding-top: 0;
+}
+:global(:root[data-studio-layout])
+  .entry:has(> [data-trial-foot]:last-child)
+  + div:not([data-plain])
+  :global([data-agent-composer][data-plain]) {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.trialTick {
+  position: absolute;
+  z-index: 1;
+  pointer-events: auto;
+  top: 2px;
+  width: 9px;
+  height: 18px;
+  margin-left: -4px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  background: none;
+  cursor: default;
+}
+
+.trialTick:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 2px;
+}
+
+/* In the conversation's column, at the composer's inset; its buttons wrap under the
+   sentence when the column is narrow. */
+.trial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 0 var(--space-3);
+}
+
+.trialText {
+  max-width: 220px;
+  overflow: hidden;
+  color: var(--ink3);
+  /* The window's 12 (frame.css .vx-trial): the conversation's column is set at 13. */
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trialText[data-problem] {
+  color: var(--red);
+}
+
+.trial .quietButton[aria-pressed="true"] {
+  border-color: var(--ln3);
+  background: var(--s4);
+}
+
+.trial button:disabled {
+  opacity: 0.5;
+}
+
+/* The engine and the problems in the Code layout's status bar: plain words that open what they name. */
+.statusLink {
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  cursor: pointer;
+}
+
+.statusLink:hover {
+  color: var(--ink);
+}
+
+/* Conversation only: the same window given the frame, its conversation a column in the middle,
+   the frame's one measure wide (Focus.module.css has the rest of it). */
+:global(:root[data-studio-focus] [data-toolwindow="agents"] > *) {
+  align-self: center;
+  width: 100%;
+  max-width: 720px;
+}
+
+/* The Events and Step cost tracks (Lanes.tsx), in the timeline's rows. */
+
+.laneValue {
+  color: var(--ink3);
+  font-family: var(--mn);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.costLine {
+  stroke: var(--ln3);
+  stroke-dasharray: 3 3;
+}
+
+.costNote {
+  fill: var(--ink3);
+  font-family: var(--ui);
+  font-size: 10.5px;
+}
+
+/* The late game's line, in the interface's type: a backing of the lane's colour keeps bars out of it. */
+.costNoteLate {
+  fill: var(--ink3);
+  font-family: var(--ui);
+  font-size: 10.5px;
+  stroke: var(--s1);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.costNote[data-slow] {
+  fill: var(--amb);
+  cursor: pointer;
+}
+
+.eventName {
+  position: absolute;
+  color: var(--ink3);
+  font-family: var(--ui);
+  font-size: 10.5px;
+  line-height: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.costTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: default;
+}
+
+.laneSaid {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  color: var(--ink3);
+  font-size: 10.5px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.eventMark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--ink3);
+  border-radius: 50%;
+  background: var(--s1);
+  cursor: default;
+}
+
+.eventMark:hover {
+  border-color: var(--ink);
+}
+
+.costBars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  fill: none;
+  stroke-width: 1;
+}
+
+.costCalm {
+  stroke: var(--ink4);
+}
+
+.costBusy {
+  stroke: var(--ink3);
+}
+
+.costSpike {
+  stroke: var(--amb);
+}
+
+.costSpikeKey {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.eventMark:focus-visible,
+.costSpikeKey:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+/* The Profiler in the dock: one step, where its time went. */
+
+.profiler {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--s1);
+  color: var(--ink2);
+  /* The window's type and ink (frame.css, .vx and .vx-dk): the head's words are 12. */
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.profilerHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid var(--ln2);
+  white-space: nowrap;
+}
+
+.profilerClose {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink3);
+  cursor: default;
+}
+
+.profilerClose svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.profilerClose:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.profilerClose:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.profilerSentence {
+  margin: 1px 0 0;
+  color: var(--ink2);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.profilerSentence [data-slow] {
+  color: var(--amb);
+}
+
+.profilerMono[data-quiet] {
+  color: var(--ink3);
+}
+
+.profilerHead b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.profilerGrow {
+  flex: 1;
+}
+
+.profilerMono {
+  font-family: var(--mn);
+  font-size: var(--fs-tiny);
+  font-variant-numeric: tabular-nums;
+}
+
+.profilerMono[data-slow] {
+  color: var(--amb);
+}
+
+.profilerQuiet {
+  color: var(--ink3);
+}
+
+.profilerBody {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  min-height: 0;
+  overflow: auto;
+}
+
+.profilerLeft {
+  min-width: 0;
+  padding: 2px 12px 0;
+}
+
+.profilerLeft > .profilerSaid {
+  margin-top: 6px;
+}
+
+.profilerRight {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 8px 0 10px;
+  border-left: 1px solid var(--ln2);
+}
+/* Its head stands over the rows' words (frame.css, .vx-dkr > .vx-q:first-child). */
+.profilerRight > .profilerQuiet:first-child {
+  margin: 0 0 3px 6px;
+  font-size: 11px;
+}
+
+.profilerNote {
+  margin: 1px 0 0;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.profilerSaid {
+  margin: var(--space-2) 0;
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+/* The watched value's row: a line over the run, its range at the left, a dot where the game stands. */
+
+.watchTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.watchLine {
+  fill: none;
+  stroke: var(--ink2);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.watchBand {
+  fill: none;
+  stroke: var(--ink3);
+}
+
+.row[data-row="watch"] .rowName {
+  position: relative;
+}
+
+.watchStop {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--ink3);
+  cursor: default;
+}
+
+.watchStop svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.watchStop:hover {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.watchStop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* An engine contact on the Events lane: a tick, where a game's own event is a ring. */
+.eventTick {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.eventTick::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 3.5px;
+  width: 1px;
+  height: 8px;
+  background: var(--ink3);
+}
+
+.eventTick:hover::before {
+  background: var(--ink);
+}
+
+.eventTick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The game's problems over the lanes, as the frame's dock panel: a 30 head that says what was
+   checked, then a row a problem. Its sentence wraps; the sign stands at its first line, 1 down;
+   after the sentence, where it is as a link, then the engine's code, quiet. */
+.problems {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.problemsHead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  min-width: 0;
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid var(--ln2);
+  white-space: nowrap;
+}
+
+.problemsHead b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.problemsPlace {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+}
+
+.problemRows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 6px 12px;
+  overflow: auto;
+  list-style: none;
+}
+
+.problemRows > li + li {
+  margin-top: 4px;
+}
+
+.problemRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 22px;
+  padding: 3px 0;
+  color: var(--ink2);
+  line-height: 16px;
+}
+
+.problemRow > svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.problemSays {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.problemAt {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.problemAt:hover {
+  color: var(--ink);
+}
+
+.problemCode {
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+}
+
+.problemOk {
+  color: var(--grn);
+}
+
+.problemError {
+  color: var(--red);
+}
+
+.problemWarning {
+  color: var(--amb);
+}
+
+/* What the game holds now, beside the recorded run's dot. */
+.watchNow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+/* A test that failed, over the bottom of the picture (T3): one line, the value that differs in mono. */
+.testCard {
+  position: absolute;
+  right: 26px;
+  bottom: 12px;
+  left: 26px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 40px;
+  padding: 0 6px 0 10px;
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s2);
+  color: var(--ink2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.testCard b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.testCardSign {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.testCardMono {
+  font-family: var(--mn);
+  font-size: 11px;
+}
+
+.testCardMono b {
+  font-weight: 500;
+}
+
+.testCardSaid {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.testCardQuiet {
+  color: var(--ink3);
+}
+
+.testCardGrow {
+  flex: 1;
+}
+
+.testCardGo {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s3);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: default;
+}
+
+.testCardGo:hover {
+  border-color: var(--ink3);
+}
+
+/* An engine contact on the Events lane: a tick, where a game's own event is a ring. */
+.eventTick {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.eventTick::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 3.5px;
+  width: 1px;
+  height: 8px;
+  background: var(--ink3);
+}
+
+.eventTick:hover::before {
+  background: var(--ink);
+}
+
+.eventTick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The dock's Tests panel: one row a run, as the frame draws it. */
+.dockRows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-height: 0;
+  padding: 6px 12px;
+  overflow: auto;
+  font-size: var(--fs-small);
+}
+
+.dockRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 22px;
+  white-space: nowrap;
+}
+
+.dockSign {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--grn);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dockSign[data-kind="error"] {
+  stroke: var(--red);
+}
+
+.dockSign[data-kind="none"] {
+  stroke: var(--ink3);
+}
+
+.dockMono {
+  font-family: var(--mn);
+  font-size: 11px;
+}
+
+.dockQuietMono {
+  color: var(--ink3);
+  font-family: var(--mn);
+  font-size: 11px;
+}
+
+/* The Profiler's way to the conversation, after its sentence: a quiet link, as the frame's. */
+.profilerAsk {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 10.5px/14px var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.profilerAsk:hover {
+  color: var(--ink);
+}
+
+.profilerAsk:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The dock line's pace while the game falls short: numbers in the first ink, words quiet. */
+.paceLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1-5);
+  min-width: 0;
+  color: var(--ink3);
+  font: 400 11.5px/16px var(--ui);
+  white-space: nowrap;
+}
+
+/* The words give way before Why? does. */
+.paceWords {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.paceLine button {
+  flex: none;
+}
+
+.paceCompared {
+  font-family: var(--mn);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.paceNumber {
+  color: var(--ink);
+  font-family: var(--mn);
+}
+
+.paceBehind {
+  color: var(--amb);
+}
+
+/* "Where a picture's time goes": one stacked bar with the step's 16.7 ms marked, then a row a part. */
+.paceStack {
+  position: relative;
+  display: flex;
+  gap: 1px;
+  height: 10px;
+}
+
+.paceRow[data-stack] {
+  height: 30px;
+  align-items: start;
+  padding-top: 6px;
+}
+
+.paceStack span {
+  height: 10px;
+  background: var(--ink4);
+}
+
+.paceStack span:nth-child(2n) {
+  background: var(--ln3);
+}
+
+.paceStack i {
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 16px;
+  background: var(--ink);
+}
+
+.paceStack b {
+  position: absolute;
+  top: 14px;
+  white-space: nowrap;
+  color: var(--ink3);
+  font: 400 10.5px var(--mn);
+  transform: translateX(-50%);
+}
+
+.paceRow {
+  display: grid;
+  grid-template-columns: 210px 1fr 64px 92px;
+  align-items: center;
+  gap: 10px;
+  height: 18px;
+  font-size: 11.5px;
+}
+
+/* A part's bar on a track the column's width, as rest frame 9's. */
+.paceTrack {
+  height: 6px;
+  border-radius: 1px;
+  background: var(--s2);
+}
+
+.paceBar {
+  display: block;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--ink3);
+}
+
+.paceMs {
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: 11px;
+  text-align: right;
+}
+
+.paceSlow {
+  display: grid;
+  grid-template-columns: 56px 64px 1fr;
+  gap: var(--space-2);
+  height: 18px;
+  align-items: center;
+  font-family: var(--mn);
+  font-size: 11px;
+}
+
+/* Measure: a layer over the picture that takes the pointer; the line in the picture's own
+   light with a tick across each end, its legs faint and dashed, one tag at its middle. */
+.measure {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.measureLine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.measureLine line {
+  stroke: var(--stage-fg);
+  stroke-width: 1;
+}
+
+.measureLine line[data-leg] {
+  stroke-dasharray: 3 3;
+  opacity: 0.5;
+}
+
+/* Placed by the layer, clear of the name tags. */
+.measureTag {
+  left: 0;
+  top: 0;
+}
+
+.measureLength {
+  color: var(--ink);
+  font: 500 11px/16px var(--mn);
+}
+
+.measureLegs {
+  color: var(--ink3);
+  font: 400 11px/16px var(--ui);
+}
+
+/* A failing test's two runs (T3): the accepted one dashed, the step they part at in red. */
+.runsAccepted {
+  fill: none;
+  stroke: var(--ink3);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  stroke-linejoin: round;
+}
+
+.runsWord {
+  fill: var(--ink3);
+  font-family: var(--ui);
+  font-size: 10.5px;
+}
+
+.runsDiffers {
+  stroke: var(--red);
+  stroke-width: 2;
+}
+
+.runsStepText {
+  fill: var(--red);
+  font-family: var(--mn);
+  font-size: 10.5px;
+}
+
+/* The name at the head of the dock's line, in its bold: the interface's face, 500, --ink2. */
+.dockName {
+  color: var(--ink2);
+  font-family: var(--ui);
+  font-weight: 500;
+}
+
+/* The Debug layout while a script is held: the timeline is its ruler, the stop below it. */
+.thread[data-debug] .timeline {
+  padding-bottom: 0;
+}
+.thread[data-debug] .rows > .row:not([data-row="time"]) {
+  display: none;
+}

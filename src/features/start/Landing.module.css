@@ -1,0 +1,935 @@
+/*
+ * The start screen: at the right, the full height, the panel where you say the game you want
+ * (the place and look of a game's conversation); at the left a page that scrolls when a window is
+ * too short for it: the game in front (its words beside its stage), the finished games as a row
+ * of pictures under it, your games under them. The widths come from room.ts. Narrow, the stage
+ * stands over its words.
+ */
+.land {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-w, 340px);
+  grid-template-rows: minmax(0, 1fr) 28px;
+  height: 100%;
+  min-height: 0;
+  background: var(--s1);
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+  /* The frame sets the whole window's figures to one width (frame.css, .vx); its words follow. */
+  font-variant-numeric: tabular-nums;
+}
+.land:focus {
+  outline: 0;
+}
+.scroll {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* A scroll bar that comes and goes never changes the room the columns were given. */
+  scrollbar-gutter: stable;
+}
+.page {
+  display: grid;
+  grid-template-columns: var(--meta-w, 264px) var(--stage-w, 640px);
+  grid-template-areas:
+    "front front"
+    "right right"
+    "yours yours";
+  justify-content: center;
+  align-content: start;
+  gap: 24px 32px;
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 24px 32px;
+}
+
+/* At the right, the full height: say the game you want, as a game's conversation is said. */
+.ask {
+  grid-row: 1;
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--ln);
+  background: var(--s1);
+}
+.askTitle {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+/* Where the agent's replies come; until it starts, what it will do, quiet in the middle. */
+.askBody {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  padding: 16px 24px;
+  overflow-y: auto;
+}
+.askLine {
+  max-width: 260px;
+  margin: 0;
+  color: var(--ink3);
+  font-size: 12px;
+  line-height: 17px;
+  text-align: center;
+}
+/* A well, as the game's composer is (frame.css, .vx-comp): the darkest ground, the strong line. */
+.composer {
+  flex: none;
+  margin: 0 10px 10px;
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s0);
+}
+.composer:focus-within {
+  border-color: var(--ink4);
+}
+.composer textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 58px;
+  padding: 8px 10px 10px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  color: var(--ink);
+  font: 400 12.5px/18px var(--ui);
+}
+.composer textarea::placeholder {
+  color: var(--ink4);
+}
+.composerRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 4px 0 6px;
+  border-top: 1px solid var(--ln2);
+}
+/* The agent the description goes to (frame.css, .vx-cr button.o). */
+.agent {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 6px;
+  color: var(--ink2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+/* No coding agent: said in the well's own row, with the way to set one up. */
+.noAgent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  padding-left: 2px;
+  color: var(--ink2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.noAgent > svg {
+  flex: none;
+  color: var(--amb);
+}
+.noAgent > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.noAgent > .link {
+  margin-left: 2px;
+  font: inherit;
+  letter-spacing: 0;
+}
+
+/* Then the game in front: its words beside its stage, the line under the stage. */
+.front {
+  grid-area: front;
+  display: grid;
+  grid-template-columns: var(--meta-w, 264px) var(--stage-w, 640px);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "meta stage"
+    "meta under";
+  column-gap: 32px;
+  align-items: start;
+  min-width: 0;
+}
+.meta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 2px;
+}
+.gap {
+  flex: none;
+  height: 20px;
+}
+.name {
+  color: var(--ink);
+  font: 600 13px/16px var(--ui);
+}
+.at {
+  margin-top: 6px;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+.ago {
+  margin-top: 3px;
+  color: var(--ink3);
+}
+.about {
+  margin: 12px 0 0;
+  color: var(--ink2);
+  line-height: 17px;
+}
+.states {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+.state {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: start;
+  color: var(--ink3);
+}
+.state > svg {
+  margin-top: 1px;
+}
+.state[data-tone="ok"] > svg,
+.l2[data-tone="ok"] svg {
+  color: var(--grn);
+}
+.state[data-tone="warn"] > svg,
+.l2[data-tone="warn"] svg {
+  color: var(--amb);
+}
+.state[data-tone="bad"] > svg,
+.l2[data-tone="bad"] svg {
+  color: var(--red);
+}
+/* The forward button's key: outlined, as the frame draws it. */
+.pri > span {
+  border-color: var(--ink4);
+  background: none;
+  color: var(--s4);
+}
+.state span {
+  display: block;
+  color: var(--ink);
+  line-height: 16px;
+}
+.state small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.go {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 24px;
+  white-space: nowrap;
+}
+.go > span {
+  font-size: 11.5px;
+}
+.kv {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  min-height: 24px;
+  margin-top: 4px;
+  color: var(--ink2);
+}
+.kv > span:first-child {
+  color: var(--ink3);
+}
+/* The first row under what the game is stands clear of it. */
+.about + .kv {
+  margin-top: 12px;
+}
+/* A game's keys, as the frame's key rows: caps, then what they do. */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px var(--space-0-5);
+  line-height: 16px;
+}
+.unit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  white-space: nowrap;
+}
+/* A cap in the row stands 2 clear of the next, beside the row's own gap (home.html, .vxh-kv .vx-kbd). */
+.unit > span {
+  margin-right: 2px;
+}
+.unit > i {
+  margin: 0 8px 0 4px;
+  font-style: normal;
+}
+.unit > i.alone {
+  margin-left: 0;
+}
+.field {
+  display: flex;
+  max-width: 200px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--ink4);
+  border-radius: 5px;
+  background: var(--s0);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 12px/20px var(--mn);
+  letter-spacing: -0.01em;
+}
+.dir {
+  margin: 4px 0 0 64px;
+  color: var(--ink4);
+  font-size: 10.5px;
+}
+.made {
+  margin: 12px 0 8px;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+/* The stage: the front game's picture, 16:9, as wide as room.ts gives it. */
+.stage {
+  grid-area: stage;
+  position: relative;
+  box-sizing: border-box;
+  width: var(--stage-w, 640px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--ln2);
+  border-radius: 5px;
+  background: var(--s0);
+  cursor: pointer;
+}
+.stage[data-still] {
+  cursor: default;
+}
+/* The game on the stage has the keys: its edge in ink, and the pointer aims. */
+.stage[data-keys] {
+  border-color: var(--ink3);
+  cursor: crosshair;
+}
+.stage:focus-visible {
+  outline: 0;
+}
+.stage > img,
+.stage > canvas,
+.stage > span:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.rail {
+  grid-area: under;
+  margin: 9px 0 0 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.rail text {
+  font: 400 10.5px var(--ui);
+  fill: var(--ink4);
+}
+/* Under the stage, never over the game's own picture: what plays there, and how to play it. */
+.caption {
+  grid-area: under;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-1-5);
+  min-height: 22px;
+  margin-top: 10px;
+  color: var(--ink2);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+.caption .keys {
+  margin-right: 4px;
+}
+
+/* The finished games: a row of pictures under the game in front, the picked one ringed. */
+.right {
+  grid-area: right;
+  min-width: 0;
+}
+.rightHead {
+  height: 24px;
+  padding: 0;
+}
+.finishedCount {
+  color: var(--ink4);
+  font-size: 10.5px;
+}
+.tpls {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+.tpl {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tplPic {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  image-rendering: pixelated;
+}
+.tpl:hover .tplPic {
+  border-color: var(--ln3);
+}
+.tpl[aria-selected="true"] .tplPic {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+.tpl > span:last-child {
+  display: block;
+  margin-top: 6px;
+}
+.tpl b {
+  display: block;
+  overflow: hidden;
+  color: var(--ink2);
+  font-size: 11.5px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tpl[aria-selected="true"] b {
+  color: var(--ink);
+  font-weight: 500;
+}
+/* What each is, said by the game in front and on the picture's tip; the row names them. */
+.tpl span span {
+  display: none;
+}
+/* With no engine, no row: the line says where the finished games come from. */
+.note {
+  margin: 8px 0 0;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+/* Last: your games, under the game in front. */
+.yours {
+  grid-area: yours;
+  min-width: 0;
+}
+.shelfHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 24px;
+}
+.shelfHead b {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* What was found: the frame's 10.5 in --ink4 (home.html .vxh-shh .vx-mn). */
+.shelfCount {
+  color: var(--ink4);
+  font-size: 10.5px;
+}
+/* Look again, Open a folder…: quiet presses in the head. */
+.headLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink2);
+  font: 400 11.5px/16px var(--ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.headLink:hover:not(:disabled) {
+  background: var(--s3);
+  color: var(--ink);
+}
+.headLink:disabled {
+  color: var(--ink4);
+  cursor: default;
+}
+.headLink:focus-visible,
+.showAll:focus-visible,
+.card:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: var(--space-4);
+  margin-top: 10px;
+}
+.none {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 24px;
+  margin-top: 10px;
+  color: var(--ink3);
+}
+.none > .link {
+  margin-left: 0;
+}
+.showAll {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 11.5px/16px var(--ui);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.card {
+  min-width: 0;
+  cursor: pointer;
+}
+.card[data-still] {
+  cursor: default;
+}
+.cardPic {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+}
+.cardPic > img,
+.cardPic > span:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.card:hover .cardPic {
+  border-color: var(--ln3);
+}
+.card[data-on] .cardPic {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+.cardTime {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--ln3);
+  border-radius: 4px;
+  background: var(--s2);
+  color: var(--ink);
+  font: 500 10.5px/16px var(--mn);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.cardRail {
+  position: relative;
+  display: block;
+  height: 2px;
+  margin-top: 7px;
+  background: var(--s3);
+}
+.now {
+  position: absolute;
+  top: -2px;
+  display: block;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  background: var(--red);
+}
+.atMark {
+  position: absolute;
+  top: -3px;
+  display: block;
+  width: 1px;
+  height: 8px;
+  background: var(--ink);
+}
+.l1 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: 8px;
+}
+.l1 b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.l1 span {
+  color: var(--ink4);
+  font: 400 10.5px/14px var(--mn);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.l2 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* A found game: its folder in the card's second line, and its first letter where no picture is. */
+.cardFolder {
+  display: block;
+  overflow: hidden;
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+}
+.cardPic > span:first-child {
+  display: grid;
+  place-items: center;
+}
+.initial {
+  color: var(--ink4);
+  font: 600 28px/1 var(--ui);
+  font-style: normal;
+}
+/* A game's own icon is square: shown whole on the well, not cut to the card. */
+.cardPic[data-icon="true"] > img {
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+/* A picture the engine is still drawing: its well says so. */
+.tplPic[data-waiting] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  color: var(--ink4);
+  font-size: 10.5px;
+}
+/* The key that sends: filled (frame.css, .vx-cr .send). */
+.send {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--s0);
+  cursor: pointer;
+}
+.send:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* The dock along the foot, as the editor's (frame.css, .vx-dock): its own ground, the body's type,
+   and its words on a whole pixel 9 under its line, where the frame draws them (a 27 high row
+   would set them half a pixel lower). */
+.dock {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 28px;
+  padding: 0 12px 1px;
+  border-top: 1px solid var(--ln);
+  background: var(--s2);
+  color: var(--ink3);
+}
+.dockPath {
+  margin-left: 4px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+}
+.dockEngine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.link {
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 11px/16px var(--mn);
+  letter-spacing: -0.01em;
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* The window's bar over the landing: the mark, the search in the middle, Open a folder at the right. */
+.bar {
+  position: relative;
+  display: flex;
+  /* The bar's own drag area after it takes what is left: next to nothing. */
+  flex: 1000 1 0;
+  align-self: stretch;
+  /* Its parts stand on the search's line, 6 under the window's top (home.html, .vxh-mk, .vxh-bl). */
+  align-items: flex-start;
+  /* It runs over the title bar's own drag strip and the gap before it (24 and 4), so that
+     Open a folder… ends 11 from the window's edge, as the frame's does. */
+  margin-right: -28px;
+  font-variant-numeric: tabular-nums;
+}
+.barMark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 24px;
+  margin: 6px 0 0 4px;
+}
+/* On the window's centre line, whatever the bar has at its sides (the window's own buttons). */
+.find {
+  position: fixed;
+  left: 50%;
+  top: 6px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 320px;
+  height: 24px;
+  padding: 0 8px;
+  transform: translateX(-50%);
+  border: 1px solid var(--ln);
+  border-radius: 6px;
+  background: var(--s0);
+  /* Its words and mark are the quiet --ink4, its key --ink3 (frame.css .vx-find). */
+  color: var(--ink4);
+  font: 400 12px/16px var(--ui);
+  text-align: left;
+  cursor: pointer;
+}
+.findText {
+  flex: 1;
+}
+.barRight {
+  margin: 6px 0 0 auto;
+}
+
+/* Focused (`startComposer` "focused", the default): no panel. The short field is the screen's
+   focal point, centred with air over it; under it one band the page's full width (to 1480): the
+   stage with the game's words beside it, the finished games as a strip of pictures in a well of
+   their own, your games as a shelf as wide as the band. */
+.land[data-place="focused"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.land[data-place="focused"] .page {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "ask" "front" "right" "yours";
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 40px 32px;
+  row-gap: 24px;
+}
+.land[data-place="focused"] .front {
+  grid-template-columns: var(--stage-w, 640px) minmax(0, var(--meta-w, 300px));
+  grid-template-areas:
+    "stage meta"
+    "under meta";
+}
+.land[data-place="focused"] .meta {
+  padding-top: 6px;
+}
+/* The strip: the finished games in a well of their own, the picked one ringed. */
+.land[data-place="focused"] .tpls {
+  padding: 10px;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: var(--s0);
+}
+.land[data-place="focused"] .tpl {
+  border-radius: 6px;
+}
+.land[data-place="focused"] .tpl > span:last-child {
+  padding: 0 2px;
+}
+.land[data-place="focused"] .shelf {
+  grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
+}
+.focus {
+  grid-area: ask;
+  justify-self: center;
+  width: min(680px, 100%);
+  padding: 88px 0 16px;
+}
+.focusTitle {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font: 600 16px/22px var(--ui);
+  letter-spacing: -0.005em;
+  text-align: center;
+}
+.focusWell {
+  position: relative;
+  border: 1px solid var(--ln3);
+  border-radius: 10px;
+  background: var(--s0);
+}
+.focusWell:focus-within {
+  border-color: var(--ink4);
+}
+/* Three lines, growing as words come to five (StartComposer sets its height). */
+.focusWell textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 74px;
+  max-height: 110px;
+  padding: 10px 48px 10px 14px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  color: var(--ink);
+  font: 400 13px/18px var(--ui);
+}
+.focusWell textarea::placeholder {
+  color: var(--ink4);
+}
+.focusWell .send {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+/* The field has gone to the panel at the right: its place stays, empty, until the game opens. */
+.focus[data-handed] .focusWell {
+  visibility: hidden;
+}
+.focusHint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 8px 0 0;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+  text-align: center;
+}
+.focusHint .agent {
+  height: 16px;
+  padding: 0;
+  color: var(--ink2);
+}
+.focusHint .noAgent {
+  gap: var(--space-1);
+  padding: 0;
+  color: var(--ink3);
+}
+.focusHint .agent::after {
+  content: "·";
+  margin-left: var(--space-2);
+  color: var(--ink4);
+}
+
+/* Narrow (1200 and under): the stage over its words, then the finished games, then your games. */
+.land[data-narrow] .page {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "front" "right" "yours";
+  padding: 20px 24px 24px;
+}
+.land[data-narrow] .front {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stage" "under" "meta";
+}
+.land[data-narrow] .meta {
+  margin-top: 16px;
+}
+.land[data-narrow] .stage {
+  width: 100%;
+}
+.land[data-narrow] .stage > img,
+.land[data-narrow] .stage > span:first-child {
+  image-rendering: auto;
+}
+.land[data-narrow][data-place="focused"] .page {
+  grid-template-areas: "ask" "front" "right" "yours";
+  padding: 0 24px 24px;
+}
+.land[data-narrow][data-place="focused"] .front {
+  grid-template-columns: var(--stage-w, 548px) minmax(0, 1fr);
+  grid-template-areas:
+    "stage meta"
+    "under meta";
+  column-gap: 24px;
+}
+.land[data-narrow][data-place="focused"] .stage {
+  width: var(--stage-w, 548px);
+}
+.land[data-narrow][data-place="focused"] .meta {
+  margin-top: 0;
+}
+.land[data-narrow][data-place="focused"] .focus {
+  padding-top: 56px;
+}

@@ -1,0 +1,167 @@
+/* An atlas or a model opened in the Assets tab (assets.cooked), and an atlas's page on its tile. */
+
+/* The grid of an opened atlas: three frames of 70 a row. */
+.opened.opened {
+  grid-template-columns: repeat(3, 70px);
+  gap: var(--space-2) 9px;
+}
+
+/* Inside a tile's 52 box; an opened atlas's frame is its own box. */
+.thumb {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.head {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: var(--space-1);
+  height: 24px;
+  margin: 0 0 2px -6px;
+  font-size: 12px;
+}
+
+.back {
+  transform: scaleX(-1);
+}
+
+.name {
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A frame's tile is a press: it puts the frame on the thing that draws the atlas. */
+.frame {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.frame:hover .thumb {
+  border-color: var(--ln3);
+}
+
+.frame[aria-pressed="true"] .thumb {
+  border-color: var(--ink2);
+}
+
+.frame:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 2px;
+}
+
+.frame .thumb {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+}
+
+.frameName {
+  max-width: 54px;
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: 10.5px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rect {
+  color: var(--ink4);
+  font: 10px/12px var(--mn);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* A model's parts: the part and its material, vertices, triangles, left out. */
+.parts {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 50px 52px 48px;
+  gap: var(--space-1-5);
+  color: var(--ink3);
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.row {
+  display: contents;
+}
+
+.row > span:not(:first-child) {
+  text-align: right;
+}
+
+.row b {
+  display: grid;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.row b small {
+  color: var(--ink3);
+  font-size: 10.5px;
+}
+
+.row i {
+  align-self: start;
+  color: var(--ink);
+  /* The mono's own line, as frame.css .vx-apt i: its figures stand on the part's name's line. */
+  font: 400 11px var(--mn);
+  font-style: normal;
+  text-align: right;
+}
+
+.problem {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  margin: 0;
+  color: var(--ink2);
+  font-size: 11.5px;
+  line-height: 15px;
+}
+
+.problem svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--amb);
+}
+
+/* A sound's or a model's sign on its tile. */
+.sign {
+  width: 22px;
+  height: 22px;
+}
+
+/* An atlas's page on a tile of the assets browser: the tile's picture, pixel for pixel. */
+.page {
+  display: grid;
+  width: 102px;
+  height: 62px;
+}
+
+.says {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* A part's material readings use the whole table width below its counts. */
+.paint {
+  grid-column: 1 / -1;
+}

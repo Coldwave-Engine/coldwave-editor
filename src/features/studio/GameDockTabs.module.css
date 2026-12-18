@@ -1,0 +1,22 @@
+/* The Game dock's own tabs, laid out as the dock's other tabs. */
+.folds {
+  display: contents;
+}
+
+.more {
+  display: none;
+}
+
+/* A window under 760, in the Game layout (make frame 10): Output, Problems and Tests, and a "…" at
+   the dock's end for Profiler, Saves, State and Assets; the engine's line gives way too. */
+@media (width < 760px) {
+  :global(:root[data-studio-layout="studio"]) .folds,
+  :global(:root[data-studio-layout="studio"]) :global([data-dock-fold]),
+  :global(:root[data-studio-layout="studio"]) :global([data-dock-end]) {
+    display: none;
+  }
+  :global(:root[data-studio-layout="studio"]) .more {
+    display: inline-flex;
+    margin-left: auto;
+  }
+}

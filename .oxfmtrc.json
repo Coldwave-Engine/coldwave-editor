@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "dist",
+    "target",
+    ".vitest",
+    "src/bindings.ts",
+    "docs/snippets/plugin-catalog.jsx",
+    "evals/*/golden",
+    "src/editor/core/cm/angular/parser*.ts",
+    "src/editor/core/cm/jsp/parser*.ts",
+    "src/editor/core/cm/astro/parser*.ts",
+    "src/editor/core/cm/django/parser*.ts",
+    "plugins/themes.md",
+    "pnpm-lock.yaml",
+    "**/*.toml",
+    "fixtures",
+    "plugins/*/web",
+    "plugins/official/*/web",
+    "plugins/company/coldwave-crew/web/index.html",
+    "crates/**/tests/fixtures",
+    "vendor"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.md"],
+      "options": {
+        "embeddedLanguageFormatting": "off"
+      }
+    }
+  ]
+}

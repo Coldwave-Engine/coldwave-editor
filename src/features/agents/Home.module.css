@@ -1,0 +1,230 @@
+.home {
+  --agent-fs-ui: calc(var(--fs-ui) + var(--agent-font-zoom, 0px));
+  --agent-fs-small: calc(var(--fs-small) + var(--agent-font-zoom, 0px));
+  --agent-fs-code: calc(var(--fs-code) + var(--agent-font-zoom, 0px));
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 24px 12vh;
+  background: var(--bg-editor);
+  color: var(--fg);
+  font-family: var(--agent-font-ui, var(--font-ui));
+}
+.inner {
+  /* Leave space for context controls without stretching to a full conversation. */
+  width: min(780px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.fitWidth .inner {
+  width: 100%;
+}
+.heading {
+  margin: 0 0 10px;
+  font-size: calc(18px + var(--agent-font-zoom, 0px));
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--fg-strong);
+  text-wrap: balance;
+}
+
+/* A box to write in, not a search bar: room for a few lines before it grows. */
+.composer {
+  --composer-min-height: calc(3.5em + var(--space-3));
+}
+
+/* Under the box: one quiet group, the project, checkout and branch side by side. */
+.where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: 0 6px;
+  color: var(--fg-subtle);
+  font-size: var(--fs-small);
+}
+.where > button {
+  flex: 0 1 auto;
+  min-width: 0;
+  height: var(--h-field);
+  color: inherit;
+  font-size: inherit;
+}
+.project {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  height: var(--h-control);
+  padding: 0 4px;
+}
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.projectPicker {
+  max-width: 40%;
+}
+
+/* The agent shows as its icon only. */
+.agentPicker {
+  display: flex;
+  flex: none;
+}
+/* Named: the mark and the name on one line, whole however narrow the row; the model beside
+   it is what gives way. */
+.agentNamed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+.note,
+.warning {
+  margin: 0;
+  padding: 0 4px;
+  font-size: var(--fs-small);
+  color: var(--fg-subtle);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.warning {
+  color: var(--danger);
+}
+
+.docked {
+  justify-content: flex-end;
+  padding: var(--space-3);
+}
+/* The tool window keeps its box at the bottom, as a session does; the question is a hint line above it. */
+.dockedIntro {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 0;
+  padding-bottom: var(--space-2);
+}
+.docked .heading {
+  margin: 0;
+  padding: 0 4px;
+  font-size: var(--agent-fs-ui);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--fg-muted);
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 0;
+}
+.docked .notes {
+  height: auto;
+}
+.docked .notes:empty {
+  display: none;
+}
+
+.routeProvider {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  min-height: var(--h-control);
+  font-size: var(--fs-small);
+  color: var(--fg-secondary);
+}
+
+.routeOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 100%;
+}
+.routeOptions > button {
+  height: var(--h-field);
+  min-width: 0;
+  color: inherit;
+  font-size: inherit;
+}
+.routeOptionPicker {
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+.routeReload {
+  width: var(--h-field);
+}
+.routeNotice {
+  flex-basis: 100%;
+  min-width: 0;
+  padding: 0 var(--space-1);
+  font-size: var(--fs-small);
+  color: var(--fg-subtle);
+  overflow-wrap: anywhere;
+}
+.routeNotice.warning {
+  color: var(--danger);
+}
+
+.routeSummary {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  gap: var(--space-0-5) var(--space-2);
+  padding: 0 var(--space-1);
+  color: var(--fg-muted);
+  font-size: var(--agent-fs-small, var(--fs-small));
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* In a game's layout the page a new conversation starts from is the frame's: the sentence in
+   the conversation's own type, the box 10 from the column's edges. */
+:global(:root[data-studio-layout]) .docked {
+  padding: 16px 10px 10px;
+}
+/* The empty line sits in the middle of the whole room between the head and the composer,
+   so the intro takes back the docked padding above it. */
+:global(:root[data-studio-layout]) .dockedIntro {
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0;
+  margin-top: -16px;
+}
+:global(:root[data-studio-layout]) .docked .heading {
+  padding: 0;
+  letter-spacing: -0.01em;
+  text-align: center;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--ink3);
+}
+/* The frame has nothing under the composer: the note about models and modes is not drawn
+   there (an error or a missing agent still is). */
+:global(:root[data-studio-layout]) .docked .note {
+  display: none;
+}
+/* With only notes in it (all hidden), the notes' place is not kept either: its gap would put
+   the composer 8 px above the frame's. A warning keeps it. */
+:global(:root[data-studio-layout]) .docked .notes:not(:has(.warning)) {
+  display: none;
+}

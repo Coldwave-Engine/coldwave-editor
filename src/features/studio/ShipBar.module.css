@@ -1,0 +1,36 @@
+/*
+ * Where the game goes, at the bar's right end: the target and Export, as the frame draws them
+ * (kit buttons, 24 high), with a 1 px line on each side.
+ */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* 12 clear on each side of a line, as the frame has it; the bar's next item brings its own
+   12 after the second line. */
+.bar > .before {
+  margin: 0 8px;
+}
+.bar > .after {
+  margin: 0 0 0 8px;
+}
+
+/* The game plays away from the picture: in the engine's window, or in a browser. */
+.target[data-playing] > svg:first-child {
+  color: var(--grn);
+}
+
+.target > svg:last-child {
+  color: var(--ink4);
+}
+
+/* A window under 760 (make frame 10): the bar has Export alone; the target and playing in a window
+   or the browser stay actions in the find (studio.target, studio.play.window, studio.play.browser). */
+@media (width < 760px) {
+  :global(:root[data-studio-layout="studio"]) .target {
+    display: none;
+  }
+}

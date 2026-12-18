@@ -1,0 +1,550 @@
+/* The column's two switches at the right of the title bar: 24 square, a 16 icon of 1.4 strokes. */
+.switches {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: var(--space-2);
+}
+
+.switch {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink3);
+  cursor: default;
+}
+
+.switch svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.switch:hover {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.switch[aria-pressed="true"] {
+  background: var(--s4);
+  color: var(--ink);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The conversation's head: the agents on the game at the left; at the right end the open
+   one's state, everyone, and the conversation alone. */
+.agents {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  overflow: hidden;
+}
+
+.agent {
+  flex: none;
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  font-size: 11.5px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.agent:hover {
+  color: var(--fg);
+}
+
+.agent[aria-pressed="true"] {
+  background: var(--s4);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.agent:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* What is picked, said in the shared pane's Inspector tab while the conversation shows. */
+.tabPicked {
+  color: var(--ink3);
+  font-weight: 400;
+}
+
+.needsYou {
+  font-style: normal;
+  color: var(--amb);
+}
+
+.end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-0-5);
+  margin-right: var(--space-1);
+}
+
+.state {
+  flex: none;
+  margin: 0 var(--space-1);
+  color: var(--ink3);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.stateWorking {
+  color: var(--grn);
+}
+
+.stateNeedsYou {
+  color: var(--amb);
+}
+
+/* The heads of the column's panes, as the frame's pane heads: 32 high, no line under them. */
+:global(:root[data-studio-layout] [data-toolwindow="agents"] > header),
+:global(:root[data-studio-layout] [data-toolwindow="studio.game"] > header) {
+  height: 32px;
+  gap: var(--space-0-5);
+  padding: 0 4px 0 8px;
+  box-shadow: none;
+}
+
+.switch svg.small {
+  width: 14px;
+  height: 14px;
+}
+
+/* Among the files of a game, what upstream draws takes the kit's quiet look: the file tree's
+   rows have no tint, its picked row is on the third surface; the empty editor's keys are key
+   caps, not coloured glyphs. */
+:global(:root[data-studio-layout="code"] [data-toolwindow="project"]) {
+  --row-tint-strength: 0%;
+  --bg-tree-selected: var(--s3);
+  --bg-tree-selected-inactive: var(--s3);
+}
+:global(:root[data-studio-layout="code"] [data-editor-area] dl > div > dd) {
+  justify-self: start;
+  align-self: center;
+  padding: 0 4px;
+  border: 1px solid var(--ln);
+  border-radius: 3px;
+  background: var(--s1);
+  color: var(--ink3);
+  font: 500 10px/14px var(--mn);
+}
+
+/* The live game's head among the files: "Game" in the name's weight, the scene in the third
+   ink, what a picture took in the values' face. */
+.paneTitle {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.paneName {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.paneWhere {
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paneNumbers {
+  margin-right: var(--space-1);
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+  white-space: nowrap;
+}
+
+/* The game's head stands under a line of its own, as the frame's pane after the one it
+   replaces: 33 with it, "Game" 12 from the column's edge and the swap 6 from the other. */
+:global(:root[data-studio-layout="code"] [data-toolwindow="studio.game"] > header) {
+  height: 33px;
+  /* Upstream's head ends 2 before its padding: the swap stands 6 from the column's edge. */
+  padding: 0 4px 0 12px;
+  border-top: 1px solid var(--ln);
+}
+
+:global(:root[data-studio-layout="code"] [data-toolwindow="studio.game"] > header) .end {
+  margin-right: 0;
+}
+
+/* The small game among the files says nothing over its picture about the keys. */
+:global([data-docked] [data-testid="studio-hint"]) {
+  display: none;
+}
+
+/* The context pane with its two: Party and Inspector, in the pane head of the frame. */
+.context {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.contextHead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 6px 0 12px;
+  font-size: 12px;
+}
+
+.contextHead > button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  cursor: default;
+}
+
+.contextHead > button:hover {
+  color: var(--ink);
+}
+
+.contextHead > button[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.contextCount {
+  margin-left: auto;
+  margin-right: 2px;
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+}
+
+.contextBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Party's rows, as the frame's roster: the name and its state, what it was asked, what it did. */
+.party {
+  display: flex;
+  flex-direction: column;
+}
+
+.partyNote {
+  margin: 8px 12px;
+  color: var(--ink3);
+}
+
+/* A row as the agents frame draws it (.vxa-pr): the hand's name in its colour and what it holds,
+   its state at the right; under them what it was asked, and how long it has been at it. */
+.partyRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1px var(--space-2);
+  padding: 6px 10px 6px 8px;
+  border-top: 1px solid var(--ln2);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.partyRow:hover,
+.partyRow[aria-selected="true"] {
+  background: var(--s2);
+}
+
+.partyRow:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}
+
+/* The person, at the list's foot (.vxa-you). */
+.partyYou {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 10px 0 26px;
+  border-top: 1px solid var(--ln2);
+  color: var(--ink3);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.partyYou > b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.partyYou > span {
+  overflow: hidden;
+  font: 400 10.5px/16px var(--mn);
+  text-overflow: ellipsis;
+}
+
+.partyYou > .partyYouAt {
+  flex: none;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.partyA {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  height: 16px;
+}
+
+.partyA > svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--ink3);
+}
+
+.partyA > b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.partyA > b[data-tone="blu"] {
+  color: var(--blu);
+}
+
+.partyA > b[data-tone="ag2"] {
+  color: var(--ag2);
+}
+
+.partyA > b[data-tone="ag3"] {
+  color: var(--ag3);
+}
+
+.partyState {
+  font-weight: 500;
+  text-align: right;
+}
+
+.partyState[data-state="working"] {
+  color: var(--grn);
+}
+
+.partyState[data-state="needsYou"] {
+  color: var(--amb);
+}
+
+.partyState[data-state="done"] {
+  color: var(--ink);
+}
+
+.partyState[data-state="failed"] {
+  color: var(--red);
+}
+
+.partyState[data-state="stopped"] {
+  color: var(--ink3);
+}
+
+.partyState[data-state="idle"] {
+  color: var(--ink4);
+}
+
+.partyState[data-state="here"] {
+  color: var(--ink3);
+}
+
+.partyQuiet {
+  overflow: hidden;
+  padding-left: 18px;
+  color: var(--ink3);
+  line-height: 16px;
+  text-overflow: ellipsis;
+}
+
+.partyProofAt {
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+}
+
+.partyB {
+  overflow: hidden;
+  padding-left: 18px;
+  color: var(--ink2);
+  line-height: 16px;
+  text-overflow: ellipsis;
+}
+
+.partyC {
+  overflow: hidden;
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+  text-overflow: ellipsis;
+}
+
+.partyTime {
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* The opened row's peek: the game where the hand is, then what is known of it. */
+.partyPeek {
+  padding: 2px 0 0;
+  background: var(--s2);
+}
+
+.partyPicture {
+  position: relative;
+  box-sizing: content-box;
+  width: 320px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--pit);
+}
+
+.partyPicture > canvas {
+  display: block;
+  width: 320px;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* A row opened: what is known of that hand, each line named, and its conversation. */
+.partyCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-0-5) 10px;
+  margin: 0;
+  padding: 6px 10px 10px;
+  border-bottom: 1px solid var(--ln2);
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.partyCard > dt {
+  color: var(--ink3);
+}
+
+.partyCard > dd {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.partyCard > dd[data-state="working"] {
+  color: var(--grn);
+}
+
+.partyCard > dd[data-state="failed"] {
+  color: var(--red);
+}
+
+.partyCard > dd[data-state="quiet"] {
+  color: var(--ink3);
+}
+
+.partyMono {
+  font: 400 10.5px/16px var(--mn);
+}
+
+/* The way to its conversation: a quiet link (.vxa-go). */
+.partyOpen {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+}
+
+.partyOpen:hover {
+  color: var(--ink);
+}
+
+.contextHead > .contextAdd {
+  display: grid;
+  margin-left: auto;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  color: var(--ink3);
+}
+
+.contextHead > .contextAdd:hover {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.contextAdd > svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.contextCount + .contextAdd {
+  margin-left: 0;
+}
+
+/* The card of the agent picked in Party: its name and state on the pane's head line (frame 6). */
+.partyCardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  height: 32px;
+  padding: 0 8px 0 12px;
+  font: 400 12.5px/32px var(--ui);
+}
+
+.partyCardHead b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.partyCardAsked {
+  margin: 0;
+  padding: 0 12px 6px;
+  color: var(--ink);
+  font: 400 13px/17px var(--ui);
+}

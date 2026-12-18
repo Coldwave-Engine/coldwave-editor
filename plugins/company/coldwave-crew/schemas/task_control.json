@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "action": {
+      "enum": ["message", "cancel"]
+    },
+    "body": {
+      "type": "object"
+    }
+  },
+  "required": ["task_id", "action", "body"],
+  "additionalProperties": false
+}

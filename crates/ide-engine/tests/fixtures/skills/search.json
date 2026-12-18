@@ -1,0 +1,10 @@
+{
+  "args": [
+    "skills",
+    "search",
+    "physics"
+  ],
+  "exit": 0,
+  "stdout": "frost-physics: Use when making a player jump, move or collide, adding bodies or sensors, casting rays or pushing objects in 2D or 3D.\n",
+  "stderr": "next: frost reference\n"
+}

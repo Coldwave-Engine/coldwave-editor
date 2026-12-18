@@ -1,0 +1,41 @@
+{
+  "mainBinaryName": "coldwave",
+  "bundle": {
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico",
+      "icons/Assets.car"
+    ],
+    "shortDescription": "A game engine and its editor",
+    "longDescription": "Coldwave is a game engine and the editor that comes with it: make a game from a template, play it, change it, script it in Luau.",
+    "macOS": {
+      "signingIdentity": "-"
+    },
+    "fileAssociations": [
+      {
+        "name": "Game Script or Scene",
+        "ext": ["luau", "toml"],
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "name": "Folder",
+        "ext": [],
+        "contentTypes": ["public.folder"],
+        "role": "Viewer",
+        "rank": "Alternate"
+      }
+    ],
+    "copyright": "Copyright © 2026 Coldwave contributors",
+    "resources": {
+      "../target/bundled-engine/engine/": "engine/",
+      "../NOTICE": "NOTICE",
+      "../LICENSE": "LICENSE",
+      "../THIRD_PARTY_LICENSES.md": "THIRD_PARTY_LICENSES.md",
+      "../target/bundled-notices/PACKAGES.md": "PACKAGES.md"
+    }
+  }
+}

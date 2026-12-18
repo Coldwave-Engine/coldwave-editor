@@ -1,0 +1,128 @@
+/* A game that does not open (home.html, frame w6). */
+
+/* In the transport: the fact in ink, its sign in red. */
+.say {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.sayButton {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sign {
+  color: var(--red);
+}
+
+/* In the timeline's place: it covers the lanes, which keep its height. */
+.foot {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+  align-items: center;
+  gap: 24px;
+  padding: 0 16px;
+  overflow: hidden;
+  background: var(--s1);
+}
+
+.said,
+.source {
+  min-width: 0;
+}
+
+.sentence {
+  margin: 0;
+  color: var(--ink);
+  font: 600 12px/17px var(--ui);
+  overflow-wrap: anywhere;
+}
+
+.next {
+  margin: 5px 0 10px;
+  color: var(--ink2);
+  line-height: 17px;
+}
+
+.acts {
+  display: flex;
+  gap: var(--space-1-5);
+}
+/* With one sentence said, the way on keeps the gap the second would leave. */
+.sentence + .acts {
+  margin-top: 10px;
+}
+
+.lines {
+  margin: 0;
+  padding: 5px 0;
+  overflow: hidden;
+  border: 1px solid var(--ln2);
+  border-radius: 5px;
+  background: var(--s0);
+  color: var(--ink2);
+  font: 400 11px/17px var(--mn);
+  white-space: pre;
+}
+
+.line {
+  display: block;
+  padding-right: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.line[data-at] {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.number {
+  display: inline-block;
+  width: 30px;
+  padding-right: 10px;
+  box-sizing: content-box;
+  color: var(--ink4);
+  font-style: normal;
+  text-align: right;
+}
+
+.read {
+  margin-top: 6px;
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+}
+
+/* The name the engine quotes, on its line (home.html, .vxh-pre u). */
+.lines u {
+  text-decoration: underline wavy var(--red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;
+}
+
+/* The thing the problem is written in: its sign at the row's end. */
+.bad {
+  flex: none;
+  margin-left: auto;
+  color: var(--red);
+}
+
+/* Docked beside the files the game's block ends at the transport. */
+:global([data-docked]) .foot {
+  display: none;
+}

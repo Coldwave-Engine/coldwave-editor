@@ -1,0 +1,743 @@
+#!/usr/bin/env python3
+"""The gate: what is checked on this machine before a commit and before a push.
+
+    scripts/verify            everything below
+    scripts/verify --fast     the part that fits before a commit (under 20 s)
+    scripts/verify --all      everything, and the whole unit suite instead of our folders
+    scripts/verify --whole    the whole browser set, upstream's and ours, judged against the
+                              list of known red tests (half an hour and more; at an import)
+
+A check that passed before on exactly these inputs is not run again (scripts/gate_record.py:
+the same tree, environment and tools), and says so; --all and --whole take nothing from
+that record. Each run ends with a line of what it served and what it ran.
+
+There is no hosted run of these checks. The tests against the real engine need the engine
+tool: FROST_BIN, else `git config verify.frost`, else `frost` on PATH. Without one the gate
+fails; FROST_BIN=none says "I know, skip them", and the last lines then say they were skipped.
+
+The gate runs the same from a shell and from a git hook: it drops the variables git sets
+for hooks, and it starts its own server for the browser tests on a port nobody listens on.
+"""
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import socket
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import fork_ours  # noqa: E402
+import gate_record  # noqa: E402
+import gitenv  # noqa: E402
+import known_red  # noqa: E402
+import lengths  # noqa: E402
+
+# The folders that are ours; the rest of the unit suite is upstream's and runs with --all.
+OURS = [
+    "src/features/studio",
+    "src/features/start",
+    "src/ui/kit",
+    "src/features/app/__tests__/coldwaveAbout.test.tsx",
+    "src/features/plugins/__tests__/noMarketplace.test.tsx",
+    "src/platform/locales",
+    "src/platform/keymaps",
+    "src/platform/gameFolder.test.ts",
+    "src/platform/gamePictures.test.ts",
+    "src/features/engine/connectionTile.test.ts",
+    "src/features/agents/agentSetupNoProject.test.tsx",
+    "src/features/agents/rowWords.test.tsx",
+    "src/features/agents/session/requestFolds.test.ts",
+    "src/features/agents/session/stepFolds.test.ts",
+    "src/features/agents/session/stepFoldLine.test.tsx",
+    "src/features/agents/session/stepPlace.test.tsx",
+    "src/features/agents/session/engineAnswers.test.ts",
+    "src/features/agents/SkillsCalm.test.tsx",
+    "src/features/agents/skillsEngine.test.tsx",
+    "src/features/agents/rowControls.test.ts",
+    "src/features/agents/ComposerRow.test.tsx",
+    "src/features/agents/chosenAgent.test.ts",
+    "src/features/agents/providerPolicy.test.ts",
+    # Tests our own commits added beside upstream's code. Until 26 Nov 2026 only `--all` ran these 15.
+    "src/features/agents/continueWith.test.ts",
+    "src/features/agents/engagement.test.tsx",
+    "src/features/agents/framed.test.tsx",
+    "src/features/agents/session/AskCard.test.tsx",
+    "src/features/agents/session/askOnce.test.ts",
+    "src/features/agents/session/planRefusal.test.ts",
+    "src/features/agents/session/shellStep.test.ts",
+    "src/features/agents/session/continueControl.test.tsx",
+    "src/features/agents/session/earlierFold.test.tsx",
+    "src/features/engine/EngineSettingsPage.test.tsx",
+    "src/features/engine/features.test.ts",
+    "src/features/project-tree/fileRowSpacing.test.ts",
+    "src/platform/engineSettings.choose.test.ts",
+    "src/platform/engineSettings.test.ts",
+    "src/platform/enginePlayed.test.ts",
+    "src/platform/splashStatus.test.ts",
+    "src/ui/lazyRetry.test.tsx",
+    "src/workbench/emptyEditorLook.test.ts",
+    "src/workbench/framedCompact.test.ts",
+    # Seams in the tool windows' own code, held by tests of ours beside upstream's.
+    "src/workbench/toolwindows/preferredFocus.test.tsx",
+    "src/workbench/toolwindows/columnsShare.test.ts",
+    # The project's folder under both names, and the installed command's name in the menu.
+    "src/editor/navigation/projectFolderChanges.test.ts",
+    "src/features/app/__tests__/cliMenuName.test.ts",
+    # The style sheets' own rules: a class a component reads exists, a property used is defined,
+    # no selector costs a whole-page match, a gap is the spacing scale's token where it has one.
+    "src/styles/cssModules.test.ts",
+    "src/styles/customProperties.test.ts",
+    "src/styles/selectorCost.test.ts",
+    "src/styles/spacingScale.test.ts",
+]
+BROWSER = [
+    "e2e/arrival.spec.ts",
+    "e2e/twoHands.spec.ts",
+    "e2e/surface.spec.ts",
+    "e2e/column.spec.ts",
+    "e2e/modes.spec.ts",
+    "e2e/doors.spec.ts",
+    "e2e/codedock.spec.ts",
+    "e2e/asks.spec.ts",
+    "e2e/studio.spec.ts",
+    "e2e/gameTest.spec.ts",
+    "e2e/continue.spec.ts",
+    "e2e/codeFiles.spec.ts",
+    "e2e/codeFrame.spec.ts",
+    "e2e/codeFirstLook.spec.ts",
+    "e2e/listPages.spec.ts",
+    "e2e/codeScreens.spec.ts",
+    "e2e/codeOpens.spec.ts",
+    "e2e/codeInline.spec.ts",
+    "e2e/codeIntel.spec.ts",
+    "e2e/codeLive.spec.ts",
+    "e2e/codeKeys.spec.ts",
+    "e2e/walkBreaks.spec.ts",
+    "e2e/parting.spec.ts",
+    "e2e/topView.spec.ts",
+    "e2e/codeWalk.spec.ts",
+    "e2e/timeRows.spec.ts",
+    "e2e/codeRows.spec.ts",
+    "e2e/restRows.spec.ts",
+    "e2e/behind.spec.ts",
+    "e2e/undoSteps.spec.ts",
+    "e2e/inspector.spec.ts",
+    "e2e/inspectorFolds.spec.ts",
+    "e2e/addThing.spec.ts",
+    "e2e/start.spec.ts",
+    "e2e/startWithin.spec.ts",
+    "e2e/startFound.spec.ts",
+    "e2e/startFocused.spec.ts",
+    "e2e/startLanding.spec.ts",
+    "e2e/startStage.spec.ts",
+    "e2e/csharpGame.spec.ts",
+    "e2e/fusion.spec.ts",
+    "e2e/fusionCode.spec.ts",
+    "e2e/newerGame.spec.ts",
+    "e2e/opening.spec.ts",
+    "e2e/unopened.spec.ts",
+    "e2e/freshGame.spec.ts",
+    "e2e/dockLines.spec.ts",
+    "e2e/dockCounts.spec.ts",
+    "e2e/unrun.spec.ts",
+    "e2e/unrunOpens.spec.ts",
+    "e2e/firstOpen.spec.ts",
+    "e2e/copiesPicture.spec.ts",
+    "e2e/keptConversation.spec.ts",
+    "e2e/listArrows.spec.ts",
+    "e2e/card3d.spec.ts",
+    "e2e/unwritable.spec.ts",
+    "e2e/about.spec.ts",
+    "e2e/export.spec.ts",
+    "e2e/phone.spec.ts",
+    "e2e/phoneBar.spec.ts",
+    "e2e/engineSwitch.spec.ts",
+    "e2e/bar.spec.ts",
+    "e2e/gameMenu.spec.ts",
+    "e2e/time.spec.ts",
+    "e2e/window.spec.ts",
+    "e2e/loopButton.spec.ts",
+    "e2e/sceneChange.spec.ts",
+    "e2e/gameDialogs.spec.ts",
+    "e2e/repoCrumb.spec.ts",
+    "e2e/wideView.spec.ts",
+    "e2e/findNarrow.spec.ts",
+    "e2e/keysList.spec.ts",
+    "e2e/replay.spec.ts",
+    "e2e/ahead.spec.ts",
+    "e2e/engineSettings.spec.ts",
+    "e2e/everyTool.spec.ts",
+    "e2e/splash.spec.ts",
+    "e2e/splashFollowsTheOs.spec.ts",
+    "e2e/paint.spec.ts",
+    "e2e/findField.spec.ts",
+    "e2e/pace.spec.ts",
+    "e2e/previewPace.spec.ts",
+    "e2e/largeWorld.spec.ts",
+    "e2e/profileFrames.spec.ts",
+    "e2e/profileFlame.spec.ts",
+    "e2e/profilerCard.spec.ts",
+    "e2e/narrow.spec.ts",
+    "e2e/runOnScreen.spec.ts",
+    "e2e/assets.spec.ts",
+    "e2e/assetsCooked.spec.ts",
+    "e2e/viewer.spec.ts",
+    "e2e/runFile.spec.ts",
+    "e2e/surfaceR251.spec.ts",
+    "e2e/emptyScene.spec.ts",
+    "e2e/find.spec.ts",
+    "e2e/hands.spec.ts",
+    "e2e/review.spec.ts",
+    "e2e/alone.spec.ts",
+    "e2e/turnEnd.spec.ts",
+    "e2e/editsAfter.spec.ts",
+    "e2e/focusGuard.spec.ts",
+    "e2e/car.spec.ts",
+    "e2e/gameCard.spec.ts",
+    "e2e/tuning.spec.ts",
+    "e2e/inspectorSays.spec.ts",
+    "e2e/inspector3d.spec.ts",
+    "e2e/lookRows.spec.ts",
+    "e2e/gameSound.spec.ts",
+    "e2e/interface.spec.ts",
+    "e2e/thingTree.spec.ts",
+    "e2e/kindsSteady.spec.ts",
+    "e2e/whyUndone.spec.ts",
+    "e2e/watchHeld.spec.ts",
+    "e2e/inspectorFrame.spec.ts",
+    "e2e/state.spec.ts",
+    "e2e/narrowWindow.spec.ts",
+    "e2e/narrowDrawn.spec.ts",
+    "e2e/car3d.spec.ts",
+    "e2e/pick3d.spec.ts",
+    "e2e/move3d.spec.ts",
+    "e2e/clips.spec.ts",
+    "e2e/onion.spec.ts",
+    "e2e/engineDamaged.spec.ts",
+    "e2e/turn3d.spec.ts",
+    "e2e/size3d.spec.ts",
+    "e2e/depth3d.spec.ts",
+    "e2e/view3d.spec.ts",
+    "e2e/compare3d.spec.ts",
+    "e2e/sources.spec.ts",
+    "e2e/connections.spec.ts",
+    "e2e/make.spec.ts",
+    "e2e/makeTries.spec.ts",
+    "e2e/makeChain.spec.ts",
+    "e2e/makeSeen.spec.ts",
+    "e2e/makeByHand.spec.ts",
+    "e2e/makeKinds.spec.ts",
+    "e2e/sendBack.spec.ts",
+    "e2e/engineAnswers.spec.ts",
+    "e2e/mcpCalm.spec.ts",
+    "e2e/engineSkills.spec.ts",
+    "e2e/partyPresence.spec.ts",
+    "e2e/partyCopies.spec.ts",
+    "e2e/tuningPath.spec.ts",
+    "e2e/gameShell.spec.ts",
+    "e2e/testRecording.spec.ts",
+    "e2e/partyColumn.spec.ts",
+    "e2e/copiesSeen.spec.ts",
+    "e2e/watchLane.spec.ts",
+    "e2e/testCard.spec.ts",
+    "e2e/recordedHere.spec.ts",
+    "e2e/stopNil.spec.ts",
+    "e2e/stopNilWriter.spec.ts",
+    "e2e/newStarts.spec.ts",
+    "e2e/inspectorLayers.spec.ts",
+    "e2e/copies.spec.ts",
+    "e2e/landing.spec.ts",
+    "e2e/ownCopy.spec.ts",
+    "e2e/copiesKeep.spec.ts",
+    "e2e/makeAndPlay.spec.ts",
+    "e2e/codeUndo.spec.ts",
+    "e2e/viewKeys.spec.ts",
+    "e2e/quietTools.spec.ts",
+    "e2e/landingMeasures.spec.ts",
+    "e2e/startFindKey.spec.ts",
+    "e2e/settingsLook.spec.ts",
+    "e2e/landingRoom.spec.ts",
+    "e2e/windowMeasures.spec.ts",
+    "e2e/interfaceInspector.spec.ts",
+    "e2e/atlasFrame.spec.ts",
+    "e2e/exactRows.spec.ts",
+    "e2e/profilerPasses3d.spec.ts",
+    "e2e/profilerLook.spec.ts",
+    "e2e/selfSpeed.spec.ts",
+    "e2e/editRedraws.spec.ts",
+    "e2e/sunHour3d.spec.ts",
+]
+
+# The browser specs that are not upstream's and that the gate does not run, each with its reason.
+# Every spec file of ours is in BROWSER or here (`specs_of_ours` below, part of the fast gate), so
+# a new one cannot stay outside the gate unnoticed, as two did until 25 Nov 2026.
+CARRIED = "carried with the tree main began from, not written here: the whole browser set runs it, the gate does not"
+NOT_IN_THE_GATE = {
+    "e2e/agentSessions.spec.ts": CARRIED,
+    "e2e/crew-account.spec.ts": CARRIED,
+    "e2e/crew.spec.ts": CARRIED,
+    "e2e/crewTaskCreation.spec.ts": CARRIED,
+    "e2e/crewTasks.spec.ts": CARRIED,
+    "e2e/dataWorkspaceLayout.spec.ts": CARRIED,
+    "e2e/databasePlanLayout.spec.ts": CARRIED,
+    "e2e/databaseReadonlyJson.spec.ts": CARRIED,
+    "e2e/databaseResultToolbar.spec.ts": CARRIED,
+    "e2e/databaseSearchPerformance.spec.ts": CARRIED,
+    "e2e/listPointerScroll.spec.ts": CARRIED,
+    "e2e/pluginConversations.spec.ts": CARRIED,
+}
+
+# Unit test files that are not upstream's and that the gate's unit stage does not run: they came with the
+# tree main began from, with the features they test, and `--all` runs them. Like NOT_IN_THE_GATE, the
+# list only shrinks; a new test file of ours goes in OURS.
+UNITS_NOT_IN_THE_GATE = dict.fromkeys(
+    """
+    src/editor/core/model/documentOwnership.test.ts
+    src/editor/core/model/engineBoundary.test.ts
+    src/editor/core/previewProvider.test.ts
+    src/editor/core/session-privacy.test.ts
+    src/editor/core/view/tabPreview.test.ts
+    src/editor/core/windowAutosave.test.ts
+    src/editor/lsp/files.owner.test.ts
+    src/editor/lsp/lazyCommand.test.ts
+    src/editor/navigation/commands.test.ts
+    src/features/agents/ApprovalMarkdown.test.tsx
+    src/features/agents/ComposerContext.test.tsx
+    src/features/agents/ConversationReview.test.tsx
+    src/features/agents/SessionsView.test.tsx
+    src/features/agents/composerPersistence.test.ts
+    src/features/agents/contextDisplay.test.ts
+    src/features/agents/contextReferences.test.tsx
+    src/features/agents/conversationAvatar.test.ts
+    src/features/agents/conversationHandoff.test.tsx
+    src/features/agents/conversationLoading.test.ts
+    src/features/agents/conversationSessions.test.tsx
+    src/features/agents/homeDraftRecovery.test.ts
+    src/features/agents/openConversation.test.ts
+    src/features/agents/sessionTooltip.test.ts
+    src/features/app/__tests__/closeGuardDocuments.test.ts
+    src/features/browser/AgentControlIndicator.test.tsx
+    src/features/browser/PageElements.test.tsx
+    src/features/browser/RecentPages.test.tsx
+    src/features/browser/captureThumbnail.test.ts
+    src/features/browser/context.test.ts
+    src/features/browser/errors.test.ts
+    src/features/browser/geometry.test.ts
+    src/features/browser/index.test.ts
+    src/features/browser/sessions.test.ts
+    src/features/browser/store.test.ts
+    src/features/browser/tabPreview.test.ts
+    src/features/crew/CrewEditorFocus.test.tsx
+    src/features/crew/LegacySession.test.ts
+    src/features/crew/LegacySessionMigration.test.tsx
+    src/features/crew/accountBridge.test.ts
+    src/features/crew/accountConnection.test.ts
+    src/features/crew/chat.test.ts
+    src/features/crew/chatControls.test.ts
+    src/features/crew/chatEvents.test.ts
+    src/features/crew/chatRoute.test.ts
+    src/features/crew/chatStreaming.test.ts
+    src/features/crew/conversations.test.ts
+    src/features/crew/observer.test.ts
+    src/features/crew/store.test.ts
+    src/features/crew/taskConversations.test.ts
+    src/features/crew/taskRoute.test.ts
+    src/features/crew/theme.test.ts
+    src/features/crew/themeTokens.test.ts
+    src/features/database/ChartView.test.tsx
+    src/features/database/DataBrowser.test.tsx
+    src/features/database/DataValuePreview.test.tsx
+    src/features/database/DataWorkspace.test.tsx
+    src/features/database/Grid.columns.test.tsx
+    src/features/database/NamespaceTree.test.tsx
+    src/features/database/capabilities.test.ts
+    src/features/database/chartModel.test.ts
+    src/features/database/completionScope.test.ts
+    src/features/database/connectionScope.test.ts
+    src/features/database/credentialUx.test.tsx
+    src/features/database/dataSearch.test.ts
+    src/features/database/dataSearchView.test.tsx
+    src/features/database/insights/Canvas.test.tsx
+    src/features/database/insights/actions.lazy.test.tsx
+    src/features/database/insights/controller.test.ts
+    src/features/database/insights/export.test.ts
+    src/features/database/insights/model.test.ts
+    src/features/database/insights/restore.test.ts
+    src/features/database/insights/restoreCancellation.test.ts
+    src/features/database/insights/saveFile.test.ts
+    src/features/database/insights/service.test.ts
+    src/features/database/insights/targets.test.tsx
+    src/features/database/keyboardUx.test.tsx
+    src/features/database/namespaceExplorer.test.tsx
+    src/features/database/readonlyJsonUx.test.tsx
+    src/features/database/sourcePortUx.test.tsx
+    src/features/database/sourceRecovery.test.tsx
+    src/features/database/sourceScope.test.tsx
+    src/features/database/sourceStatusUx.test.tsx
+    src/features/mcp/insightRequests.test.ts
+    src/features/notebook/KernelRecovery.test.tsx
+    src/features/notebook/NotebookEditor.test.tsx
+    src/features/notebook/Workspace.test.tsx
+    src/features/onboarding/SetupWizard.test.tsx
+    src/features/plugins/AccountsControl.test.tsx
+    src/features/plugins/__tests__/companyViewIcons.test.tsx
+    src/features/plugins/__tests__/consentViews.test.tsx
+    src/features/plugins/__tests__/customEditorPresentation.test.ts
+    src/features/plugins/__tests__/viewTabs.test.tsx
+    src/features/plugins/agentContext.test.ts
+    src/features/plugins/navigationButton.test.ts
+    src/features/plugins/pluginConversations.test.ts
+    src/features/plugins/views/NativeView.test.tsx
+    src/features/plugins/views/atelierFrame.test.tsx
+    src/features/plugins/views/boundDocument.test.ts
+    src/features/plugins/views/documentClose.test.tsx
+    src/features/plugins/views/documentFrameLifecycle.test.tsx
+    src/features/plugins/views/documentLayout.test.tsx
+    src/features/plugins/views/documentRequests.test.ts
+    src/features/plugins/views/frameDocumentBridge.test.ts
+    src/features/plugins/views/frameProtocol.test.ts
+    src/features/plugins/views/frameTheme.test.ts
+    src/features/plugins/views/frameThemeUpdates.test.tsx
+    src/features/preview/AppWindows.test.tsx
+    src/features/preview/DisplayAgentCursor.test.tsx
+    src/features/preview/DisplayFiles.test.tsx
+    src/features/preview/displayAgentHost.test.ts
+    src/features/preview/displayAgentLifecycle.test.ts
+    src/features/preview/displayAgentStore.test.ts
+    src/features/preview/displayFileActions.test.ts
+    src/features/preview/displayFileRoutes.test.ts
+    src/features/preview/displayManualAgent.test.ts
+    src/features/preview/displayStore.test.ts
+    src/features/preview/preview.test.tsx
+    src/features/run/chooserState.test.tsx
+    src/features/run/consoleBoundary.test.tsx
+    src/features/run/dialogs.lazy.test.tsx
+    src/features/run/sessionService.test.ts
+    src/features/templates/__tests__/commandArguments.test.tsx
+    src/features/templates/__tests__/drawingCreation.test.tsx
+    src/features/templates/files/create.test.ts
+    src/ui/TabPreview.test.tsx
+    src/ui/externalIcons.test.tsx
+    src/workbench/ErrorBoundary.test.tsx
+    src/workbench/accountServices.test.ts
+    src/workbench/agentContext.test.ts
+    src/workbench/displayAgentControl.test.ts
+    src/workbench/toolwindows/stripePresentation.test.tsx
+    """.split(),
+    "carried with the tree main began from, not written here: `--all` runs it, the gate does not",
+)
+
+# The fork tools' tests and the gate's own, one module a subject.
+TOOL_TESTS = ["test_fork", "test_fork_branding", "test_fork_rules", "test_fork_import", "test_verify", "test_known_red", "test_fork_differs", "test_app_icon", "test_public_tree", "test_gate_record"]
+
+# The checks never taken from the record: `public` reads a list of names kept outside the
+# repository, and the hooks' check is of the checkout's state, not of its files' content.
+UNRECORDED = ("public", "git hooks as committed")
+
+# Tests of upstream's that fail in the state we imported, in files the fork has not
+# touched (docs/fork/verify.md says what each is). With --all, any other failure fails.
+# The git hooks, tracked and run from here (git config core.hooksPath .githooks).
+HOOKS = ".githooks"
+# Upstream's name for the variable its browser test configuration reads.
+PORT_VARIABLE = "OPENIDEA_E2E_PORT"
+# Ours, read by playwright.config.ts: how many workers a browser run has (two when unset).
+WORKERS_VARIABLE = "COLDWAVE_E2E_WORKERS"
+
+
+def browser_workers(env=None, cores=None, load=None):
+    """The gate's browser workers: what the caller asks for, else two under CI, else half the cores while the
+    machine's last minute of load is under its core count, and three when it is not (a maintainer's decision of
+    11 Dec 2026). Seven pages at once on a crowded machine starved each other until tests ran out of their 30 s
+    while still loading the workbench; docs/fork/verify.md has the measurements."""
+    env = os.environ if env is None else env
+    if env.get(WORKERS_VARIABLE):
+        return env[WORKERS_VARIABLE]
+    if env.get("CI"):
+        return "2"
+    cores = cores or os.cpu_count() or 4
+    load = os.getloadavg()[0] if load is None else load
+    half = max(2, cores // 2)
+    return str(half if load < cores else min(3, half))
+
+KNOWN_UPSTREAM_FAILURES = {
+    "src/features/plugins/views/frameDocumentBridge.test.ts > packaged frame document bridge > cancels the iframe callback at the document deadline before resuming",
+    "scripts/smoke-paths.test.ts > the Language smoke workflow > runs every language when a file the frontend smoke loads changes",
+    "scripts/smoke-paths.test.ts > the Language smoke workflow > runs every language when a crate the smoke runs changes",
+    "scripts/dogfood.test.ts > dogfood local and all > keeps the vanilla app identifier so settings, MCP, Skills and agent sessions are shared, without updates",
+}
+
+
+def engine_tool():
+    """The engine tool, None when skipping was asked for, or False when there is none."""
+    named = os.environ.get("FROST_BIN")
+    if named == "none":
+        return None
+    if named:
+        return named if Path(named).is_file() else False
+    code, out = run(["git", "config", "--get", "verify.frost"])
+    kept = out.strip()
+    if code == 0 and kept:
+        return kept if Path(kept).is_file() else False
+    return shutil.which("frost") or False
+
+
+def browser_port():
+    """A port for this checkout's browser tests that nothing listens on.
+
+    Playwright reuses a server it finds on its port, so two checkouts on one port test
+    each other's code. The port follows from the checkout's path; if something already
+    listens there, the next free one is taken, so the server is always the one started here.
+    """
+    asked = os.environ.get(PORT_VARIABLE)
+    first = int(asked) if asked else 1500 + int(hashlib.sha256(str(ROOT).encode()).hexdigest(), 16) % 400
+    for port in range(first, first + 50):
+        with socket.socket() as probe:
+            if probe.connect_ex(("127.0.0.1", port)) != 0:
+                return port
+    raise SystemExit(f"No free port for the browser tests from {first} on.")
+
+
+def hooks_as_committed(root=ROOT, against="HEAD"):
+    """(0, "") when .githooks/ is as `against` has it (HEAD, or None for the index); else (1, what changed and what to do).
+
+    The hooks are tracked files and git runs them from here (core.hooksPath), so anything
+    in a run that writes git's hooks writes ours: on 7 Dec 2026 an install pnpm started by
+    itself before a script ran upstream's simple-git-hooks, which replaced pre-commit with
+    upstream's and deleted pre-push, and the next push would have run no gate.
+    """
+    def git(*args):
+        return subprocess.run(["git", "-C", str(root), *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+    diff = git("diff", "--name-status", "--no-renames", *([against] if against else []), "--", HOOKS)
+    extra = git("ls-files", "--others", "--", HOOKS)
+    if diff.returncode != 0 or extra.returncode != 0:
+        return 1, f"Could not compare {HOOKS}/ with the committed tree:\n{diff.stdout}{extra.stdout}"
+    changed = [line.replace("\t", " ") for line in diff.stdout.splitlines()] + [f"? {name}" for name in extra.stdout.splitlines()]
+    if not changed:
+        return 0, ""
+    told, restore = ("the index", f"git checkout -- {HOOKS}") if against is None else (against, f"git checkout {against} -- {HOOKS}")
+    return 1, (f"The git hooks in {HOOKS}/ are not what {told} has, so the next commit or push may run no gate:\n"
+               + "".join(f"  {line}\n" for line in changed)
+               + f"Something in this run, or before it, wrote git's hooks. Put them back with `{restore}`"
+               + " and find what wrote them (an install that ran a package's own install step is how it happened before).\n")
+
+
+def specs_of_ours(specs=None, browser=None, outside=None):
+    """(0, how many are where) when every browser spec of ours is run by the gate or listed with its reason; else (1, what to do)."""
+    if specs is None:
+        specs = [name for name in fork_ours.ours(ROOT) if name.startswith("e2e/") and name.endswith(".spec.ts") and (ROOT / name).is_file()]
+    browser = BROWSER if browser is None else browser
+    outside = NOT_IN_THE_GATE if outside is None else outside
+    wrong = []
+    for name in specs:
+        if name not in browser and name not in outside:
+            wrong.append(f"{name}: a browser spec of ours that the gate does not run. Add it to BROWSER in scripts/verify; if the gate must not run it, to NOT_IN_THE_GATE there, with the reason.")
+    for name in [*browser, *outside]:
+        if name not in specs:
+            wrong.append(f"{name}: listed in scripts/verify, and no spec file of ours is at that path. Take it off the list.")
+    for name, reason in outside.items():
+        if name in browser:
+            wrong.append(f"{name}: in BROWSER and in NOT_IN_THE_GATE. It is one or the other.")
+        if not reason.strip():
+            wrong.append(f"{name}: NOT_IN_THE_GATE gives a reason for each file.")
+    if wrong:
+        return 1, "\n".join(wrong) + "\n"
+    return 0, f"{len(browser)} in the gate, {len(outside)} outside it with a reason"
+
+
+def units_of_ours(tests=None, inside=None, outside=None):
+    """(0, how many are where) when every unit test file of ours is run by the gate or listed with its reason; else (1, what to do)."""
+    if tests is None:
+        tests = [name for name in fork_ours.ours(ROOT) if name.startswith("src/") and name.endswith((".test.ts", ".test.tsx")) and (ROOT / name).is_file()]
+    inside = OURS if inside is None else inside
+    outside = UNITS_NOT_IN_THE_GATE if outside is None else outside
+    run_by_the_gate = [name for name in tests if any(name == entry or name.startswith(entry + "/") for entry in inside)]
+    wrong = []
+    for name in tests:
+        if name not in run_by_the_gate and name not in outside:
+            wrong.append(f"{name}: a unit test file of ours that the gate does not run. Add it, or its folder, to OURS in scripts/verify.")
+    for name, reason in outside.items():
+        if name not in tests:
+            wrong.append(f"{name}: listed in UNITS_NOT_IN_THE_GATE, and no test file of ours is at that path. Take it off the list.")
+        if name in run_by_the_gate:
+            wrong.append(f"{name}: run by OURS and in UNITS_NOT_IN_THE_GATE. It is one or the other.")
+        if not reason.strip():
+            wrong.append(f"{name}: UNITS_NOT_IN_THE_GATE gives a reason for each file.")
+    if wrong:
+        return 1, "\n".join(wrong) + "\n"
+    return 0, f"{len(run_by_the_gate)} files in the gate, {len(outside)} outside it with a reason"
+
+
+def run(command, cwd=ROOT, env=None):
+    done = subprocess.run(command, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    return done.returncode, done.stdout
+
+
+def whole_unit_suite():
+    code, out = run(["pnpm", "vitest", "run"])
+    failed = {re.sub(r"\x1b\[[0-9;]*m", "", line).split("FAIL", 1)[1].strip() for line in out.splitlines() if " FAIL " in line and " > " in line}
+    new = sorted(failed - KNOWN_UPSTREAM_FAILURES)
+    if new:
+        return 1, "Failures that are not on the known list:\n" + "\n".join(new) + "\n" + out[-3000:]
+    if code != 0 and not failed:
+        return code, out
+    gone = sorted(KNOWN_UPSTREAM_FAILURES - failed)
+    note = "".join(f"now passes, take it off the list: {name}\n" for name in gone)
+    return 0, note + f"{len(failed)} known upstream failures, none new"
+
+
+# The whole run's result: beside playwright's own report and not in its output folder, which it
+# empties when a run starts.
+WHOLE_RESULT = ROOT / "playwright-report" / "whole.json"
+
+
+def whole_browser_set():
+    """Every browser test in its two projects (playwright.whole.config.ts), judged by scripts/known_red.py.
+
+    Two workers and no retry, as the list was measured: more workers turn tests red that are green alone,
+    and a retry would hide a test that fails once.
+    """
+    result = WHOLE_RESULT
+    result.unlink(missing_ok=True)
+    env = dict(os.environ, **{PORT_VARIABLE: str(browser_port()), "PLAYWRIGHT_JSON_OUTPUT_NAME": str(result)})
+    command = ["pnpm", "exec", "playwright", "test", "--config", "playwright.whole.config.ts", "--workers", "2", "--retries", "0", "--reporter", "json"]
+    code, out = run(command, env=env)
+    if not result.is_file():
+        return code or 1, out
+    return known_red.judge_file(result)
+
+
+def engine_tests(frost, cargo):
+    if frost is False:
+        return 1, "No engine tool: set FROST_BIN, or `git config verify.frost <path>`, or FROST_BIN=none to skip the tests against the real engine.\n"
+    env = dict({k: v for k, v in cargo.items() if k != "FROST_BIN"}, **({"FROST_BIN": frost} if frost else {}))
+    code, out = run(["cargo", "test", "-p", "ide-engine"], env=env)
+    if code == 0:
+        # What a conversation's agent is given to join the game, as the host adjusts it, against the real
+        # engine: a test of the host's, and the only one that sees the host and the engine's files together.
+        code, more = run(["cargo", "test", "-p", "ide-host", "--lib", "ops::engine::hands::"], env=env)
+        out += more
+    return judged((code, out))
+
+
+def judged(result):
+    """A run of tests, and when it passed, what it could not judge: a claim the machine could not reach in this
+    run (a speed on a busy machine) says so in a line `NOT JUDGED: ...`, and the gate's line shows it, so such a
+    test passes on what it did judge, never in silence."""
+    code, out = result
+    if code:
+        return code, out
+    unjudged = [line[line.index("NOT JUDGED:") :].strip() for line in out.splitlines() if "NOT JUDGED:" in line]
+    return 0, "; ".join(unjudged) if unjudged else "every claim judged"
+
+
+def environment():
+    """What the checks will run with, for the test that calls the gate from a real hook."""
+    import json
+
+    frost = engine_tool()
+    return json.dumps({"git": gitenv.inherited(), "port": browser_port(), "engine": "missing" if frost is False else "skipped" if frost is None else "found", "root": str(ROOT)})
+
+
+def checks(mode):
+    # Last in every mode: the hooks are still the committed ones (a commit's own, the index, before a commit).
+    hooks = ("git hooks as committed", lambda: hooks_as_committed(ROOT, None if mode == "fast" else "HEAD"))
+    if mode == "whole":
+        return [("browser tests, the whole set", whole_browser_set), hooks]
+    cargo = dict(os.environ, GIT_CONFIG_GLOBAL="/dev/null")
+    fast = [
+        ("format", ["pnpm", "format:check"]),
+        ("lint", ["pnpm", "lint"]),
+        ("typecheck", ["pnpm", "typecheck"]),
+        ("unused code", ["pnpm", "knip"]),
+        ("branding", ["./coldwave", "branding", "--check"]),
+        # Nothing private written here: a machine's paths, a private address, a name on the local list.
+        ("public", [sys.executable, "-I", "scripts/public"]),
+        # No source file of ours at 1,000 lines or more (scripts/lengths.py says which are ours).
+        ("lengths, ours", lambda: lengths.check(ROOT)),
+        # No browser spec of ours outside the gate without a reason.
+        ("browser specs, ours", specs_of_ours),
+        # No unit test file of ours outside the gate without a reason.
+        ("unit test files, ours", units_of_ours),
+        ("unit tests, ours", lambda: judged(run(["pnpm", "vitest", "run", *OURS]))),
+    ]
+    if mode == "fast":
+        return fast + [hooks]
+    frost = engine_tool()
+    full = fast + [
+        ("fork tool tests", lambda: run([sys.executable, "-m", "unittest", *TOOL_TESTS], cwd=ROOT / "scripts")),
+        ("rust format", lambda: run(["cargo", "fmt", "--all", "--check"], env=cargo)),
+        ("clippy, engine and host", lambda: run(["cargo", "clippy", "-p", "ide-engine", "-p", "ide-host", "--all-targets", "--", "-D", "warnings"], env=cargo)),
+        ("engine crate tests", lambda: engine_tests(frost, cargo)),
+        # Luau's entry lives in the language crate, and nothing else in the gate reads it.
+        ("language crate tests", lambda: run(["cargo", "test", "-p", "ide-language"], env=cargo)),
+        # Defaults of upstream's the branding step writes in the host's settings (scripts/fork_numbers.py):
+        # a rule whose text upstream reworded writes nothing, and only this says so.
+        ("host settings defaults", lambda: run(["cargo", "test", "-p", "ide-core", "--test", "follows_the_os", "--test", "code_look"], env=cargo)),
+        ("app crate tests", lambda: run(["cargo", "test", "--manifest-path", "src-tauri/Cargo.toml", "--lib"], env=cargo)),
+        # The tests compile the crate with cfg(test); the app does not. A module declared only for tests
+        # and used by the app passes the line above and fails to build, so check it as the app builds it.
+        ("app crate, built as the app", lambda: run(["cargo", "check", "--manifest-path", "src-tauri/Cargo.toml", "--lib"], env=cargo)),
+        # What packaging runs first: the production bundle and its check of the oldest WebKit.
+        ("production frontend build", ["pnpm", "build"]),
+        ("browser tests", lambda: run(["pnpm", "exec", "playwright", "test", *BROWSER], env=dict(os.environ, **{PORT_VARIABLE: str(browser_port()), WORKERS_VARIABLE: browser_workers()}))),
+    ]
+    if mode == "all":
+        full[[name for name, _ in full].index("unit tests, ours")] = ("unit tests, all", whole_unit_suite)
+    return full + [hooks]
+
+
+def main():
+    dropped = gitenv.drop() + gitenv.drop_hooks()
+    os.chdir(ROOT)
+    if sys.argv[1:] == ["--environment"]:
+        print(environment())
+        return
+    mode = {"--fast": "fast", "--all": "all", "--whole": "whole"}.get(sys.argv[1] if len(sys.argv) > 1 else "", "full")
+    if len(sys.argv) > 1 and mode == "full":
+        sys.exit(__doc__)
+    started, failed, lines = time.time(), [], []
+    record = gate_record.Record(ROOT, engine_tool() or None, reading=mode not in ("all", "whole"))
+    if record.missed:
+        print("  " + record.missed, flush=True)
+    for name, what in checks(mode):
+        before = None if name in UNRECORDED else record.served(name)
+        if before is not None:
+            lines.append(f"  before  {before:6.1f} s  {name}: passed before on these inputs, not run again")
+            print(lines[-1], flush=True)
+            continue
+        at = time.time()
+        code, out = what() if callable(what) else run(what)
+        took = time.time() - at
+        record.ran_one(name, code, took, out, recorded=name not in UNRECORDED)
+        # The length check says how far over the files of ours are, so the number is seen going down.
+        said = f": {out}" if code == 0 and name in ("lengths, ours", "browser specs, ours", "unit test files, ours", "unit tests, ours", "engine crate tests") else ""
+        # The judge's last line counts the red tests by kind.
+        said = f": {out.splitlines()[-1]}" if code == 0 and name == "browser tests, the whole set" else said
+        lines.append(f"  {'ok    ' if code == 0 else 'FAILED'}  {took:6.1f} s  {name}{said}")
+        print(lines[-1], flush=True)
+        if code != 0:
+            failed.append(name)
+            print(out[-4000:], flush=True)
+        elif callable(what) and name.startswith("unit tests, all"):
+            print("          " + out.strip().replace("\n", "\n          "))
+    if mode in ("full", "all") and engine_tool() is None:
+        print("  skipped          tests against the real engine: FROST_BIN=none")
+    if dropped:
+        print(f"  (ran as a git hook: {', '.join(dropped)} were set and dropped)")
+    for line in record.finish():
+        print(line)
+    print(record.closing())
+    total = time.time() - started
+    if failed:
+        print(f"\nNOT VERIFIED in {total:.0f} s. Failed: {', '.join(failed)}")
+        sys.exit(1)
+    print(f"\nVerified ({mode}) in {total:.0f} s.")
+
+
+if __name__ == "__main__":
+    main()

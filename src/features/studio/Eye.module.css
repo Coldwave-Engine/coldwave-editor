@@ -1,0 +1,450 @@
+/* The picture's eye, as the frame draws it: one float at the picture's top right, the eye
+   last; shut, only the eye shows, on a quiet ground; open, its switches stand before it. */
+.eye {
+  z-index: 2;
+  top: 26px;
+  right: 10px;
+}
+
+.eye:not([data-open]) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--s2) 80%, transparent);
+}
+
+.eye[data-open] .eyeOpen {
+  color: var(--ink);
+}
+
+/* The Grid: a faint line every tile, over the picture and under everything on it. */
+.grid {
+  position: absolute;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.grid path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.07);
+  stroke-width: 1;
+}
+
+/* Bodies and zones, as the frame draws them: the shapes the engine collides in a thin cyan,
+   the zones it watches dashed in sand with their names, a joint dotted between its points.
+   They lie on the game's own picture, so their colours are the frame's in both themes. */
+.bodies {
+  position: absolute;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.body path {
+  fill: none;
+  stroke: #35c3d6;
+  stroke-opacity: 0.55;
+}
+
+.zone path {
+  fill: none;
+  stroke: #d9b98a;
+  stroke-opacity: 0.8;
+  stroke-dasharray: 4 3;
+}
+
+.zoneName text {
+  fill: #d9b98a;
+  font-family: var(--ui);
+  font-size: 10px;
+}
+
+.joint path {
+  fill: none;
+  stroke: #8f939d;
+  stroke-dasharray: 2 4;
+}
+
+/* The same switch in a 3D game: a car's wheel as a ring with a spoke, on the line its spring
+   moves along, in the kit's teal while it is on something and its sand while it is in the
+   air; a joint's two points with the line between them dotted, and the line it turns about
+   or moves along in the kit's blue. */
+.wheel,
+.wheelAir,
+.joint3 {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wheel {
+  stroke: var(--tel);
+}
+
+.wheelAir {
+  stroke: var(--amb);
+  stroke-dasharray: 3 2;
+}
+
+.wheel circle {
+  fill: var(--tel);
+}
+
+.wheelAir circle {
+  fill: var(--amb);
+}
+
+.spring {
+  stroke-dasharray: none;
+  stroke-opacity: 0.6;
+}
+
+.joint3 {
+  stroke: var(--ink3);
+}
+
+.joint3 circle {
+  fill: var(--ink3);
+  stroke: none;
+}
+
+.jointLine {
+  stroke-dasharray: 2 4;
+}
+
+.jointAxis {
+  stroke: var(--blu);
+}
+
+/* A 3D game's colliders are cut at the picture's edge: the ground goes on past it. */
+.solids {
+  overflow: hidden;
+}
+
+/* The picked thing of a 3D game: its collider's edges, or a cross where it stands, in the
+   ink the picked thing's box has in a 2D game. */
+.picked3 path {
+  fill: none;
+  stroke: var(--stage-fg);
+  stroke-linejoin: round;
+}
+
+/* The picked thing's line round it is 2 px, as depth frame 1's crate (dashed while the physics holds it apart). */
+.picked3 path[data-shape] {
+  stroke-width: 2px;
+}
+
+/* The picked thing's collider where the physics still holds it, after the thing was moved by
+   hand and before the game steps: dashed and fainter, with the words for it. */
+.picked3 path.stale3 {
+  stroke: color-mix(in srgb, var(--stage-fg) 55%, transparent);
+  stroke-dasharray: 5 4;
+}
+
+/* Its words: a tag of the kit's, as the names on the picture are, clear of what the thing is moved by. */
+.staleName {
+  z-index: 3;
+}
+
+/* What a press would pick, under the pointer: the same outline at the hover pin's strength. */
+.hover3 path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--stage-fg) 60%, transparent);
+  stroke-linejoin: round;
+}
+
+/* Where Snap to the tiles put a moved thing's edge: a white line across the picture, as the frame's. */
+.guide {
+  position: absolute;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.guide path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-opacity: 0.6;
+}
+
+/* The camera's frame, as the frame draws it: what the player sees outlined in a pale line, the
+   world the picture shows past it under the window's dark at 60%. On the game's picture, so in
+   both themes. */
+/* Only over the picture: a camera moved partly past it is cut at the picture's edge. */
+.camera {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cameraDim {
+  fill: rgb(7 9 13 / 0.6);
+  fill-rule: evenodd;
+}
+
+.cameraEdge {
+  fill: none;
+  stroke: rgb(236 234 230 / 0.5);
+}
+
+/* The interface's boxes over the picture: each node dashed where the engine laid it out, the one
+   with the focus in full. Over the game's own picture, so the inks are the frame's, not the theme's. */
+.interface {
+  position: absolute;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.interface rect {
+  fill: none;
+  stroke: rgb(236 234 230 / 0.38);
+  stroke-dasharray: 3 3;
+}
+
+.interface rect[data-picked] {
+  stroke: rgb(236 234 230 / 0.85);
+}
+
+.interface rect[data-focus] {
+  stroke: #eceae6;
+  stroke-dasharray: none;
+}
+
+/* One line at the picture's bottom left: who has the focus, and why nothing else can. */
+.interfaceLine {
+  bottom: 12px;
+  left: 26px;
+  z-index: 2;
+  max-width: calc(100% - 52px);
+}
+
+.interfaceWho {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.interfaceWhy {
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+}
+/* The three arrows a 3D thing is moved by: x, y and z in the stage's axis inks, the ones the
+   2D arrows have (`--axis-x`, `--axis-y`, and `--axis-z` beside them). Only
+   the arrows take the pointer; a press beside them goes through to the picture. */
+.axes {
+  z-index: 3;
+}
+
+.axis {
+  --axis: var(--axis-x);
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.axis[data-axis="y"],
+.axis[data-ink="y"] {
+  --axis: var(--axis-y);
+}
+
+.axis[data-axis="z"],
+.axis[data-ink="z"] {
+  --axis: var(--axis-z);
+}
+
+.axis[data-pulling] {
+  cursor: grabbing;
+}
+
+/* One that points at the camera is there, faint, and is not pulled at. */
+.axis[data-off] {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.axisHit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12px;
+  stroke-linecap: round;
+}
+
+.axisLine {
+  fill: none;
+  stroke: var(--axis);
+  stroke-width: 1.6px;
+}
+
+.axisHead {
+  fill: var(--axis);
+}
+
+/* The one under the pointer, picked by its letter or being pulled at: a heavier line, as the frame's. */
+.axis:hover .axisLine,
+.axis[data-hover] .axisLine,
+.axis[data-picked] .axisLine,
+.axis[data-pulling] .axisLine {
+  stroke-width: 2.6px;
+}
+
+/* While one is pulled at, the others step back. */
+.axis[data-faded] {
+  opacity: 0.25;
+}
+
+/* A plane's square: a wash of the ink of the axis across it, fuller under the pointer. */
+.axisPlane path {
+  fill: color-mix(in srgb, var(--axis) 16%, transparent);
+  stroke: var(--axis);
+  stroke-width: 1px;
+}
+
+.axisPlane:hover path,
+.axisPlane[data-pulling] path {
+  fill: color-mix(in srgb, var(--axis) 50%, transparent);
+  stroke-width: 1.6px;
+}
+
+/* The middle, for a move across the screen: a ring in the stage's own ink. */
+.axisMiddle {
+  --axis: var(--stage-fg);
+}
+
+.axisMiddle .axisHit {
+  fill: transparent;
+  stroke: none;
+}
+
+/* The ground ruled under a pulled thing, and the line down to it. */
+.axesGround path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--stage-fg) 45%, transparent);
+  stroke-width: 1px;
+}
+
+.axesGround .axesDrop {
+  stroke: color-mix(in srgb, var(--stage-fg) 60%, transparent);
+  stroke-dasharray: 2 3;
+}
+
+/* A pulled thing's name, with how far it has gone. */
+.pickedName {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.axesBy {
+  margin-left: 8px;
+  font: 500 10.5px/18px var(--mn);
+  letter-spacing: -0.01em;
+}
+
+/* The world's axes in the picture's corner, as its camera sees them: each in its ink over a dark
+   underline, the ones that point away fainter. */
+.triad {
+  position: absolute;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.triadAxis {
+  --axis: var(--axis-x);
+}
+
+.triadAxis[data-axis="y"] {
+  --axis: var(--axis-y);
+}
+
+.triadAxis[data-axis="z"] {
+  --axis: var(--axis-z);
+}
+
+.triadAxis[data-away] {
+  opacity: 0.5;
+}
+
+.triadUnder {
+  stroke: var(--stage);
+  stroke-width: 3.6px;
+  stroke-linecap: round;
+}
+
+.triadLine {
+  stroke: var(--axis);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+}
+
+.triadAxis text {
+  fill: var(--axis);
+  font: 500 10.5px var(--mn);
+}
+
+/* The hand that moves the editor's own eye, over the picture: round a point, or across what it sees. */
+.eyeOrbit {
+  position: absolute;
+  z-index: 3;
+  cursor: grab;
+  touch-action: none;
+}
+
+/* The middle a thing is sized by, all three together: a box in the stage's own ink. */
+.sizeAll {
+  --axis: var(--stage-fg);
+}
+
+.sizeAll .axisHit {
+  fill: transparent;
+  stroke: none;
+}
+
+.sizeAll .axisHead {
+  fill: none;
+  stroke: var(--axis);
+  stroke-width: 1.6px;
+}
+
+/* A ring a thing is turned by: a line of the world, not filled; the half behind the thing fainter. */
+.ring .axisLine {
+  fill: none;
+}
+
+.ring .axisHit {
+  fill: none;
+}
+
+.ring .ringBack,
+.ring:hover .ringBack,
+.ring[data-hover] .ringBack,
+.ring[data-picked] .ringBack,
+.ring[data-pulling] .ringBack {
+  stroke-width: 1.2px;
+  opacity: 0.3;
+}
+
+/* The middle of the rings, and the two spokes of a turn under way: in the stage's own ink. */
+.ringMiddle {
+  fill: var(--stage-fg);
+}
+
+.ringSpoke {
+  stroke: var(--stage-fg);
+  stroke-width: 1px;
+  opacity: 0.8;
+}
+
+/* Why a thing under another has no arrows: at the picture's foot. */
+.axesNote {
+  z-index: 3;
+  translate: 0 -100%;
+}
+
+/* A window under 760 (make frame 10): no eye button over the picture, where the tools stand; its
+   switches are actions in the find (Bodies and zones, the grid, the interface). */
+@media (width < 760px) {
+  :global(:root[data-studio-layout="studio"]) .eye {
+    display: none;
+  }
+}

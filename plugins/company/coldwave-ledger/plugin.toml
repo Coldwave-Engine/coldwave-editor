@@ -1,0 +1,37 @@
+id = "coldwave.ledger"
+name = "Ledger"
+version = "0.1.0"
+description = "A native data workspace for PostgreSQL, Redis, Couchbase and ClickHouse."
+authors = ["Coldwave"]
+license = "Apache-2.0"
+engines.openidea = "^1.11"
+host-features = ["native-workspace-views"]
+icon = "icon.svg"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:data", "on-command:*"]
+
+[capabilities]
+required = ["ide.commands"]
+
+[[contributes.views]]
+id = "data"
+title = "Ledger"
+icon = "icon.svg"
+location = "left"
+native = "database.workspace"
+when = "projectOpen"
+
+[[contributes.commands]]
+id = "open"
+title = "Open Ledger"
+category = "Ledger"
+
+[[contributes.commands]]
+id = "new-source"
+title = "New Data Source…"
+category = "Ledger"
+
+[[contributes.menus]]
+menu = "tools"
+command = "open"
+when = "projectOpen"

@@ -1,0 +1,802 @@
+/*
+ * Export, as make M5 draws it: the checks in the left column, the export running in the
+ * picture with its tags, one bar under it, the two targets side by side, the dock; the picked
+ * target's inspector at the top of the right column. The kit's measures and tokens; colour is
+ * spent on state alone, on the signs.
+ */
+
+.sign {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mono {
+  font-family: var(--mn);
+  font-size: 11px;
+}
+
+.card:focus-visible,
+.link:focus-visible,
+.path:focus-visible,
+.sectionHead:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+/* The left column: before it leaves, and what is not there yet */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: var(--space-0-5) var(--space-2);
+  align-items: center;
+  padding: 7px 10px 8px 12px;
+  border-bottom: 1px solid var(--ln2);
+}
+
+.check > .sign {
+  color: var(--ink4);
+}
+
+.check[data-state="pass"] > .sign {
+  color: var(--grn);
+}
+
+.check[data-state="warn"] > .sign {
+  color: var(--amb);
+}
+
+.check[data-state="fail"] > .sign {
+  color: var(--red);
+}
+
+.check b {
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.check small {
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+}
+
+.checkText {
+  grid-column: 2 / -1;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.note {
+  margin: 0;
+  padding: 8px 12px 8px;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.notYetHead {
+  border-top: 1px solid var(--ln);
+}
+
+.notYet {
+  padding: 7px 12px 8px;
+  border-top: 1px solid var(--ln2);
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.notYet b {
+  display: block;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.link,
+.path {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 11px/16px var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  cursor: default;
+}
+
+.link:hover,
+.path:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The centre: the picture, the bar, the two targets, the dock */
+
+.view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--s1);
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 200px;
+  overflow: hidden;
+  background: var(--s0);
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--s0);
+}
+
+.stageEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0 40px;
+  color: var(--ink3);
+  text-align: center;
+}
+
+.tagTop {
+  top: 12px;
+  left: 12px;
+}
+
+.tagSecond {
+  top: 40px;
+  left: 12px;
+  color: var(--ink3);
+}
+
+.tagBottomLeft {
+  bottom: 10px;
+  left: 12px;
+}
+
+.tagBottomRight {
+  right: 10px;
+  bottom: 10px;
+}
+
+.tagTop b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.tagQuiet {
+  color: var(--ink3);
+}
+
+.stageTools {
+  top: 10px;
+  right: 10px;
+}
+
+/* The one bar under the picture: how the export went, and what to do next. */
+.result {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 36px;
+  padding: 0 10px;
+  border-top: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+  background: var(--s2);
+  white-space: nowrap;
+}
+
+.status {
+  min-width: 0;
+  margin-left: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.state,
+.done {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin-left: 2px;
+  color: var(--ink2);
+}
+
+.state > .sign {
+  color: var(--red);
+}
+
+.done > .sign {
+  color: var(--grn);
+}
+
+.outcome {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.path {
+  min-width: 0;
+  margin-left: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.took {
+  flex: none;
+  margin-left: 10px;
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+}
+
+.engineSaid {
+  flex: none;
+  margin: 0;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--ln);
+  color: var(--ink3);
+  font-size: 11.5px;
+  user-select: text;
+}
+
+.targets {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  outline: none;
+  cursor: default;
+}
+
+.card + .card {
+  border-left: 1px solid var(--ln);
+}
+
+.cardHead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  height: 30px;
+  padding: 0 12px 0 10px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--s2);
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+.card[aria-pressed="true"] .cardHead {
+  background: var(--s4);
+  color: var(--ink);
+}
+
+.cardHead b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cardWhat {
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+}
+
+.cardSize {
+  margin-left: auto;
+  color: var(--ink);
+  font: 500 11.5px/16px var(--mn);
+}
+
+.cardText,
+.cardEmpty {
+  margin: 0;
+  padding: 7px 12px 5px;
+  color: var(--ink2);
+}
+
+.cardEmpty {
+  color: var(--ink3);
+}
+
+.files {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  gap: 0 10px;
+  align-items: center;
+  height: 20px;
+  padding: 0 12px;
+  color: var(--ink2);
+  font: 400 11px/16px var(--mn);
+  white-space: nowrap;
+}
+
+.desktopFiles .row {
+  grid-template-columns: 150px minmax(0, 1fr) 56px;
+}
+
+.webFiles .row {
+  grid-template-columns: 76px minmax(0, 1fr) 56px 56px;
+}
+
+.row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row span:nth-child(2) {
+  color: var(--ink3);
+  font: 400 11.5px/16px var(--ui);
+}
+
+.row span:nth-child(n + 3) {
+  text-align: right;
+}
+
+.webFiles .row:not(.sum) span:nth-child(3) {
+  color: var(--ink3);
+}
+
+.rowHead {
+  height: 16px;
+  font-size: 10.5px;
+}
+
+.rowHead span:nth-child(n + 3),
+.webFiles .row.rowHead span:nth-child(3) {
+  color: var(--ink4);
+}
+
+.webFiles .sum span:nth-child(3) {
+  color: var(--ink2);
+}
+
+.sum {
+  height: 22px;
+  border-top: 1px solid var(--ln2);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  flex: none;
+  height: 28px;
+  margin-top: auto;
+  padding: 0 12px 0 10px;
+  border-top: 1px solid var(--ln2);
+  color: var(--ink2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.cardFoot > .mono {
+  color: var(--ink3);
+}
+
+.cardFoot > .sign,
+.cardFoot > svg {
+  color: var(--grn);
+}
+
+.cardFoot[data-old] > .sign,
+.cardFoot[data-old] > span:first-of-type {
+  color: var(--amb);
+}
+
+/* The right column's top: the picked target as an inspector */
+
+.inspector {
+  height: 100%;
+  overflow: auto;
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+}
+
+/* The inspector's head, as the frame's: the target's mark, its name over where its export and
+   its settings are, and the more button at the right. */
+.inspectorHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--ln);
+  color: var(--ink2);
+}
+
+/* The head's well, the kit's 28 px one a thing's head has, with the exported page's picture
+   (as the game first draws it) or the target's mark centred in it. */
+.headWell {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid var(--ln2);
+  border-radius: 5px;
+  background: var(--s0);
+  color: var(--ink3);
+}
+
+.headPicture {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.inspectorName {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inspectorHead b {
+  color: var(--ink);
+  font: 600 13px/16px var(--ui);
+}
+
+.inspectorAt {
+  color: var(--ink3);
+  font: 400 11px/14px var(--ui);
+}
+
+/* The kit's parts, as a thing's inspector has them: a head of 22 (4 under the pane's head),
+   then its rows, 8 under the last. */
+.inspectorHead + .section {
+  margin-top: 4px;
+}
+
+.sectionBody {
+  padding-bottom: 8px;
+}
+
+/* One section of the target's inspector: its head and its rows. */
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionHead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  width: 100%;
+  height: 22px;
+  padding: 0 8px 0 10px;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+/* The kit's fold mark: 12, a 1.6 stroke. */
+.sectionHead > svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 1.6;
+}
+
+.sectionHead b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sectionValue {
+  overflow: hidden;
+  padding-left: 10px;
+  color: var(--ink3);
+  font: 400 11px/14px var(--ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A row: its name in 76, its value, and the 34 the kit keeps for Why?. */
+.field {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 34px;
+  align-items: center;
+  height: 26px;
+  padding: 0 6px 0 28px;
+}
+
+.fieldName {
+  color: var(--ink3);
+}
+
+.fieldValue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  color: var(--ink2);
+  font: 400 11px/16px var(--mn);
+  letter-spacing: -0.01em;
+}
+
+.fieldValue input[type="checkbox"] {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.fieldValue > span:not([class]) {
+  color: var(--ink3);
+  font: 400 12px/16px var(--ui);
+  letter-spacing: 0;
+}
+
+.fieldValue {
+  white-space: nowrap;
+}
+
+/* Said in words, not counted: quiet, on one line, over the Why? column too. */
+.fieldWords {
+  grid-column: 2 / -1;
+  color: var(--ink3);
+  font: 400 12px/16px var(--ui);
+  letter-spacing: 0;
+}
+
+.fieldQuiet {
+  color: var(--ink3);
+  font: 400 12px/16px var(--ui);
+}
+
+.fieldWarn {
+  color: var(--amb);
+  font: 400 12px/16px var(--ui);
+}
+
+/* The page's settings: the inspector's own fields, 24 high, values in mono. */
+.pageInput {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  color: var(--ink);
+  font: 500 11.5px/16px var(--mn);
+  letter-spacing: 0;
+}
+
+.pageInput:focus {
+  outline: none;
+  border-color: var(--ink3);
+}
+
+.pageInput::placeholder {
+  color: var(--ink4);
+}
+
+/* A box holding a prefix and a borderless input: the colour's "# 0a0e18". */
+.pageBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  cursor: text;
+}
+
+.pageBox:focus-within {
+  border-color: var(--ink3);
+}
+
+.pageBare {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+}
+
+.pageBare::placeholder {
+  color: var(--ink4);
+}
+
+/* The kit's select: the field's box with its value and the kit's chevron at the right. */
+.pageSelect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 0 8px;
+  border-color: var(--ln);
+  background: var(--s3);
+  font: 400 12px/16px var(--ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.pageSelect > svg {
+  flex: none;
+}
+
+.pageSelectValue {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.idField {
+  flex: none;
+  text-align: left;
+  cursor: text;
+}
+
+.pageMono {
+  font: 500 11.5px/16px var(--mn);
+}
+
+.pageColour {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+
+.pageSwatch {
+  flex: none;
+  width: 22px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid var(--ln3);
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.pageSwatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.pageSwatch::-webkit-color-swatch {
+  border: 0;
+}
+
+/* The frame's size: two boxes, "W 960" and "H 540", side by side. */
+/* A value the engine names in a field's box, mono, not set here: the program's name. */
+.nameValue {
+  flex: none;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  color: var(--ink);
+  font: 500 11.5px/20px var(--mn);
+  letter-spacing: 0;
+}
+
+.sizeField {
+  display: flex;
+  flex: 1;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+
+.sizeBox {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The quiet word after a display value (ExportDisplay.tsx): cut short where the column ends, whole in its title. */
+.sizeNote {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pageHash {
+  color: var(--ink3);
+  font: 400 11.5px/16px var(--mn);
+}
+
+.costs {
+  padding: 0 0 8px;
+}
+
+.cost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 58px;
+  column-gap: 10px;
+  align-items: center;
+  height: 20px;
+  padding: 0 10px 0 28px;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+.cost > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cost > span:last-child {
+  color: var(--ink);
+  text-align: right;
+}
+
+.costBar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--s4);
+}
+
+.costBar > span {
+  display: block;
+  height: 100%;
+  background: var(--ink3);
+}
+
+.costNote {
+  margin: 4px 0 0;
+  padding: 0 12px 0 28px;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.costs .costNote {
+  padding: 0 10px 0 28px;
+}

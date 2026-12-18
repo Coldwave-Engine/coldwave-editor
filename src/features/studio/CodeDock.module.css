@@ -1,0 +1,42 @@
+/* The Code layout's dock under the editor (CodeDock.tsx; code frames 1 and 2). */
+.dock {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* The dock's words are 12, as the Game layout's ("Output" 37 wide in code frame 2). */
+  font-size: 12px;
+}
+
+/* The open panel, under the line: 170 high, the line's 29 on top of it. */
+.panel {
+  position: relative;
+  height: 170px;
+  overflow: auto;
+  border-top: 1px solid var(--ln);
+  background: var(--s1);
+}
+
+/* At the right, in mono, the cursor's place and then the engine's line, one sentence. */
+.place {
+  flex: none;
+  white-space: pre;
+  font: 400 11px/16px var(--mn);
+  color: var(--ink3);
+}
+.place::after {
+  content: " · ";
+}
+.dock [data-testid="studio-engine-line"] {
+  font: 400 11px/16px var(--mn);
+}
+.place + [data-testid="studio-engine-line"],
+.place + [data-testid="studio-stop-line"] {
+  margin-left: calc(-1 * var(--space-4));
+}
+
+/* Fusion's code needs the room of a listing: the panel takes more of the editor's height. */
+.dock[data-open="fusion"] .panel {
+  height: min(460px, 54vh);
+  overflow: hidden;
+}

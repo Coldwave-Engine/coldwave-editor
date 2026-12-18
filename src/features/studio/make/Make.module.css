@@ -1,0 +1,606 @@
+/* Assets › Make at rest (Gen frame 7): what a game needs at the left, the ask in the middle, the
+   connections that make it at the right, with their price lines. */
+.make {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 168px minmax(0, 1fr) 280px;
+  min-height: 0;
+}
+
+.kinds,
+.ask {
+  border-right: 1px solid var(--ln2);
+}
+
+.kinds {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.small {
+  margin: 0;
+  padding: 8px 12px 4px;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.kind {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: var(--space-1-5);
+  align-items: center;
+  height: 22px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 12px/22px var(--ui);
+  text-align: left;
+}
+
+/* A kind's name stays on its line: a long one ("Poses and styles") is cut, whole in its title. */
+.kind > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kind[aria-selected="true"] {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.kind:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}
+
+.n {
+  color: var(--ink3);
+  font: 400 10.5px/22px var(--mn);
+}
+
+.ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 10px 14px;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: var(--space-2);
+  color: var(--ink2);
+  font-size: 12px;
+}
+
+.kv > span:first-child,
+.kv > [data-quiet] {
+  color: var(--ink3);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.words {
+  resize: none;
+  padding: 6px 8px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s1);
+  color: var(--ink);
+  font: 400 12px/18px var(--ui);
+}
+
+.by {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: 10px;
+  overflow-y: auto;
+}
+
+.note {
+  margin: 0;
+  padding: 4px 12px;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.maker {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0 8px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.maker[data-chosen] {
+  background: var(--s3);
+}
+
+.makerName {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.makerName > b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.makerName > small {
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.price {
+  color: var(--ink2);
+  font: 400 11px/16px var(--mn);
+}
+
+.tries {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 14px 0;
+  color: var(--ink3);
+  font-size: 12px;
+}
+
+.tries > input {
+  width: 44px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s1);
+  color: var(--ink);
+  font: 400 12px/20px var(--mn);
+}
+
+.go {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 14px 0;
+}
+
+.go > button {
+  flex: none;
+  height: 24px;
+  white-space: nowrap;
+  padding: 0 10px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s1);
+  color: var(--ink4);
+  font: 400 12px/22px var(--ui);
+}
+
+.go > .small {
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+
+.row select,
+.line,
+.num {
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s1);
+  color: var(--ink);
+  font: 400 12px/20px var(--ui);
+}
+
+.num {
+  width: 52px;
+  font-family: var(--mn);
+}
+
+.row > [data-quiet] {
+  color: var(--ink3);
+}
+
+.swatches {
+  display: flex;
+  gap: 1px;
+}
+
+.swatches > i {
+  width: 9px;
+  height: 14px;
+}
+
+.go > button:not(:disabled) {
+  background: var(--ink);
+  color: var(--s0);
+}
+
+/* The tries, side by side (Gen frame 8): a card each, in place of the ask and the makers. */
+.made {
+  display: flex;
+  grid-column: 2 / -1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 12px;
+}
+
+.madeHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 8px;
+}
+
+.madeHead > button {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s1);
+  color: var(--ink);
+  font: 400 12px/22px var(--ui);
+}
+
+.madeHead > button[data-primary]:not(:disabled) {
+  background: var(--ink);
+  color: var(--s0);
+}
+
+.madeHead > button:disabled {
+  color: var(--ink4);
+}
+
+.keptSaid {
+  color: var(--ink2);
+  font-size: 12px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  padding: 8px 10px;
+  border: 1px solid var(--ln2);
+  border-radius: 6px;
+  color: var(--ink2);
+  font-size: 12px;
+}
+
+.card[aria-selected="true"] {
+  border-color: var(--ink);
+}
+
+.card:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.cardHead > b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.strip {
+  display: flex;
+  gap: var(--space-0-5);
+  min-height: 24px;
+}
+
+.strip > canvas {
+  width: 28px;
+  height: auto;
+  image-rendering: pixelated;
+  background: var(--s2);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The tries fill the picture area, clear of the top band (16px rulers, tools at 26px
+   through 60px) and the 16px side ruler, just as the stage reserves room for its tools. */
+.seen {
+  position: absolute;
+  inset: 68px 0 0 16px;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--space-0-5);
+  background: var(--ln2);
+  z-index: 5;
+}
+
+.seenOne {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--s0);
+  cursor: pointer;
+}
+
+.seenOne > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.seenTag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 6px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  color: var(--ink2);
+  font-size: 11px;
+}
+
+.seenLive {
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+.seenOne[aria-selected="true"] .seenTag {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--s0);
+}
+
+.seenOne:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: -2px;
+}
+
+/* The picture shown with the ask, small, beside its name. */
+.likeThumb {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s1);
+}
+
+/* The way to a place in words, pressed: Settings › Connections. */
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* G9: the chain occupies the picture area, clear of rulers and tools. */
+.chainStage {
+  position: absolute;
+  inset: 68px 0 0 16px;
+  z-index: 5;
+  overflow: auto;
+  background: var(--s0);
+  color: var(--ink2);
+  font: 400 12px/17px var(--ui);
+}
+
+.chainTag {
+  position: static;
+  height: auto;
+  min-height: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: var(--space-1);
+  min-width: min-content;
+  padding: 10px 12px;
+}
+
+.stepCard {
+  display: grid;
+  flex: 0 0 148px;
+  gap: var(--space-0-5);
+  width: 148px;
+  padding: 7px;
+  border: 1px solid var(--ln2);
+  border-radius: 6px;
+  background: var(--s1);
+  color: var(--ink2);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.stepCard:hover {
+  border-color: var(--ln3);
+}
+.stepCard[aria-selected="true"] {
+  border-color: var(--ink);
+}
+.stepCard:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
+}
+.stepCard b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.stepPicture {
+  height: 100px;
+  margin-bottom: 4px;
+  border-radius: 3px;
+  background: var(--s0);
+}
+.stepImage {
+  display: block;
+  width: 132px;
+  height: 100px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.stepKept {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 11px;
+}
+.stepKept svg {
+  color: var(--grn);
+}
+
+.make[data-step] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.stepDetail {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: auto;
+}
+.stepHead,
+.replayControls,
+.chainHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  min-width: 0;
+  color: var(--ink3);
+  font: 400 12px/17px var(--ui);
+  overflow-wrap: anywhere;
+}
+.stepHead {
+  min-height: 34px;
+  padding: 4px 10px 4px 14px;
+}
+.stepHead b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.replayControls {
+  margin-left: auto;
+}
+.replayControls button,
+.chainHead button {
+  height: auto;
+  min-height: 22px;
+  padding: 2px 8px;
+  white-space: normal;
+}
+.chainHead {
+  flex: 1;
+  justify-content: flex-end;
+}
+.chainHead > span {
+  flex: 1;
+}
+.stepBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+}
+.stepBody .ask {
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.inputStep {
+  color: var(--ink3);
+}
+.stepNote {
+  min-width: 0;
+  padding: 2px 0 6px;
+  border-left: 1px solid var(--ln2);
+}
+.noteLine {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  padding-right: 4px;
+  font: 400 11.5px/17px var(--mn);
+}
+.noteLine > span {
+  padding-right: 7px;
+  text-align: right;
+  color: var(--ink4);
+}
+.noteLine code {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink2);
+}
+.noteLine [data-string] {
+  color: var(--syn-string);
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+/* A kept chain replaces the game's picture and its camera badge. */
+.chainStage ~ [data-testid="studio-picture-tag"] {
+  visibility: hidden;
+}
+
+.assetsHead {
+  height: auto;
+  min-height: 32px;
+  flex-wrap: wrap;
+}

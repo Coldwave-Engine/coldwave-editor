@@ -1,0 +1,331 @@
+{
+  "engine": "0.0.1 r251 (commit 3c5ba2ca1c1d, source 84a289f9d32a7832)",
+  "made": "world.components over standard streams, no port or pictures; 3D box with Opacity, Tint, Emission and Emitter. Types adapted to the editor bindings.",
+  "components": [
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "about": null,
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "file",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "about": null,
+          "default": {
+            "kind": "int",
+            "value": 16777215
+          },
+          "name": "tint",
+          "range": null,
+          "role": "color",
+          "ty": "i32"
+        },
+        {
+          "about": null,
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "material",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        },
+        {
+          "about": null,
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "p0",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": null,
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "p1",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": null,
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "p2",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": null,
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "p3",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": null,
+          "default": {
+            "kind": "number",
+            "value": -1.0
+          },
+          "name": "roughness",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": null,
+          "default": {
+            "kind": "number",
+            "value": -1.0
+          },
+          "name": "metallic",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": null,
+          "default": {
+            "kind": "text",
+            "value": ""
+          },
+          "name": "blend",
+          "range": null,
+          "role": null,
+          "ty": "str"
+        }
+      ],
+      "name": "Mesh"
+    },
+    {
+      "about": null,
+      "declared": null,
+      "fields": [
+        {
+          "about": null,
+          "default": {
+            "kind": "int",
+            "value": 16777215
+          },
+          "name": "color",
+          "range": null,
+          "role": "color",
+          "ty": "i32"
+        },
+        {
+          "about": null,
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "strength",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Emission"
+    },
+    {
+      "about": "Makes what the entity, and everything under it (`Parent`), draws see-through, or hides it: a parent at 0.5 over a child at 0.5 is 0.25",
+      "declared": null,
+      "fields": [
+        {
+          "about": "How much of what the entity draws covers what is behind: 1 all of it, 0.5 half. Not above 0 hides the entity: nothing is drawn for it. Above 1 is 1",
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "alpha",
+          "range": {
+            "max": 1.0,
+            "min": 0.0,
+            "step": null
+          },
+          "role": null,
+          "ty": "f32"
+        }
+      ],
+      "name": "Opacity"
+    },
+    {
+      "about": "Multiplies the colours of what the entity and everything under it draws, 2D or a 3D `Mesh`: one write flashes a whole rig",
+      "declared": null,
+      "fields": [
+        {
+          "about": "The colour multiplied by; white changes nothing",
+          "default": {
+            "kind": "int",
+            "value": 16777215
+          },
+          "name": "color",
+          "range": null,
+          "role": "color",
+          "ty": "i32"
+        }
+      ],
+      "name": "Tint"
+    },
+    {
+      "about": "Says how a thing's specks look: a script's `emit(thing, n)` lets n of them go from where the thing is, within `spread` of its up. The specks are not things of the world: each is worked out from its burst's `seed`, its number and its age, so a moment put back or played anywhere draws the same ones, and drawing them changes nothing. In 2D a speck is a square in the batch on `layer`, added by `add`; in 3D the engine's `speck`, a square that faces the camera, drawn unlit after the meshes, its light added to what is behind it, hidden by what stands in front and casting no shadow (every 3D game has it). At most 4096 alive at once (`E0560`)",
+      "declared": null,
+      "fields": [
+        {
+          "about": "Engine-written total specks emitted, used to number them. Game state, in the checksum",
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "fired",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "about": "Picks speck directions and speeds: equal seeds emit equal patterns",
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "seed",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        },
+        {
+          "about": "Seconds a speck lives",
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "life",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": "Initial speck speed, units a second: between half and all of this value",
+          "default": {
+            "kind": "number",
+            "value": 3.0
+          },
+          "name": "speed",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": "Maximum degrees from the thing's up at emission: either side in 2D, all around in 3D. 180: every way",
+          "default": {
+            "kind": "number",
+            "value": 30.0
+          },
+          "name": "spread",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": "Units a second squared a speck falls by along y: below 0 falls",
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "gravity",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": "Initial speck width and height, in units",
+          "default": {
+            "kind": "number",
+            "value": 0.2
+          },
+          "name": "size",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": "Its size at the end of its life, grown or shrunk evenly to it",
+          "default": {
+            "kind": "number",
+            "value": 0.0
+          },
+          "name": "size_end",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": "2D light addition versus covering, 0 to 1; 3D specks always add",
+          "default": {
+            "kind": "number",
+            "value": 1.0
+          },
+          "name": "add",
+          "range": null,
+          "role": null,
+          "ty": "f32"
+        },
+        {
+          "about": "Its colour as it leaves",
+          "default": {
+            "kind": "int",
+            "value": 16765056
+          },
+          "name": "color",
+          "range": null,
+          "role": "color",
+          "ty": "i32"
+        },
+        {
+          "about": "Final colour: black fades an added speck out",
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "color_end",
+          "range": null,
+          "role": "color",
+          "ty": "i32"
+        },
+        {
+          "about": "2D speck draw layer",
+          "default": {
+            "kind": "int",
+            "value": 0
+          },
+          "name": "layer",
+          "range": null,
+          "role": null,
+          "ty": "i32"
+        }
+      ],
+      "name": "Emitter"
+    }
+  ]
+}

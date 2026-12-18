@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coldwave brand preview</title>
+    <style>
+      /* The Coldwave logo kit's colours (USAGE.md): cold only. */
+      :root {
+        color-scheme: dark;
+        --ice: #d3e5ee;
+        --ink: #0a0e13;
+        --night: #06080c;
+        --tile: #0b1118;
+        --slate: #18232f;
+        --steel: #6f879a;
+        --mist: #93a9b9;
+        --paper: #eef2f4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--night);
+        color: var(--ice);
+        font:
+          14px/1.5 system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 40px 16px;
+      }
+      h1,
+      h2 {
+        margin: 0 0 16px;
+        font:
+          500 11px/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--steel);
+      }
+      section {
+        margin-bottom: 32px;
+        padding: 24px;
+        border: 1px solid var(--slate);
+        border-radius: 8px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 24px;
+      }
+      .size {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        color: var(--mist);
+        font:
+          11px ui-monospace,
+          monospace;
+      }
+      .light {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .wordmark {
+        height: 48px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Coldwave · the editor's brand assets</h1>
+      <section aria-label="App icons by size">
+        <h2>App icon (make_icons.py): small cut to 58 px, mid cut to 206 px, full cut from 207 px</h2>
+        <div class="row">
+          <div class="size"><img src="icons/32x32.png" width="16" height="16" alt="" />16</div>
+          <div class="size"><img src="icons/32x32.png" width="32" height="32" alt="" />32</div>
+          <div class="size"><img src="icons/128x128.png" width="64" height="64" alt="" />64</div>
+          <div class="size"><img src="icons/128x128.png" width="128" height="128" alt="" />128</div>
+          <div class="size"><img src="icons/icon.png" width="256" height="256" alt="" />256 (icon.png, 512)</div>
+        </div>
+      </section>
+      <section aria-label="Vector marks">
+        <h2>Vector marks: coldwave-small.svg, coldwave-mark.svg; the app icon sources</h2>
+        <div class="row">
+          <div class="size"><img src="coldwave-small.svg" width="40" height="40" alt="" />small, 40</div>
+          <div class="size"><img src="coldwave-mark.svg" width="64" height="64" alt="" />mid, 64</div>
+          <div class="size"><img src="app-icon/plate.svg" width="160" height="160" alt="" />plate, 160</div>
+          <div class="size"><img src="app-icon/macos-grid.svg" width="160" height="160" alt="" />macOS grid, 160</div>
+        </div>
+      </section>
+      <section aria-label="Wordmark on dark">
+        <h2>Wordmark on dark</h2>
+        <img class="wordmark" src="coldwave-wordmark-dark.svg" alt="Coldwave" />
+      </section>
+      <section class="light" aria-label="Wordmark on light">
+        <h2>Wordmark on light</h2>
+        <img class="wordmark" src="coldwave-wordmark.svg" alt="Coldwave" />
+      </section>
+    </main>
+  </body>
+</html>

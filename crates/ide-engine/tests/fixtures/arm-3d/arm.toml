@@ -1,0 +1,35 @@
+[eye]
+Transform = { x = 4.5, y = 2.6, z = 6, turn = { x = -18, y = 38, z = 0 } }
+Camera = { fov = 60 }
+
+[sun]
+Transform = { x = 0, y = 10, z = 0, turn = { x = -60, y = 30, z = 0 } }
+Light = { kind = "sun", energy = 2 }
+
+[ground]
+Transform = { x = 0, y = -0.5, z = 0, sx = 60, sy = 1, sz = 60 }
+Mesh = { file = "box.glb", tint = 0x3a3f4b }
+
+[arm]
+Transform = { x = 1, y = 1.5, z = -1, turn = { x = 0, y = 40, z = 25 }, sx = 2, sy = 2, sz = 2 }
+Mesh = { file = "box.glb", tint = 0xd9b98a }
+
+[hand]
+Parent = { of = "arm" }
+Transform = { x = 0.8, y = 0.5, z = 0.25, turn = { x = 10, y = 0, z = 30 }, sx = 0.4, sy = 0.4, sz = 0.4 }
+Mesh = { file = "box.glb", tint = 0x7fd6a4 }
+
+[tip]
+Parent = { of = "hand" }
+Transform = { x = 0, y = 1.5, z = 0, sx = 0.5, sy = 0.5, sz = 0.5 }
+Mesh = { file = "box.glb", tint = 0x8fb7ff }
+
+[plank]
+Transform = { x = -2, y = 1, z = 0, turn = { x = 0, y = 30, z = 20 }, sx = 3, sy = 0.5, sz = 1 }
+Mesh = { file = "box.glb", tint = 0xc9a6d6 }
+
+[knob]
+Parent = { of = "plank" }
+Transform = { x = 0.25, y = 1, z = 0, turn = { x = 0, y = 45, z = 0 }, sx = 0.2, sy = 1, sz = 0.5 }
+Mesh = { file = "box.glb", tint = 0xf2364b }
+Collider = { shape = "box", w = 0.6, h = 0.5, d = 0.5, sensor = true }

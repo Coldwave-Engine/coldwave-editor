@@ -1,0 +1,36 @@
+/* The Profiler's passes, as the depth frame's sixth draws them. */
+
+.title {
+  margin: 0 0 3px 6px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.row,
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px 52px;
+  align-items: center;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font: 400 11px/16px var(--mn);
+  color: var(--ink2);
+}
+
+.head {
+  height: 18px;
+  font: 400 11px/16px var(--ui);
+  color: var(--ink3);
+}
+
+.row > span:not(:first-child),
+.head > span:not(:first-child) {
+  text-align: right;
+}

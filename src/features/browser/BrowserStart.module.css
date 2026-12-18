@@ -1,0 +1,73 @@
+.workspace {
+  height: 100%;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--fg);
+  font: var(--fs-ui) var(--font-ui);
+}
+.workspace > form,
+.workspace > p,
+.workspace > section {
+  width: min(100%, 760px);
+  flex-shrink: 0;
+}
+.address {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+.address input {
+  flex: 1;
+  min-width: 0;
+}
+.guidance {
+  margin: 0;
+  font-size: var(--fs-tiny);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+.tools {
+  container: browser-tools / inline-size;
+  width: 100%;
+  text-align: left;
+}
+.tools h3 {
+  margin: 0 0 6px;
+  color: var(--fg-muted);
+  font-size: var(--fs-tiny);
+  font-weight: 500;
+}
+.grid {
+  display: grid;
+  max-width: 36em;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3px var(--space-2);
+}
+.grid button {
+  min-width: 0;
+  height: auto;
+  min-height: 30px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.launchError {
+  margin: 8px 0 0;
+  font-size: var(--fs-tiny);
+  line-height: 1.5;
+  color: var(--danger);
+}
+
+@container browser-tools (max-width: 359px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

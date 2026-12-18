@@ -1,0 +1,387 @@
+{
+  "engine": "frost 0.0.1 r251 (commit 3c5ba2ca1c1d, source 84a289f9d32a7832)",
+  "made": "scripts/record_surface_r251.py: car-3d with the scene below and no-op drive.luau; FROST_CACHE=off frost serve game.toml over standard streams, no port or join-file. No stepping. No pictures drawn.",
+  "scene": "[eye]\nTransform = { x = 0, y = 0, z = 0 }\nCamera = { fov = 60 }\n\n[sun]\nTransform = { x = 0, y = 10, z = 0, turn = { x = -60, y = 30, z = 0 } }\nLight = { kind = \"sun\", energy = 2 }\n\n[sky]\nSky = { time = 12, haze = 2, haze_far = 12 }\n\n[lamp]\nTransform = { x = 0, y = 0, z = -2 }\nLight = { kind = \"point\", energy = 4, range = 10 }\n\n[wall]\nTransform = { x = 0, y = 0, z = -8, sx = 20, sy = 20, sz = 1 }\nMesh = { file = \"box.glb\", tint = 0x8f939d }\n\n[body]\nTransform = { x = 0, y = 0, z = -2 }\nCollider = { shape = \"box\", w = 1, h = 1, d = 1 }\nBody = { kind = \"static\" }\n\n[veil]\nTransform = { x = 0, y = 0, z = -4, sx = 2, sy = 2, sz = 0.1 }\nMesh = { file = \"box.glb\", tint = 0xd9b98a }\n",
+  "asked": {
+    "x": 480,
+    "y": 270
+  },
+  "entities": {
+    "entities": [
+      {
+        "file": "road.toml",
+        "id": "e0.0",
+        "line": 20,
+        "name": "body",
+        "parent": null,
+        "placed": null
+      },
+      {
+        "file": "road.toml",
+        "id": "e1.0",
+        "line": 1,
+        "name": "eye",
+        "parent": null,
+        "placed": null
+      },
+      {
+        "file": "road.toml",
+        "id": "e2.0",
+        "line": 12,
+        "name": "lamp",
+        "parent": null,
+        "placed": null
+      },
+      {
+        "file": "road.toml",
+        "id": "e3.0",
+        "line": 9,
+        "name": "sky",
+        "parent": null,
+        "placed": null
+      },
+      {
+        "file": "road.toml",
+        "id": "e4.0",
+        "line": 5,
+        "name": "sun",
+        "parent": null,
+        "placed": null
+      },
+      {
+        "file": "road.toml",
+        "id": "e5.0",
+        "line": 25,
+        "name": "veil",
+        "parent": null,
+        "placed": null
+      },
+      {
+        "file": "road.toml",
+        "id": "e6.0",
+        "line": 16,
+        "name": "wall",
+        "parent": null,
+        "placed": null
+      }
+    ]
+  },
+  "cooked": {
+    "bones": [],
+    "clips": [],
+    "frames": null,
+    "importer": "model",
+    "key": null,
+    "parts": [
+      {
+        "left_out": 0,
+        "material": "material 0",
+        "mesh": "mesh 0",
+        "paint": {
+          "alpha_cutoff": 0.5,
+          "alpha_mode": "opaque",
+          "base_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "base_color_texture": null,
+          "double_sided": false,
+          "emissive": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissive_texture": null,
+          "metallic": 0.0,
+          "metallic_roughness_texture": null,
+          "normal_scale": 1.0,
+          "normal_texture": null,
+          "occlusion_strength": 1.0,
+          "occlusion_texture": null,
+          "roughness": 0.800000011920929,
+          "uv": {
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "part": 0,
+        "triangles": 12,
+        "vertices": 24
+      }
+    ],
+    "path": "box.glb",
+    "picture": null,
+    "problem": null
+  },
+  "at": {
+    "drawn": {
+      "color": [
+        248,
+        251,
+        232
+      ],
+      "distance": 3.95,
+      "entity": "e5.0",
+      "light": [
+        {
+          "kind": "sky",
+          "name": "sky",
+          "share": 0.058,
+          "why": "the sky's light, everywhere"
+        },
+        {
+          "kind": "sun",
+          "name": "sky",
+          "share": 0.0,
+          "why": "the sky's sun: faces away from the sun"
+        },
+        {
+          "kind": "sun",
+          "name": "sun",
+          "share": 0.0,
+          "why": "a Sky's sun shines in its place"
+        },
+        {
+          "kind": "point",
+          "name": "lamp",
+          "share": 0.843,
+          "why": "1.95 away, 0.648 of its light left there"
+        },
+        {
+          "kind": "haze",
+          "name": "sky",
+          "share": 0.099,
+          "why": "3.95 away: 0.099 of the way into the horizon (the haze is from 2 to 12)"
+        }
+      ],
+      "masked": false,
+      "material": "material 0",
+      "mesh": "mesh 0",
+      "name": "veil",
+      "part": 0,
+      "point": [
+        0.004,
+        -0.004,
+        -3.95
+      ],
+      "primitive": 0,
+      "triangle": 10,
+      "unread": []
+    },
+    "hits": [
+      {
+        "added": false,
+        "alpha": 255,
+        "box": {
+          "h": 311.769,
+          "w": 311.769,
+          "x": 324.115,
+          "y": 114.115
+        },
+        "coverage": 255,
+        "distance": 1.5,
+        "entity": "e0.0",
+        "fills": 0.187,
+        "kind": "Collider",
+        "layer": 0,
+        "material": null,
+        "name": "body",
+        "node": false,
+        "part": null,
+        "pass": null,
+        "point": [
+          0.002,
+          -0.002,
+          -1.5
+        ],
+        "projected": true,
+        "tile": null,
+        "turned": null
+      },
+      {
+        "added": false,
+        "alpha": 255,
+        "box": {
+          "h": 236.787,
+          "w": 236.787,
+          "x": 361.607,
+          "y": 151.607
+        },
+        "coverage": 255,
+        "distance": 3.95,
+        "entity": "e5.0",
+        "fills": 0.108,
+        "kind": "Mesh",
+        "layer": 0,
+        "material": null,
+        "name": "veil",
+        "node": false,
+        "part": {
+          "distance": 3.95,
+          "index": 0,
+          "material": "material 0",
+          "mesh": "mesh 0",
+          "point": [
+            0.004,
+            -0.004,
+            -3.95
+          ],
+          "primitive": 0
+        },
+        "pass": "meshes",
+        "point": [
+          0.004,
+          -0.004,
+          -3.95
+        ],
+        "projected": true,
+        "tile": null,
+        "turned": null
+      },
+      {
+        "added": false,
+        "alpha": 255,
+        "box": {
+          "h": 1247.077,
+          "w": 1247.077,
+          "x": -143.538,
+          "y": -353.538
+        },
+        "coverage": 255,
+        "distance": 7.5,
+        "entity": "e6.0",
+        "fills": 1.0,
+        "kind": "Mesh",
+        "layer": 0,
+        "material": null,
+        "name": "wall",
+        "node": false,
+        "part": {
+          "distance": 7.5,
+          "index": 0,
+          "material": "material 0",
+          "mesh": "mesh 0",
+          "point": [
+            0.008,
+            -0.008,
+            -7.5
+          ],
+          "primitive": 0
+        },
+        "pass": "meshes",
+        "point": [
+          0.008,
+          -0.008,
+          -7.5
+        ],
+        "projected": true,
+        "tile": null,
+        "turned": null
+      }
+    ],
+    "step": 0,
+    "x": 480,
+    "y": 270
+  },
+  "passes": {
+    "culled": [],
+    "declared": false,
+    "passes": [
+      {
+        "bars": false,
+        "clears": true,
+        "cpu_ms": null,
+        "depth": null,
+        "draw_calls": null,
+        "draws": "sky",
+        "into": "frame",
+        "name": "sky",
+        "pipeline": 0,
+        "read": []
+      },
+      {
+        "bars": false,
+        "clears": false,
+        "cpu_ms": null,
+        "depth": 0,
+        "draw_calls": null,
+        "draws": "meshes",
+        "into": "frame",
+        "name": "meshes",
+        "pipeline": 4,
+        "read": []
+      },
+      {
+        "bars": true,
+        "clears": false,
+        "cpu_ms": null,
+        "depth": null,
+        "draw_calls": null,
+        "draws": "layers",
+        "from": null,
+        "into": "frame",
+        "name": "layers",
+        "pipeline": 5,
+        "read": [],
+        "to": null
+      }
+    ],
+    "pipelines": [
+      {
+        "draws": "sky",
+        "format": "rgba8"
+      },
+      {
+        "depth": true,
+        "draws": "meshes",
+        "format": "rgba8",
+        "material": null
+      },
+      {
+        "depth": true,
+        "draws": "meshes",
+        "format": "rgba8",
+        "material": null
+      },
+      {
+        "depth": true,
+        "draws": "specks",
+        "format": "rgba8"
+      },
+      {
+        "depth": true,
+        "draws": "meshes",
+        "format": "rgba8",
+        "material": null
+      },
+      {
+        "draws": "quads",
+        "format": "rgba8"
+      },
+      {
+        "draws": "shapes",
+        "format": "rgba8"
+      }
+    ],
+    "step": 0,
+    "targets": [
+      {
+        "format": "depth",
+        "name": "depth",
+        "shares": [],
+        "size": "frame",
+        "texture": 0
+      }
+    ],
+    "textures": 1
+  }
+}

@@ -1,0 +1,335 @@
+/*
+ * The Profiler's own parts (frame.css, .vx-dkr, .vx-ws, .vx-dks, the icicle): the worst steps
+ * in their column, each script's share, and the icicle of a step's spans.
+ */
+
+/* The worst steps, a small table: its heads over the columns, the numbers to the right, a row
+   pressed anywhere goes to its step. Rows of 20, 1 apart, as the frame's buttons. */
+.worst {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 1px;
+  table-layout: fixed;
+  font-family: var(--mn);
+  font-size: var(--fs-tiny);
+  font-variant-numeric: tabular-nums;
+}
+
+.worst caption {
+  margin: 0 0 2px 6px;
+  color: var(--ink3);
+  font-family: var(--ui);
+  font-size: 11px;
+  text-align: left;
+}
+
+.worst th {
+  height: 16px;
+  padding: 0 6px;
+  color: var(--ink4);
+  font: 400 10.5px/16px var(--ui);
+  text-align: left;
+}
+
+.worst th:nth-child(1) {
+  width: 52px;
+}
+
+.worst th:nth-child(2) {
+  width: 66px;
+}
+
+.worst td {
+  height: 20px;
+  padding: 0 6px;
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.worst [data-number] {
+  text-align: right;
+}
+
+.worst td[data-slow] {
+  color: var(--amb);
+}
+
+.worst td[data-quiet] {
+  color: var(--ink3);
+}
+
+.worst td:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.worst td:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.worst tbody tr {
+  cursor: pointer;
+}
+
+.worst tbody tr:hover td {
+  background: var(--s2);
+}
+
+.worst tbody tr[data-on] td {
+  background: var(--s4);
+}
+
+.worst td button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+}
+
+.worst td button:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.shareHead {
+  margin: 6px 0 1px 6px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.shares {
+  margin: 0 0 0 6px;
+  color: var(--ink2);
+  font-family: var(--mn);
+  font-size: 10.5px;
+  line-height: 16px;
+}
+
+.icicle {
+  width: 100%;
+}
+
+.icicle svg {
+  display: block;
+}
+
+.icicleAxis {
+  stroke: var(--ink4);
+  fill: var(--ink4);
+  font-family: var(--mn);
+  font-size: 10.5px;
+}
+
+.icicleAxis text {
+  stroke: none;
+  fill: var(--ink3);
+}
+
+/* A colour a stage, from the kit's: filled at a share over the panel's surface, deeper rows
+   paler, so a stage's parts read as its own; the whole step and what runs after it in ink. */
+.icicleBar,
+.legend {
+  --stage: var(--ink4);
+}
+
+[data-step-part="input"] {
+  --stage: var(--tel);
+}
+
+[data-step-part="ui"] {
+  --stage: var(--ag3);
+}
+
+[data-step-part="physics"] {
+  --stage: var(--grn);
+}
+
+[data-step-part="scripts"] {
+  --stage: var(--blu);
+}
+
+/* What Fusion compiled of the scripts (fusion.ts): the scripts' colour, filled deeper, so it reads
+   as theirs and as its own. */
+[data-step-part="fusion"] {
+  --stage: var(--blu);
+}
+
+[data-step-part="animation"] {
+  --stage: var(--ag2);
+}
+
+[data-step-part="layout"] {
+  --stage: var(--nm);
+}
+
+/* Not the caution colour, which marks a slow step's slowest parts. */
+[data-step-part="events"] {
+  --stage: var(--ink2);
+}
+
+[data-step-part="step"] {
+  --stage: var(--ink3);
+}
+
+/* The step's picture on the graphics card: the card's colour, as the Frames view draws it. */
+[data-step-part="card"] {
+  --stage: var(--tel);
+}
+
+.icicleBar rect {
+  fill: color-mix(in srgb, var(--stage) 42%, var(--s1));
+  stroke: color-mix(in srgb, var(--stage) 70%, var(--s1));
+}
+
+.icicleBar[data-depth="0"][data-step-part="step"] rect {
+  fill: color-mix(in srgb, var(--stage) 22%, var(--s1));
+}
+
+.icicleBar[data-depth="2"] rect {
+  fill: color-mix(in srgb, var(--stage) 30%, var(--s1));
+}
+
+.icicleBar[data-depth="3"] rect {
+  fill: color-mix(in srgb, var(--stage) 20%, var(--s1));
+}
+
+.icicleBar[data-step-part="fusion"] rect {
+  fill: color-mix(in srgb, var(--stage) 55%, var(--s1));
+  stroke: var(--stage);
+}
+
+.icicleBar text {
+  fill: var(--ink);
+  font-family: var(--mn);
+  font-size: 10.5px;
+  pointer-events: none;
+}
+
+/* The chain of a slow step's slowest parts: outlined in the caution colour. */
+.icicleBar[data-hot] rect {
+  stroke: var(--amb);
+  stroke-width: 1.5;
+}
+
+.icicleBar:hover rect {
+  stroke: var(--ink);
+}
+
+.icicleBar[data-script] {
+  cursor: pointer;
+}
+
+/* Which colour is which stage, under the bars. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5) var(--space-3);
+  margin: 6px 0 0;
+  padding: 0;
+  color: var(--ink3);
+  font-size: 11px;
+  line-height: 14px;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid color-mix(in srgb, var(--stage) 70%, var(--s1));
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--stage) 42%, var(--s1));
+}
+
+.legend [data-step-part="fusion"] i {
+  border-color: var(--stage);
+  background: color-mix(in srgb, var(--stage) 55%, var(--s1));
+}
+
+/* What ran after the step: a slim bar of its own, pale and dashed, beside its words. */
+.after {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5) var(--space-3);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  color: var(--ink2);
+  font-size: 11.5px;
+  line-height: 16px;
+  list-style: none;
+}
+
+.after li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.after i {
+  width: 24px;
+  height: 8px;
+  border: 1px dashed var(--ink4);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink4) 18%, var(--s1));
+}
+
+/* A bar's words, pointed at: beside the pointer, clear of the bar and the axis. */
+.tip {
+  position: fixed;
+  z-index: 20;
+  max-width: 360px;
+  padding: 1px 8px;
+  white-space: nowrap;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s3);
+  box-shadow: 0 4px 12px var(--sh);
+  color: var(--ink);
+  font: 400 11px/15px var(--ui);
+  pointer-events: none;
+}
+
+/* A narrow panel cuts the head's words, never the step, its time, the counts or the close button. */
+.head > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.head > b,
+.head > span[data-keep],
+.head > button {
+  flex: none;
+}
+
+/* The head says the draws and things only where the dock line cannot: once, either way. */
+.counts {
+  display: none;
+  color: var(--ink3);
+}
+
+:global([data-tight]) .counts {
+  display: inline;
+}
+
+/* The worst step's script, and the agent asked about the step at the row's end. */
+.askCell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.askCell > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

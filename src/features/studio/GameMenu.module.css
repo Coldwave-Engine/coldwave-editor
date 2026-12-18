@@ -1,0 +1,98 @@
+/*
+ * The game's menu, as the frame draws its menus: 220 to 320 wide on the bar's ground, a
+ * section head with its count at the right in mono, rows of 28 with a check column, and a
+ * second line under a project file's name saying what it is.
+ */
+
+.menu {
+  min-width: 220px;
+  max-width: 320px;
+  padding: var(--space-1);
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s2);
+  box-shadow:
+    0 12px 32px var(--sh),
+    0 2px 6px var(--sh);
+  font: 400 12px/16px var(--ui);
+}
+
+.sec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: 24px;
+  padding: 2px 8px 0 30px;
+  color: var(--ink3);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.sec > span {
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+}
+
+.rule {
+  height: 5px;
+  margin: 0 4px 4px;
+  border-bottom: 1px solid var(--ln2);
+}
+
+.menu > button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px 4px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  text-align: left;
+}
+
+/* The row with the focus is filled as the frame's opens (its first row), by pointer or by key. */
+.menu > button:hover,
+.menu > button:focus {
+  background: var(--s3);
+  color: var(--ink);
+  outline: 0;
+}
+
+.menu > button[aria-checked="true"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  /* The frame's small mark (vx-i s): the words stand 28 in from the row's edge. */
+  width: 14px;
+  height: 14px;
+  color: var(--ink);
+}
+
+.words {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 16px;
+}
+
+.words > small {
+  color: var(--ink3);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+/* What holds the menu does not cut its line and its shadow; doubled to outweigh the popup's own rule. */
+.holder.holder {
+  overflow: visible;
+}

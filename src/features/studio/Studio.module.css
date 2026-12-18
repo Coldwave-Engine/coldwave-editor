@@ -1,0 +1,1314 @@
+/* Scene and Inspector panels */
+
+.panel {
+  height: 100%;
+  overflow: auto;
+  padding: var(--space-3) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.quiet {
+  margin: 0;
+  padding: 0 var(--space-2);
+  color: var(--ink3);
+  line-height: 1.5;
+}
+
+.subject {
+  margin: 0;
+  padding: 0 var(--space-2) var(--space-1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.whereLine,
+.partLine {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--mn);
+  font-size: 11px;
+  color: var(--ink3);
+  cursor: default;
+}
+
+/* The engine's parts of a thing, a line each: its name and what it is; a press opens it in place. */
+.parts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) 0 var(--space-1);
+  border-top: 1px solid var(--ln);
+}
+
+.partLine {
+  align-self: flex-start;
+  margin: 0 var(--space-2);
+  font-family: inherit;
+  text-align: left;
+}
+
+/* What a part's line opens besides its values: a plain bordered word. */
+.partRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.partDoes {
+  margin: 0 var(--space-2);
+  padding: 0 var(--space-1-5);
+  border: 1px solid var(--ln);
+  border-radius: 2px;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  font-size: 11px;
+  cursor: default;
+}
+
+.partDoes:hover {
+  color: var(--ink);
+}
+
+.partSays {
+  color: var(--ink4);
+}
+
+.parts > .component {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.whereLine:hover,
+button.partLine:hover {
+  color: var(--ink);
+}
+
+.whereLine:focus-visible,
+.partLine:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 2px;
+}
+
+/* The kit has one face for words: a thing's name is Inter, semibold, as the frame's head has it. */
+.subjectName {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--ink);
+}
+
+/* Under a thing's name: its group and the file and line it is written at. */
+.where {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-tiny);
+  line-height: 14px;
+  color: var(--fg-muted);
+}
+
+.where > .whereLine {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.component {
+  margin: 0;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border-top: 1px solid var(--ln);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* The name and where it is written already stand apart from the values: no rule between them. */
+.subject + .component {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.componentName {
+  margin: 0 0 var(--space-1);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink4);
+}
+
+/* The docked Inspector, as the frame lays it out: a head with the thing's name and where it
+   is written, then each part under a head that folds it, its fields in a label column and a
+   value column, and "Why?" at each row's end. Lines between parts, no cards, colour for state only. */
+.inspector {
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink2);
+  font-size: var(--fs-small);
+  line-height: 16px;
+}
+
+.head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--ln);
+}
+
+/* The thing's look: its picture, or its rectangle's colour, in a small frame. */
+.headLook {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid var(--ln2);
+  border-radius: 5px;
+  background: var(--s0);
+}
+
+.headColor {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.headWho {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.headName {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--ink);
+}
+
+.headMore:hover {
+  color: var(--ink);
+}
+
+.headMore {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink3);
+  cursor: default;
+}
+
+.headMore:focus-visible,
+.partFold:focus-visible,
+.partAt:focus-visible,
+.kvWhy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Parts stand apart by space, not lines; the first sits a little under the head. */
+.part {
+  flex: none;
+}
+
+.head + .part {
+  margin-top: var(--space-1);
+}
+
+.partHead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 22px;
+  padding: 0 var(--space-2) 0 10px;
+}
+
+.partFold {
+  /* The name is read whole: what stands after it gives way. */
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.partChevron {
+  flex: none;
+  color: var(--ink3);
+}
+
+/* The kit's sign at the frame's size for a head: 12, a little heavier. */
+svg.partChevron[data-icon] {
+  width: 12px;
+  height: 12px;
+  stroke-width: 1.6;
+}
+
+.partSum,
+.partAt {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 14px;
+  /* With the head's 6, the frame's 10 after the name. */
+  padding-left: var(--space-1);
+}
+
+/* Folded, a part says its values in brief, quietly. */
+.partSum {
+  font-size: var(--fs-tiny);
+  color: var(--ink3);
+}
+
+/* A brief that opens what it names (a file's note, "Where it came from"). */
+button.partSum {
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+button.partSum:hover {
+  color: var(--ink);
+}
+
+.partAt {
+  font-family: var(--mn);
+  font-size: 10.5px;
+  color: var(--ink3);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.partAt:hover {
+  color: var(--ink);
+}
+
+/* At the head's end, the word that takes the part off the thing: there only while the part
+   is pointed at, or it has the keyboard (PartLook's `end`). */
+.partRemove {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  font-size: var(--fs-tiny);
+  font-weight: 400;
+  cursor: default;
+}
+
+.partRemove:hover {
+  color: var(--ink);
+}
+
+.partRemove:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.partBody {
+  padding: 0 0 var(--space-2);
+}
+
+.partEmpty {
+  margin: 0;
+  padding: var(--space-1) var(--space-1-5) var(--space-1) 28px;
+  color: var(--ink3);
+}
+
+/* A row: the name in the label column, the value, and "Why?" at its end. */
+.kv {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 34px;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 var(--space-1-5) 0 28px;
+}
+
+/* A map's rows take the whole width under their name. */
+.kvTall {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-1);
+  padding: var(--space-1) var(--space-1-5) var(--space-1) 28px;
+}
+
+.kvName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink3);
+}
+
+.kvValue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-1-5);
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.kvValue > .fieldEdit,
+.kvOne {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.kvOne > .fieldEdit {
+  width: 100%;
+}
+
+/* "Why?" is quiet at rest: seen on the row pointed at or holding the keyboard, and where a
+   value was set by hand. Its place is kept, so nothing moves when it shows. */
+.kvWhy {
+  justify-self: end;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  font-size: var(--fs-tiny);
+  cursor: default;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+.kv:hover > .kvWhy,
+.kv:focus-within > .kvWhy,
+.kvWhy[data-changed],
+.kvWhy[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.kv:hover > .kvWhy {
+  color: var(--ink2);
+}
+
+.kvWhy:hover,
+.kvWhy[aria-expanded="true"] {
+  color: var(--ink);
+}
+
+.kvProblem {
+  flex: 1 0 100%;
+  margin: 2px 0 var(--space-1);
+  color: var(--danger);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* A number in its box; in a pair the letter before it drags it. */
+.num {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 22px;
+  padding: 0 var(--space-1-5);
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+}
+
+.num:hover {
+  border-color: var(--ln3);
+}
+
+.num:focus-within {
+  border-color: var(--ink3);
+}
+
+.numInvalid,
+.numInvalid:focus-within {
+  border-color: var(--danger);
+}
+
+.numMark {
+  flex: none;
+  margin-right: var(--space-1-5);
+  color: var(--ink3);
+  font-style: normal;
+  font-family: var(--mn);
+  font-size: 11.5px;
+}
+
+.numInput {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Text, a colour's hex, a picture's path: the same box as a number (over `.input`, which comes later). */
+.kv .inputDocked {
+  height: 22px;
+  padding: 0 var(--space-1-5);
+  border-color: var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  font-size: var(--fs-small);
+}
+
+.kv .inputDocked.inputNumber {
+  font-size: 11.5px;
+}
+
+.kv .inputDocked.inputInvalid {
+  border-color: var(--danger);
+}
+
+.kv .swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+}
+
+/* The letter of each half of a yes-or-no pair (Flip X, Y). */
+.boolMark {
+  margin-right: var(--space-1-5);
+  color: var(--ink3);
+  font-family: var(--mn);
+  font-size: var(--fs-tiny);
+}
+
+.kvOne > .neutralCheck {
+  align-items: center;
+}
+
+.fieldEdit:has(> .range) > .num {
+  flex: 0 0 64px;
+}
+
+/* Under the parts: what the thing can be given. */
+.inspector > .addPart {
+  padding: var(--space-2) 10px;
+  border-top: 0;
+}
+
+/* At the foot of the docked Inspector: the parts the thing can be given, and why not. */
+.addPart {
+  padding: var(--space-2) 0 var(--space-1);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* "Add a part": the parts to give, narrowed by what is typed, each with what it is. */
+.partPicker {
+  width: 320px;
+  max-height: 420px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pickerBody {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pickerFind {
+  flex: none;
+  height: 30px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  outline: none;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--fs-small);
+}
+
+.pickerFind::placeholder {
+  color: var(--fg-faint);
+}
+
+.pickerList {
+  min-height: 0;
+  max-height: 360px;
+  overflow: auto;
+  padding: var(--space-1) 0;
+}
+
+.pickerGroup {
+  padding: var(--space-1-5) 10px 2px;
+  color: var(--fg-faint);
+  font-size: var(--fs-tiny);
+}
+
+.pickerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 10px;
+  cursor: default;
+}
+
+.pickerRow[aria-selected="true"] {
+  background: var(--bg-hover);
+}
+
+.pickerName {
+  color: var(--fg);
+  font-size: var(--fs-small);
+  line-height: 16px;
+}
+
+.pickerAbout {
+  color: var(--fg-muted);
+  font-size: var(--fs-tiny);
+  line-height: 15px;
+}
+
+.pickerNone {
+  margin: 0;
+  padding: var(--space-2) 10px;
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+}
+
+/* The kit's quiet button: a word in a thin frame. */
+.addPartButton {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 400;
+  cursor: default;
+}
+
+.addPartButton:hover {
+  color: var(--ink);
+}
+
+.addPartButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* What the engine refused, in its words: the mark of a fault, the sentence plain with the
+   names it quotes in the values' face, and its code at the end. Red is the mark's alone. */
+.partProblem {
+  margin: 0;
+  padding: 0 var(--space-2) 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  color: var(--ink2);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.problemMark {
+  flex: none;
+  margin-top: 2px;
+}
+
+.problemText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.problemCode {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--mn);
+  font-size: 11px;
+  color: var(--ink3);
+}
+
+/* What came of a part put on: said plainly, not as a fault. */
+.partNote {
+  margin: 0;
+  padding: 0 var(--space-2);
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.componentLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+}
+
+.componentLink:hover {
+  color: var(--ink);
+}
+
+.marker {
+  margin: 0;
+  color: var(--ink4);
+  font-size: 11px;
+}
+
+.field {
+  display: grid;
+  /* The last column is the word "Why?": its place is kept, so nothing moves when it shows. */
+  grid-template-columns: minmax(64px, 96px) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: 28px;
+}
+
+/* "Why?" at the row's end: there only while the row is pointed at, or it has the keyboard. */
+.fieldWhy {
+  grid-column: 3;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  font-size: 11px;
+  cursor: default;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+.field:hover > .fieldWhy,
+.fieldWhy:focus-visible {
+  opacity: 1;
+}
+
+.fieldWhy:hover {
+  color: var(--ink);
+}
+
+.fieldWhy:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -2px;
+}
+
+/* A field that names a thing keeps its whole width for the name; the way to fill it is a plain word under it. */
+.fieldLinks {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.fieldLinks > input {
+  flex: 1 0 100%;
+}
+
+.fieldPick {
+  flex: none;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.fieldPick:hover,
+.fieldPick[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.fieldPick:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -2px;
+}
+
+.fieldName {
+  color: var(--ink3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fieldScrub {
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.fieldEdit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* The one accent of the screen is Play; a ticked box here is quiet. */
+.neutralCheck {
+  display: inline-flex;
+  align-items: center;
+}
+
+.swatch {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--ln3);
+  border-radius: var(--radius-control);
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+  appearance: none;
+}
+
+.swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.swatch::-webkit-color-swatch {
+  border: 0;
+}
+
+.inputReadOnly {
+  color: var(--ink3);
+  background: transparent;
+}
+
+.subjectUnnamed {
+  color: var(--ink4);
+  font-style: italic;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 26px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--ln);
+  border-radius: var(--radius-control);
+  background: var(--s0);
+  color: var(--ink);
+  font: inherit;
+}
+
+.input:hover {
+  border-color: var(--ln3);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--ink3);
+}
+
+.inputNumber {
+  font-family: var(--mn);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.inputShort {
+  flex: none;
+  width: 64px;
+}
+
+.range {
+  flex: 1;
+  min-width: 40px;
+  accent-color: var(--ink3);
+}
+
+/* A whole number with a few values: the values themselves, side by side. The one it is has
+   the text's own colour and a full border; the others are quiet. */
+.choice {
+  display: flex;
+  flex: 1;
+  gap: var(--space-0-5);
+  justify-content: flex-end;
+}
+
+.choiceOne {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 var(--space-1);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: none;
+  color: var(--ink3);
+  font-family: var(--mn);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.choiceOne:hover {
+  color: var(--ink);
+}
+
+.choiceOne[aria-checked="true"] {
+  border-color: var(--ln3, var(--ln));
+  color: var(--ink);
+}
+
+/* A field of several lines sits under its name and keeps its columns in line. */
+.fieldTall {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-1);
+  padding: var(--space-1) 0;
+}
+
+.lines {
+  height: auto;
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--mn);
+  font-size: 11px;
+  line-height: 1.25;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+}
+
+.inputInvalid,
+.inputInvalid:focus {
+  border-color: var(--red);
+}
+
+.fieldProblem {
+  grid-column: 1 / -1;
+  margin: 2px 0 var(--space-1);
+  color: var(--red);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.imagePreview {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  border: 1px solid var(--ln);
+  border-radius: 4px;
+  background: var(--s0);
+}
+
+/* Beside a slider the number is short: the slider is what is dragged. */
+.fieldEdit:has(> .range) > .input {
+  flex: 0 0 64px;
+  min-width: 0;
+}
+
+/* "Why?" in the docked Inspector, as the frame's: a card hung 2 px under the row that asked,
+   the pane's width less 8 a side, over the rows below. Words in the UI face, values and lines
+   in the code face. */
+.inspector {
+  position: relative;
+}
+
+.whyCard,
+.whyCardUnder {
+  z-index: 6;
+  background: var(--s2);
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  color: var(--ink2);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.whyCard {
+  margin: var(--space-1) var(--space-2);
+}
+
+.whyCardUnder {
+  /* Under its row where the frame hangs it, 8 in from the pane on each side (this pane's left edge
+     is the column's seam), but in the rows' flow: the rows below stand under it, never under it. */
+  position: relative;
+  margin: 3px var(--space-2) var(--space-1) calc(var(--space-2) + 1px);
+}
+
+.whyCardHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--space-1-5);
+  height: 30px;
+  padding: 0 var(--space-1) 0 10px;
+  border-bottom: 1px solid var(--ln2);
+  white-space: nowrap;
+}
+
+.whyCardTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A name or a value in the card: the code face, as the frame writes them. */
+.whyCardName {
+  font-family: var(--mn);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.whyCardStep {
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.whyCardClose {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink3);
+  cursor: default;
+}
+
+.whyCardClose:hover {
+  color: var(--ink);
+}
+
+.whyCardRows {
+  padding: 2px 0 var(--space-1);
+}
+
+.whyCardRow {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  column-gap: var(--space-2);
+  align-items: baseline;
+  padding: 5px 10px 4px;
+}
+
+.whyCardLabel {
+  color: var(--ink3);
+}
+
+.whyCardSays {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.whyCardAside {
+  white-space: nowrap;
+}
+
+.whyCardLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--mn);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  cursor: default;
+}
+
+.whyCardLink:hover {
+  text-decoration-color: var(--ink3);
+}
+
+.whyCardNote {
+  margin: 0;
+  padding: var(--space-1) 10px 0;
+  color: var(--ink3);
+}
+
+.whyCardGo {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--mn);
+  font-size: 10.5px;
+  line-height: 14px;
+  color: var(--ink2);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: default;
+}
+.whyCardGo:hover {
+  color: var(--ink);
+}
+
+.whyCardGo:disabled {
+  color: var(--ink4);
+}
+
+.whyCardClose:focus-visible,
+.whyCardLink:focus-visible,
+.whyCardGo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* "Why?": the answer, where the card's values were. */
+.why {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  font-size: 11px;
+}
+
+.whyHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.whyTitle {
+  color: var(--ink);
+}
+
+.whyNote {
+  margin: 0;
+  color: var(--ink4);
+}
+
+/* The rows are a stopped script's rows; here a long place may take a second line. */
+.whyValue {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.whyLink,
+.whyBack,
+.whyAsk {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: default;
+}
+
+.whyLink {
+  font-family: var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln);
+  text-underline-offset: 3px;
+}
+
+.whyLink:disabled {
+  color: var(--ink3);
+  text-decoration: none;
+}
+
+.whyBack,
+.whyAsk {
+  color: var(--ink3);
+}
+
+.whyAsk {
+  align-self: flex-start;
+  margin-top: var(--space-1);
+}
+
+.whyLink:not(:disabled):hover,
+.whyBack:hover,
+.whyAsk:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink3);
+}
+
+.whyLink:focus-visible,
+.whyBack:focus-visible,
+.whyAsk:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 2px;
+}
+
+/* The left column: the things over the assets, each pane with its own head. */
+.scene {
+  display: grid;
+  /* The things over, while a map is painted, its tiles. */
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+  background: var(--s1);
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+}
+
+/* 1 in from the window's edge, as the frame's column stands inside its window's line. */
+.thingsPane,
+.assets {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-left: 1px;
+  overflow: hidden;
+}
+
+.thingsPane > :last-child {
+  flex: 1;
+}
+
+/* The assets are in the things' pane, already 1 in. */
+.thingsPane .assets {
+  padding-left: 0;
+}
+
+/* The pane's two views: the one shown is its name, the other a quiet word beside it. */
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+}
+
+.tabs button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+/* The view shown, in the frame's bold. */
+.tabs button[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.otherTab {
+  margin-right: 10px;
+  color: var(--ink3);
+}
+
+.otherTab:hover {
+  color: var(--ink);
+}
+
+.assets {
+  flex: 1;
+}
+
+/* Each asset as a tile of 52, four a row as the frame has them: a picture at its own pixels, a sound or a font by a sign. */
+.assetGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 52px);
+  align-content: start;
+  gap: var(--space-2) 7px;
+  flex: 1;
+  min-height: 0;
+  padding: 2px 10px 8px 12px;
+  overflow: auto;
+}
+
+/* The assets' list: rows of four tiles, only those in view drawn (listWindow.ts); a row's
+   space under it is its own padding, so a row's height is the distance to the next. */
+.assetRows {
+  flex: 1;
+  min-height: 0;
+  padding: 2px 10px 0 12px;
+  overflow: auto;
+}
+
+.assetRow {
+  display: grid;
+  grid-template-columns: repeat(4, 52px);
+  gap: 0 7px;
+  padding-bottom: var(--space-2);
+}
+
+.asset {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.assetFace {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  color: var(--ink3);
+}
+
+.asset[aria-selected="true"] .assetFace {
+  border-color: var(--ink);
+}
+
+.assetFont {
+  color: var(--ink2);
+  font: 600 15px/1 var(--ui);
+}
+
+.assetName {
+  max-width: 54px;
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: 10.5px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asset[aria-selected="true"] .assetName {
+  color: var(--ink);
+}

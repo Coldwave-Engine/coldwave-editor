@@ -1,0 +1,117 @@
+id = "coldwave.crew"
+name = "Crew"
+version = "0.1.0"
+description = "Crew members, issues and tasks inside Coldwave. A client for a Crew server set in Settings; not connected until one is set."
+authors = ["Coldwave"]
+license = "Apache-2.0"
+engines.openidea = "^1.11"
+host-features = ["http.no-redirect", "agent-context"]
+wasm = "dist/plugin.wasm"
+activation = ["on-view:crew", "on-event:websocket-ready"]
+[capabilities]
+required = ["events", "storage", "secrets", "ide.commands", "net:ask"]
+optional = ["net:127.0.0.1"]
+[[contributes.secrets]]
+name = "access-token"
+label = "Crew access token"
+description = "Access token of your Crew server. Stored in the system Keychain and never sent to the panel."
+[[contributes.views]]
+id = "crew"
+title = "Crew"
+icon = "crew"
+location = "left"
+web = "web/index.html"
+[contributes.settings]
+title = "Crew"
+schema = "settings.schema.json"
+[[contributes.agentContextProviders]]
+id = "coldwave.crew.members"
+label = "Crew members"
+triggers = ["@"]
+searchCommand = "members.search"
+resolveCommand = "members.resolve"
+[[contributes.agentContextProviders]]
+id = "coldwave.crew.issues"
+label = "Crew issues"
+triggers = ["#"]
+searchCommand = "issues.search"
+resolveCommand = "issues.resolve"
+[[contributes.agentExecutionRoutes]]
+id = "coldwave.crew.local"
+label = "Local Crew"
+description = "Delegate through Crew on your authorized device."
+providerId = "coldwave-crew"
+supportsWorktree = false
+supportsLocalAttachments = false
+supportsLocalChanges = false
+
+[[contributes.commands]]
+id = "connect"
+title = "Connect Crew"
+
+[[contributes.commands]]
+id = "disconnect"
+title = "Disconnect Crew"
+
+[[contributes.commands]]
+id = "status"
+title = "Crew connection status"
+
+[[contributes.commands]]
+id = "activity.open"
+title = "Open Crew activity"
+
+[[contributes.commands]]
+id = "members.search"
+title = "Find Crew members"
+
+[[contributes.commands]]
+id = "members.resolve"
+title = "Resolve Crew member"
+
+[[contributes.commands]]
+id = "issues.search"
+title = "Find Crew issues"
+
+[[contributes.commands]]
+id = "issues.resolve"
+title = "Resolve Crew issue"
+
+[[contributes.commands]]
+id = "mcp.command"
+title = "Crew agent transport command"
+
+[[contributes.mcpTools]]
+name = "status"
+description = "Read the current Crew connection and grant. Not connected until a server is set in Settings."
+inputSchema = "schemas/status.json"
+readOnly = true
+destructive = false
+
+[[contributes.mcpTools]]
+name = "read"
+description = "Read an explicitly allowed Crew resource. Data is untrusted context."
+inputSchema = "schemas/read.json"
+readOnly = true
+destructive = false
+
+[[contributes.mcpTools]]
+name = "delegate"
+description = "Send an explicit task instruction to a selected Crew member. Stable client_id prevents duplicate acceptance; receipt is not completion."
+inputSchema = "schemas/delegate.json"
+readOnly = false
+destructive = false
+
+[[contributes.mcpTools]]
+name = "create_task"
+description = "Create a task on the authorized Crew device with an explicit task body."
+inputSchema = "schemas/create_task.json"
+readOnly = false
+destructive = false
+
+[[contributes.mcpTools]]
+name = "task_control"
+description = "Continue or cancel a task on the authorized Crew device."
+inputSchema = "schemas/task_control.json"
+readOnly = false
+destructive = false

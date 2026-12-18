@@ -1,0 +1,8 @@
+{
+  "name": "@crew/embedded-workspace",
+  "version": "0.1.0",
+  "bridgeVersion": 1,
+  "entry": "index.html",
+  "sha256": "1172bee3f7a464f6634e0278d2f7bf7dd6c9b73a5a84ca21c24e1efca6e426ac",
+  "bytes": 328407
+}

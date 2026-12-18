@@ -1,0 +1,26 @@
+[package]
+name = "ide-crew-connector"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "coldwave-crew-connector"
+path = "src/main.rs"
+
+[dependencies]
+ide-web.workspace = true
+serde_json.workspace = true
+dunce.workspace = true
+blake3.workspace = true
+tempfile.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "block2", "NSApplication", "NSMenu", "NSMenuItem", "NSEvent", "NSResponder", "NSView", "NSWindow", "NSRunningApplication", "NSGraphics"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "block2", "NSArray", "NSNotification", "NSBundle", "NSDate", "NSError", "NSGeometry", "NSObject", "NSRunLoop", "NSString", "NSURL", "NSURLRequest", "NSURLResponse", "NSUUID"] }
+objc2-web-kit = { version = "0.3", default-features = false, features = ["std", "block2", "objc2-app-kit", "objc2-core-foundation", "WKWebView", "WKWebsiteDataStore", "WKWebViewConfiguration", "WKPreferences", "WKNavigation", "WKNavigationDelegate", "WKNavigationAction", "WKNavigationResponse", "WKFrameInfo", "WKUserContentController", "WKContentWorld", "WKUserScript"] }
+
+[dev-dependencies]
+tempfile.workspace = true

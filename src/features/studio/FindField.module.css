@@ -1,0 +1,42 @@
+/* The frame's .vx-in: 24 high, the find mark and then the words, 6 apart, in the quietest ink. */
+.field {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 24px;
+  margin: 0 0 var(--space-1);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--ln);
+  border-radius: 5px;
+  background: var(--s0);
+  color: var(--ink4);
+}
+
+.docked {
+  margin: 0 var(--space-2) var(--space-1-5);
+}
+
+.field:focus-within {
+  border-color: var(--ink3);
+}
+
+.mark {
+  flex: none;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.input::placeholder {
+  color: var(--ink4);
+}

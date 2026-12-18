@@ -1,0 +1,294 @@
+/*
+ * The game beside the text, as the Editor tab's Code state draws its column: the picture at
+ * the column's width with 10 of the dark room around it, a transport of 32 that keeps the keys
+ * and the whole clock, and a rail of 44 (a ruler of 16, then one line with every change on it).
+ * The surface's own parts are named here by what they are, since this file only folds them.
+ */
+
+/* The picture: fitted to the column, as tall as its own shape makes it. */
+:global([data-testid="studio-surface"][data-docked] div[data-stage]) {
+  display: block;
+  flex: none;
+  height: auto;
+  min-height: 0;
+  padding: 10px;
+  container-type: inline-size;
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-stage]:not(:has(canvas))) {
+  height: 200px;
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-stage] > div:has(> canvas)) {
+  width: 100%;
+  outline: 1px solid color-mix(in srgb, var(--stage-fg) 50%, transparent);
+}
+
+/* What the picture shows is chosen in the Game layout: nothing stands over the small one. */
+:global([data-testid="studio-surface"][data-docked] div[data-stage] > [role="toolbar"]) {
+  display: none;
+}
+
+/* Under it, what the column has left: the foot's line stands at the column's foot. */
+:global([data-testid="studio-surface"][data-docked] footer) {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden auto;
+}
+
+:global([data-testid="studio-surface"][data-docked] footer > *) {
+  flex: none;
+}
+
+/* The foot: 27 at the column's end, a mark of 14 in the going's colour (the caution's when it
+   did not go), the words in the second ink. */
+.foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 27px;
+  margin: auto 0 0;
+  padding: 0 10px 0 12px;
+  overflow: hidden;
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+  white-space: nowrap;
+}
+
+.foot > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.foot > svg {
+  flex: none;
+  color: var(--grn);
+}
+
+.foot[data-ok="false"] > svg {
+  color: var(--amb);
+}
+
+/* The transport: 32 with its two lines, the keys from 8, the clock whole. Loop, the speed,
+   the test's mark and Record are the Game layout's (a run being recorded keeps its stop), and
+   where a script is held is said by the tab strip. */
+:global([data-testid="studio-surface"][data-docked] div[data-transport]) {
+  flex: none;
+  height: 31px;
+  padding: 0 8px;
+  overflow: clip;
+}
+
+/* The moment in a box of 48, then the rest of the clock 2 after it. */
+:global([data-testid="studio-surface"][data-docked] div[data-transport] span:has(> [data-clock-of])) {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-0-5);
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-transport] span:has(+ [data-clock-of])) {
+  min-width: 48px;
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-transport] span[data-clock-of]) {
+  display: inline;
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-transport] [data-testid="studio-loop"]),
+:global([data-testid="studio-surface"][data-docked] div[data-transport] [data-testid="studio-speed"]),
+:global([data-testid="studio-surface"][data-docked] div[data-transport] > [data-grow] ~ [data-stopped-at]),
+:global([data-testid="studio-surface"][data-docked] div[data-transport] > [data-grow] ~ [role="group"]),
+:global([data-testid="studio-surface"][data-docked] div[data-transport] > [data-grow] ~ span[aria-hidden="true"]),
+:global([data-testid="studio-surface"][data-docked] div[data-transport] > [data-grow] ~ button[aria-pressed="false"]) {
+  display: none;
+}
+
+/* The rail: no name before it, 10 clear at each end, a ruler of 16 and its line, then the
+   line the changes stand on, 16 under the ruler's. */
+:global([data-testid="studio-surface"][data-docked] div[data-timeline]) {
+  flex: none;
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--ln);
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-row="time"]) {
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  height: 43px;
+  padding: 0 10px;
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-row="time"]::before) {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 16px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--s2);
+  content: "";
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-row="time"] > [data-head]) {
+  display: none;
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-row="time"] > div) {
+  height: 43px;
+  border-bottom: 0;
+  background: none;
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-row="time"] > div::after) {
+  position: absolute;
+  top: 33px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--ln2);
+  content: "";
+  pointer-events: none;
+}
+
+/* A change is a diamond on that line. */
+:global([data-testid="studio-surface"][data-docked] div[data-row="time"] i[data-who]::after),
+:global([data-testid="studio-surface"][data-docked] div[data-row="time"] i[data-stop]::after) {
+  top: 30px;
+  outline-color: var(--s1);
+}
+
+:global([data-testid="studio-surface"][data-docked] div[data-now]) {
+  right: 10px;
+  left: 10px;
+}
+
+/* The small rail's ruler: a tick of 7 at a mark, of 3 half way to the next, in the fourth ink;
+   the time 4 after its tick, 10.5 in the third. */
+.mark,
+.half {
+  position: absolute;
+  top: 0;
+  height: 16px;
+}
+
+.mark {
+  padding: 1px 0 0 4px;
+  color: transparent;
+  font: 400 10.5px/12px var(--ui);
+  white-space: nowrap;
+}
+
+.mark[data-said] {
+  color: var(--ink3);
+}
+
+.mark::before,
+.half::before {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 7px;
+  background: var(--ink4);
+  content: "";
+}
+
+.half::before {
+  height: 3px;
+}
+
+/* What a step took, on the small rail: bars rising from its line, a spike in the caution's
+   colour; and an agent's changes, diamonds in its colour on the line. No lane of its own. */
+:global([data-testid="studio-surface"][data-docked] div[data-row="hand"]) {
+  display: none;
+}
+
+.rail {
+  position: absolute;
+  top: 19px;
+  right: 0;
+  left: 0;
+  height: 14px;
+}
+
+.bars {
+  display: block;
+  fill: none;
+  stroke: var(--ink4);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.bars path[data-cost="spike"] {
+  stroke: var(--amb);
+}
+
+.hand {
+  position: absolute;
+  top: 9px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hand::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  outline: 1px solid var(--s1);
+  background: var(--blu);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.hand[data-tone="ag2"]::after {
+  background: var(--ag2);
+}
+
+.hand[data-tone="ag3"]::after {
+  background: var(--ag3);
+}
+
+/* A change on trial is said by the text's own heads and the tab strip, not on this rail. */
+:global([data-testid="studio-surface"][data-docked] div[data-row="time"] button[data-trial]) {
+  display: none;
+}
+
+/* A failing test's card over the small picture: as wide as the picture, its words wrap at whole
+   words and its buttons follow them, so nothing of it is cut or lies under a button. */
+:global([data-testid="studio-surface"][data-docked] [data-testid="studio-test-card"]) {
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+  height: auto;
+  min-height: 40px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  white-space: normal;
+}
+
+/* Folded, as it comes beside the code: one row of 40 over the picture's foot, its words cut before the buttons. */
+:global([data-testid="studio-surface"][data-docked] [data-testid="studio-test-card"][data-compact]) {
+  flex-wrap: nowrap;
+  height: 40px;
+  padding-top: 0;
+  padding-bottom: 0;
+  white-space: nowrap;
+}
+
+:global(
+  [data-testid="studio-surface"][data-docked] [data-testid="studio-test-card"][data-stretch] > span:first-of-type
+) {
+  /* The words take the row beside the sign; Go there goes under them, at the right. */
+  flex: 1 1 calc(100% - 20px);
+}

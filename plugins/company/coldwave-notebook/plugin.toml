@@ -1,0 +1,17 @@
+id = "coldwave.notebook"
+name = "Notebooks"
+version = "0.1.0"
+description = "Create and open notebooks using the native editor and your selected Python environment."
+authors = ["Coldwave"]
+license = "Apache-2.0"
+engines.openidea = "^1.7"
+host-features = ["native-workspace-views"]
+icon = "icon.svg"
+
+[[contributes.views]]
+id = "notebooks"
+title = "Notebooks"
+icon = "icon.svg"
+location = "left"
+native = "notebook.workspace"
+when = "projectOpen"

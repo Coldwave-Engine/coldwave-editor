@@ -1,0 +1,36 @@
+/*
+ * The repository's crumb in the bar, as the frame draws it: the branch mark and the arrows'
+ * counts in the fourth ink, the name in the third, the counts in mono 10.5. Under 1040 wide,
+ * where the frame's right column is shared, the name hides and the mark and counts stay.
+ */
+button.repo {
+  gap: var(--space-1);
+}
+/* The branch mark stands at the crumb's start; only the chevron keeps a crumb's 2 before it. */
+button.repo > svg:first-child {
+  margin-left: 0;
+}
+
+/* While its menu is open the crumb is not drawn pressed: the menu under it says it is open. */
+button.repo[aria-expanded="true"],
+button.repo[aria-expanded="true"]:hover {
+  background: none;
+}
+
+.counts {
+  color: var(--ink4);
+  font: 400 10.5px/14px var(--mn);
+}
+
+@media (width < 1040px) {
+  .name {
+    display: none;
+  }
+}
+
+/* A row that cannot be chosen now (Push with nothing to push) is in the fourth ink and takes no hover. */
+.menu > button:disabled,
+.menu > button:disabled:hover {
+  background: none;
+  color: var(--ink4);
+}

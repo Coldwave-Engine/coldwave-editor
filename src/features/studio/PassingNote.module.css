@@ -1,0 +1,17 @@
+/* The one way on of a thing done, in the dock's line: underlined words, as the line's other links. */
+.go {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.go:hover {
+  color: var(--ink);
+}

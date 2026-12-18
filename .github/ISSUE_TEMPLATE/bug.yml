@@ -1,0 +1,45 @@
+name: Bug
+description: Something the editor does wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps from a fresh start
+      description: A small game that shows it is the fastest way to a fix.
+      placeholder: |
+        1. Start the editor and make a game from the paddle template
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: The editor's version (About box) and frost --version
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: macOS and chip, or your Linux or Windows version (the editor has not been tried there yet, so a report from one helps)
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it shows
+      multiple: true
+      options: [start screen, the game in the window, inspector, code and debugger, agents, export, install or build]
+  - type: textarea
+    id: output
+    attributes:
+      label: What the editor said
+      description: Error lines, or the build output for a build problem.
+      render: text

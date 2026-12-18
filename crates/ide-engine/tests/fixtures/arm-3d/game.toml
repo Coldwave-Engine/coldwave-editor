@@ -1,0 +1,13 @@
+# A small 3D game of things under other things, for the tests of where the editor puts a
+# child's arrows and rings and what a pull at them writes: an arm turned and scaled with a
+# hand under it and a tip under the hand, and a plank scaled unevenly and turned with a knob
+# under it.
+#
+# Run it with no window:
+#   frost run --headless --steps 1 game.toml
+
+scene = "arm.toml"
+space = "3d"
+title = "Arm"
+
+[physics]

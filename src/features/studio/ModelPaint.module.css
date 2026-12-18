@@ -1,0 +1,67 @@
+/* Quiet name/value rows, as the model's neighbouring facts and Inspector readings. */
+.paint {
+  margin: var(--space-1) 0;
+  color: var(--ink3);
+  font: 400 12px/18px var(--ui);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+  column-gap: var(--space-2);
+  align-items: baseline;
+  min-height: 26px;
+}
+.row dt,
+.row dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.row dt {
+  font-family: var(--ui);
+}
+.row dd {
+  color: var(--ink2);
+}
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: var(--space-1-5);
+  border: 1px solid var(--ln3);
+  border-radius: 2px;
+  box-sizing: border-box;
+  vertical-align: -2px;
+}
+
+/* The fold is the kit's chevron, as a part's head; the browser's own marker is not drawn. */
+.paint summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 26px;
+  list-style: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.paint summary::-webkit-details-marker {
+  display: none;
+}
+.paint summary > svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.paint[open] > summary > svg {
+  transform: rotate(90deg);
+}
+.paint summary:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}
+.paint dl {
+  margin: 0;
+}
+.row dd {
+  font: 400 11.5px/18px var(--mn);
+}

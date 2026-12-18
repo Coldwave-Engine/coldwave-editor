@@ -1,0 +1,19 @@
+# Luau, the language Coldwave game scripts are written in. It is not Lua: its `if` expressions,
+# compound assignments and type annotations are errors to a Lua grammar or a Lua language
+# server, so neither is applied. The engine checks scripts itself. The editor's mode for
+# it (`ui-mode`) is the studio feature's own, `src/features/studio/luauMode.ts`.
+id = "luau"
+name = "Luau"
+extensions = ["luau"]
+line-comment = "--"
+block-comment = ["--[[", "]]"]
+indent = { tab-size = 4, insert-spaces = true }
+ui-mode = "Luau"
+
+# What lets a breakpoint be set in a script. In a game's own window the game is debugged
+# over the connection it is already served on, and this adapter is not started.
+[debugger]
+adapter = "frost"
+command = "frost"
+args = ["dap"]
+install-hint = "Install Coldwave's engine tool, frost, or set where it is in Settings"

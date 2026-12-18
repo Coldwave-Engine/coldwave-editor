@@ -1,0 +1,99 @@
+id = "coldwave.atelier"
+name = "Atelier"
+version = "0.1.0"
+description = "Local drawings with packaged offline assets, versioned documents and previewed scene tools."
+authors = ["Coldwave"]
+license = "Apache-2.0"
+engines.openidea = "^1.11"
+host-features = ["packaged-document-lifecycle-v1", "document-view-requests-v1", "custom-editor-title-suffixes-v1"]
+icon = "icon.svg"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:home", "on-view:drawing", "on-command:*"]
+
+[capabilities]
+required = ["project.read", "editor.read", "editor.write", "storage", "ide.commands"]
+optional = ["clipboard"]
+
+[[contributes.views]]
+id = "home"
+title = "Atelier"
+header = "none"
+icon = "icon.svg"
+location = "left"
+web = "web/index.html"
+when = "projectOpen"
+
+[[contributes.customEditors]]
+id = "drawing"
+title = "Atelier"
+patterns = ["*.atelier.json"]
+titleSuffixes = [".atelier.json"]
+priority = "default"
+layout = "tab"
+web = "web/index.html"
+
+[[contributes.languages]]
+path = "languages/atelier.toml"
+
+[[contributes.fileIcons]]
+id = "drawing"
+patterns = ["*.atelier.json"]
+icon = "icon.svg"
+
+[[contributes.commands]]
+id = "show"
+title = "Open Atelier"
+category = "Atelier"
+
+[[contributes.commands]]
+id = "create"
+title = "New Atelier Drawing…"
+category = "Atelier"
+
+[[contributes.commands]]
+id = "open"
+title = "Open Atelier Drawing…"
+category = "Atelier"
+
+[[contributes.menus]]
+menu = "tools"
+command = "show"
+when = "projectOpen"
+
+[[contributes.menus]]
+menu = "tools"
+command = "create"
+when = "projectOpen"
+
+[[contributes.menus]]
+menu = "tools"
+command = "open"
+when = "projectOpen"
+
+[[contributes.mcpTools]]
+name = "scene_read"
+description = "List Atelier document frames with {}. To read a frame, pass its returned target as documentId. Selection scope must name currently selected elements in that frame. The persistent scene ID is not a tool target."
+inputSchema = "schemas/scene_read.json"
+readOnly = true
+destructive = false
+
+[[contributes.mcpTools]]
+name = "scene_propose"
+description = "Preview bounded scene operations against an exact document frame and base generation/version. Does not apply changes. The user must approve the preview in Atelier before scene_apply."
+inputSchema = "schemas/scene_propose.json"
+readOnly = true
+destructive = false
+
+[[contributes.mcpTools]]
+name = "scene_apply"
+description = "Apply an approved proposal as one undoable scene transaction. Requires its exact documentId/base and an idempotencyKey. Stale, unapproved and mismatched requests fail without mutation."
+inputSchema = "schemas/scene_apply.json"
+readOnly = false
+destructive = true
+
+[[contributes.mcpTools]]
+name = "scene_export"
+description = "Export a bounded scene or selected elements from one exact Atelier frame as atelier, excalidraw, SVG or PNG data. No arbitrary path or network destination is accepted."
+inputSchema = "schemas/scene_export.json"
+readOnly = true
+destructive = false

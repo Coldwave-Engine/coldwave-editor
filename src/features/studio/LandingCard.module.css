@@ -1,0 +1,185 @@
+/*
+ * The landing card (LandingCard.tsx), as agents frame 7 draws it at the right pane's top: a head
+ * of 32 (who, what, the state), a row of 24 a stage, the sentence, and the buttons at the foot.
+ */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 8px 0 12px;
+  font: 400 12.5px/32px var(--ui);
+  white-space: nowrap;
+}
+.head > b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.about {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+}
+.state {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink3);
+  font-weight: 500;
+}
+.state[data-state="now"] {
+  color: var(--grn);
+}
+.state[data-state="landed"] {
+  color: var(--ink);
+}
+.state[data-state="held"] {
+  color: var(--red);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 16px max-content minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-1-5);
+  min-height: 24px;
+  padding: 2px 12px;
+  white-space: nowrap;
+}
+.stage > svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--ink4);
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stage[data-state="ok"] > svg,
+.stage[data-state="run"] > svg {
+  stroke: var(--grn);
+}
+.stage[data-state="no"] > svg {
+  stroke: var(--red);
+}
+.stage > b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.stage > span {
+  overflow: hidden;
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+  text-align: right;
+  text-overflow: ellipsis;
+}
+.stage[data-state="no"] > span {
+  color: var(--red);
+}
+
+.say {
+  margin: 0;
+  padding: 6px 12px 8px;
+  overflow-wrap: anywhere;
+  color: var(--ink2);
+}
+.say[data-state="held"] {
+  color: var(--ink);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding: 8px 10px 10px 12px;
+  border-top: 1px solid var(--ln2);
+}
+.foot > span {
+  flex: 1;
+}
+.foot > button {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--ln3);
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: 400 12px/24px var(--ui);
+}
+.foot > button:hover:not(:disabled) {
+  background: var(--s3);
+}
+.foot > button:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+.foot > button:disabled {
+  color: var(--ink4);
+}
+
+/* The change's lines (frame 7's diff): a number, the sign, the text wrapping under itself. */
+.lines {
+  flex: none;
+  margin: 0 10px;
+}
+.line {
+  display: grid;
+  grid-template-columns: 22px 14px minmax(0, 1fr);
+  padding: 0 8px 0 4px;
+  color: var(--ink);
+  font: 400 10.5px/15px var(--mn);
+}
+.line > i {
+  color: var(--ink4);
+  font-style: normal;
+  text-align: right;
+}
+.line > u {
+  color: var(--ink3);
+  text-align: center;
+  text-decoration: none;
+}
+.line > span {
+  padding-left: 12px;
+  overflow-wrap: anywhere;
+  text-indent: -12px;
+  white-space: pre-wrap;
+}
+.line[data-op="add"] {
+  background: var(--s2);
+}
+.line[data-op="del"] {
+  background: var(--s0);
+  color: var(--ink4);
+}
+.file {
+  margin: 4px 0 2px;
+  color: var(--ink3);
+  font: 400 10.5px/15px var(--mn);
+}
+.waits {
+  margin: 0;
+  padding: 0 12px 8px;
+  color: var(--ink3);
+}
+.lines > .waits {
+  padding: 4px 0 0;
+}
+
+/* A line the engine cut short: its mark, quiet. */
+.cut {
+  color: var(--ink3);
+  font-weight: 400;
+}

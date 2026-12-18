@@ -1,0 +1,6 @@
+id = "atelier"
+name = "Atelier"
+extensions = ["atelier.json"]
+indent = { tab-size = 2, insert-spaces = true }
+ui-mode = "JSON"
+tree-sitter = "json"

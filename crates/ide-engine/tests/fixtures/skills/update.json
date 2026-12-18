@@ -1,0 +1,11 @@
+{
+  "args": [
+    "skills",
+    "add",
+    "frost-core",
+    "--json"
+  ],
+  "exit": 0,
+  "stdout": "{\"kept\":[],\"written\":[\"frost-core/SKILL.md\"]}\n",
+  "stderr": ""
+}

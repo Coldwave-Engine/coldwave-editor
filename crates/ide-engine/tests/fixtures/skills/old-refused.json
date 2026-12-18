@@ -1,0 +1,10 @@
+{
+  "args": [
+    "skills",
+    "--list",
+    "--json"
+  ],
+  "exit": 2,
+  "stdout": "",
+  "stderr": "frost skills: E0501: Choose an output folder or --here, not both.\nUsage: frost skills [--out DIR | --here | --port [--out DIR]]\n"
+}

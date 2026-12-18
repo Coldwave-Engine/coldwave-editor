@@ -1,0 +1,49 @@
+/*
+ * A 3D game's corner and its view menu, as the depth frame draws them: the corner 16 high in
+ * mono with a ⌄ 3 after the words; the menu 6 under it and 6 in from its left edge, rows of
+ * a name and what it is with the key at the right, the check in a 14 px column.
+ */
+
+.corner {
+  position: absolute;
+  /* Over the Orbit layer, which covers the whole pane a 3D picture fills. */
+  z-index: 4;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+  padding: 0 3px 0 5px;
+  border: 0;
+  border-right: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+  background: var(--s2);
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+  white-space: nowrap;
+}
+
+.corner:hover,
+.corner[aria-expanded="true"] {
+  color: var(--ink);
+}
+
+.mark {
+  width: 10px;
+  height: 10px;
+  stroke-width: 1.6;
+}
+
+.menu {
+  margin-left: 6px;
+}
+
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  color: var(--ink);
+}

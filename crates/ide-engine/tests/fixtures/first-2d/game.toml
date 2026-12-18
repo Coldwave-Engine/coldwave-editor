@@ -1,0 +1,38 @@
+# A small 2D game as a project: a scene, one Luau script, the game's components and the
+# recorded input that plays it. Nothing about this game is written in Rust.
+#
+# Run it with no window:
+#   frost run --headless --steps 360 --shot demo.png game.toml
+
+scene = "demo.toml"
+scripts = ["demo.luau"]
+
+[components]
+Player = { vy = 0.0, grounded = false }
+Solid = {}
+Note = {}
+
+[input]
+actions = ["move_x", "jump"]
+# Six seconds: run right, jump for the note in the air, jump onto the platform, jump off
+# it for the high note, land by the last one, walk back and hop up onto the platform.
+recording = [
+    { steps = 20 },
+    { steps = 55, move_x = 1.0 },
+    { steps = 2, move_x = 1.0, jump = 1.0 },
+    { steps = 44, move_x = 1.0 },
+    { steps = 2, move_x = 1.0, jump = 1.0 },
+    { steps = 33, move_x = 1.0 },
+    { steps = 2, move_x = 1.0, jump = 1.0 },
+    { steps = 58, move_x = 1.0 },
+    { steps = 30 },
+    { steps = 50, move_x = -1.0 },
+    { steps = 14 },
+    { steps = 2, jump = 1.0 },
+    { steps = 48 },
+]
+
+# The keys that play it in a window (`frost dev`): A and D run, Space jumps.
+[input.keys]
+move_x = { negative = "A", positive = "D" }
+jump = "Space"

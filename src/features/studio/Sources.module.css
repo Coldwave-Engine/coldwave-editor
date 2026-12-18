@@ -1,0 +1,226 @@
+/* Sources, in the Assets dock (Gen frame 4): every file by where it came from, a row a file;
+   and the picked file's note in its card. */
+
+.sources {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--ln2);
+}
+
+.title {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.seg {
+  display: flex;
+  gap: var(--space-0-5);
+}
+
+.seg > button,
+.warn {
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink3);
+  font: 400 12px/22px var(--ui);
+}
+
+.seg > button[aria-pressed="true"] {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.warn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  color: var(--amb);
+}
+
+.warn[aria-pressed="true"] {
+  background: var(--s3);
+}
+
+.grow {
+  flex: 1;
+}
+
+.rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.6fr) 96px minmax(0, 0.9fr) minmax(0, 0.9fr);
+  gap: var(--space-2);
+  align-items: center;
+  height: 22px;
+  padding: 0 12px;
+  color: var(--ink2);
+  font-size: 12px;
+}
+
+.row > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row[data-head] {
+  height: 24px;
+  border-bottom: 1px solid var(--ln2);
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.row[role="option"]:hover,
+.row[aria-selected="true"] {
+  background: var(--s2);
+}
+
+.row[role="option"]:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}
+
+.row > [data-quiet] {
+  color: var(--ink3);
+}
+
+.row > [data-none] {
+  color: var(--amb);
+}
+
+.file {
+  color: var(--ink);
+  font: 400 11.5px/22px var(--mn);
+}
+
+.mono {
+  font: 400 11px/22px var(--mn);
+}
+
+.sum,
+.note {
+  margin: 0;
+  padding: 4px 12px;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+[data-source][data-state="none"] {
+  color: var(--amb);
+}
+
+[data-source][data-state="changed"] {
+  color: var(--amb);
+}
+
+[data-source][data-state="quiet"] {
+  color: var(--ink3);
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.body[data-credits] {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.body:not([data-credits]) .table {
+  border-right: 0;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--ln2);
+}
+
+.noteText,
+.credits {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.noteHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 0 12px 6px;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.noteHead > b {
+  color: var(--ink);
+  font: 500 11.5px/16px var(--mn);
+}
+
+.noteLine {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: var(--space-1-5);
+  padding: 0 12px;
+  color: var(--ink2);
+  font: 400 11px/18px var(--mn);
+}
+
+.noteLine > b {
+  color: var(--ink4);
+  font-weight: 400;
+  text-align: right;
+}
+
+.noteLine > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.act {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s1);
+  color: var(--ink);
+  font: 400 12px/20px var(--ui);
+}
+
+.act:disabled {
+  color: var(--ink4);
+}
+
+.creditsText {
+  margin: 0;
+  padding: 0 12px;
+  color: var(--ink2);
+  font: 400 11px/18px var(--mn);
+  white-space: pre-wrap;
+}

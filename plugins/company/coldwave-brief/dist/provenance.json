@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "package": "coldwave.brief",
+  "builtAt": "2026-12-08T21:33:53.915Z",
+  "build": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "target": "wasm32-wasip2",
+    "profile": "release",
+    "locked": true
+  },
+  "wasm": {
+    "bytes": 681736,
+    "sha256": "6237bc794b2c5270aaf3fa3606acf29aee2558717953c1ad210aad8a1ada79c2",
+    "inputs": [
+      {
+        "file": "plugins/company/coldwave-brief/build-package.mjs",
+        "sha256": "06eb734f873104fd0efc60fa97ded0edc12f744688102ea2658d7c50e7b96a8c"
+      },
+      {
+        "file": "plugins/company/coldwave-brief/Cargo.lock",
+        "sha256": "cba4eb74172fccb64e75fbb2e1a5d0bd7468a86b189077539b4b72e76d826919"
+      },
+      {
+        "file": "plugins/company/coldwave-brief/Cargo.toml",
+        "sha256": "c3f9ef7756f47f00b992610a98529c4b72819c51faff706c792da2df31442aed"
+      },
+      {
+        "file": "plugins/company/coldwave-brief/src/client.rs",
+        "sha256": "79489178f2bd9a5d80f8477a55d3c010874e44f0eb09aeec3d284530fb5552be"
+      },
+      {
+        "file": "plugins/company/coldwave-brief/src/conversation_tests.rs",
+        "sha256": "a20c11a025790da4d8be8170253676f076982f0dc814ea4a41cad0d00bf7b87a"
+      },
+      {
+        "file": "plugins/company/coldwave-brief/src/conversation.rs",
+        "sha256": "5c152b26490b8ebeded2ebafba299735b8377f16aba430fbfefbc72f08eaf015"
+      },
+      {
+        "file": "plugins/company/coldwave-brief/src/lib.rs",
+        "sha256": "3ff817032b79219ae33cce4c4a6c8b0c542cfe7be9c7aee693041b1ad7aba14c"
+      },
+      {
+        "file": "plugins/company/coldwave-brief/src/model.rs",
+        "sha256": "f161ebaf08f8877e0b0386310afb2ed57856c1e8e996566fd59d61370adfff5c"
+      },
+      {
+        "file": "plugins/company/coldwave-brief/src/tests.rs",
+        "sha256": "ede4fc3b00069474fd420999da637421fed98d5a412df4ea4cd3efb1c0d2a1d1"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/Cargo.toml",
+        "sha256": "2f97cceaa60e8eba892c72a907affa5356c753dc5b7557e0180552287f026ce6"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/commit.rs",
+        "sha256": "fddbe63f4c07bd484d62d2127a3d5e1ecb35a1e3a9bcef57498d9c8d4bd13967"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/details.rs",
+        "sha256": "f8d074a929dc64bd9ea9c2971f9e3d32134777308298e6d08bb40c8950627d53"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/diagnostics.rs",
+        "sha256": "14e96927d399c9414072b914b1e2fba77d57ce969578e3477319c96d2ec8e154"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/endpoints.rs",
+        "sha256": "7e6f770a3fd85e9273aa9af571cbbeba5b66b608c878150794cf49628d30d0be"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/execution.rs",
+        "sha256": "fcb65cbb28db0eeedfb45a8687ded40bae226fedf632f9b2ed1a86e8b26b620a"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/file_actions.rs",
+        "sha256": "4bb9041a5e34454ba76b924af6d38030b38cfa56762c19a9d0927b4f2acd8725"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/host.rs",
+        "sha256": "8f67ec4a6c4acd33c36c5ad5bdd734dc592ea06c0f1a5ba94b425f456b44b82a"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/hover.rs",
+        "sha256": "1f27990a490cf5229cc6495c789087b9b382cc12ed0ec46d665bf30cf39c3ec8"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/indexing.rs",
+        "sha256": "d76f8ec182a220864a8b7b1157299bd517de7360edeb20eb7b0aa34d036f2a5a"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/inlay_hints.rs",
+        "sha256": "6936989dbf00b1d56fa0db41491e48fb4018f90a6b06fe1f9b281f9c6653c728"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/language_features.rs",
+        "sha256": "5e2114edfbdf38217610090b28f8e879e9dc6ec92cbc3bd417e2b2275eda4bea"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/lib.rs",
+        "sha256": "0bd296b851472544a2f8294866779971d5ca12dc8105c2a55dbb5af0cc291647"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/mock.rs",
+        "sha256": "7273422c907aaf589e195b7d0d7b52e0f50b05cf5494027bc56db6f090c3f14a"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/providers.rs",
+        "sha256": "01c6311fea6e4b5de2b4bef2a32feb4f8a18574fe048e5cdfe4646db9e3cc292"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/search.rs",
+        "sha256": "5e6ed029c062fa7a4b553aba0e9a79e92f3c56688b49ea3193e18b2264020a82"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/semantic_tokens.rs",
+        "sha256": "c7cc55b97466c99eb145981cd6a36079c68b89b7b3534cf9e09c79e9c31977ed"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/syntax.rs",
+        "sha256": "822ecdd4a46cb8f6e753125e7f1432363e96f5253e888a90e94e046cb95e48f0"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/text.rs",
+        "sha256": "e766cf6e5f9cf186f368ceb7f74574cb9a8f5a9f7217772e30fd013269459e40"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/types.rs",
+        "sha256": "92c1be9705f1f521adeb71289a761a58bdd6420d664a92a35468fd2c2415063f"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/src/views.rs",
+        "sha256": "f118f439ddaa85eee38a96282f1b2f9266ce6c1ae03bf072d6ea9e080953434b"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/agents.wit",
+        "sha256": "6e5ce4b30a419142aefde219c474341f70948319396697fbef32db9e72671dc6"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/commit.wit",
+        "sha256": "e946b25bede2062f0ecf3a20b601c74b9e47ccd77415fe744fb6e6a81fbca672"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/completion-list.wit",
+        "sha256": "e526331083b0e836e2b1c805480dff4528f7bbc39543476116170add28de928f"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/database.wit",
+        "sha256": "8b903aa49816813dee490d224e6d627f7ca42060c825e533cb85158d99fbd7f9"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/decorations.wit",
+        "sha256": "21ad3281b84221340f3690f06256d7fa79c6447aadf0f8dcef8190624805e441"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/details.wit",
+        "sha256": "37b141d9b4714bc3c83d5b817bdab2d09df4e4630e66fdbffb702ebb074341f0"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/diagnostics.wit",
+        "sha256": "8c29348abdb4cd96b40fdb0097f1fed792366f20f02d591e3b6c6efd9f683138"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/endpoints.wit",
+        "sha256": "7931ff0979b519e6657d621807f9c46054b6aeac85252efbebac72b02ff8c3ca"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/events.wit",
+        "sha256": "1d95c518d2239b2c83529955b518d120b362bbe8ce60ab1d3f88c118057829e4"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/exports.wit",
+        "sha256": "61c5fa4a8dea36204dfdb46c0a2a7e8e491f0ab675e246acb8648be39a7e98cf"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/extensions.wit",
+        "sha256": "8d8d0d58a1514b6fbf596d2b648a8144bb89f1d9c693ad43ccefd7359ab390fa"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/file-actions.wit",
+        "sha256": "d3408e3b8c29abd52f606e044e0ea93f24b7c682848222884ef4ef89790f8624"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/fs.wit",
+        "sha256": "9cee37cb6f59827032a8863d4254e1eb633ad48eb3e671b7e90fb3da849f403d"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/host.wit",
+        "sha256": "8d72c05ebb982a03fa0827b388229e268a54a882640996a58a9ba9c2cfbf37e6"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/hover-actions.wit",
+        "sha256": "87ca56419a86f0ba07adbdb383c207a786f4813cc878482aea86bfef99a313f4"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/hover.wit",
+        "sha256": "0d0d011e8e787134bbe753edf60cf5c1ef9430af14cbabfc252698b437a9e8a4"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/indexing.wit",
+        "sha256": "a30b6d2f49238858d64ce9ebbf170cf2ceba1204df2dcaab3caa4f04e5735c87"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/injections.wit",
+        "sha256": "982adf23c080adb8716231f34ec8fb4059f77d3cc7529c4cae89ab341955c4df"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/inlay.wit",
+        "sha256": "7e0c71939ca54dd3656d126e82e37f2ae16cfbc4772b1c3fe586405300187ecc"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/io.wit",
+        "sha256": "acda1d68045d3332905a6482e600724bd156f8e91255f142fdc42ce0af80f005"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/language-features.wit",
+        "sha256": "43a22a03da12b5ce47cd3ad0ca49fd3c6ee262eeb5fbe950f4715f15d436cd6e"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/mcp.wit",
+        "sha256": "2f5c6c69d086a246f97529a1d9ad95a32daaf4fe637430e4b2f7dc56224fcaf5"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/plugin.wit",
+        "sha256": "e5666cecb72f9313bf5721d5b4e4c2460111f06546997eaabbcb74ae8c919609"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/providers.wit",
+        "sha256": "1c9e1984ec9b660b63c756c6d04090113060927a1cbb4ad856ccf80068b1fd4f"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/run-targets.wit",
+        "sha256": "b0056e09cb6ea13e5f088671141c5971b41603a1d7c13699a2d46543b6ded54e"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/run.wit",
+        "sha256": "4637f7432600c44832095df28c178cc947feca2e4d2516978b96a3c53c711d7a"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/search.wit",
+        "sha256": "152fcf03ebf3160eae26543c7f647b5cd40407240db61ff3715e536e24f7a0b2"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/semantic.wit",
+        "sha256": "2adeca8105f5fb6f895f6da7c97e1e517a2e45a0d9ad5fcbf38dae84093f203f"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/types.wit",
+        "sha256": "a76ecde3e5bf4386aa53e28a16b88eb6e6484ed67e6ee30722583386ab59819b"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/views.wit",
+        "sha256": "48f514ee6371a5fc50e1b27a758c8fc6f97e754db8a0bffa73b3b155237f037f"
+      },
+      {
+        "file": "sdk/rust/openidea-plugin/wit/workspace.wit",
+        "sha256": "ee36726be05f8f4bf580b4fff3e693c3234798594914a788abe84340ba7653ca"
+      },
+      {
+        "file": "wit/agents.wit",
+        "sha256": "6e5ce4b30a419142aefde219c474341f70948319396697fbef32db9e72671dc6"
+      },
+      {
+        "file": "wit/commit.wit",
+        "sha256": "e946b25bede2062f0ecf3a20b601c74b9e47ccd77415fe744fb6e6a81fbca672"
+      },
+      {
+        "file": "wit/completion-list.wit",
+        "sha256": "e526331083b0e836e2b1c805480dff4528f7bbc39543476116170add28de928f"
+      },
+      {
+        "file": "wit/database.wit",
+        "sha256": "8b903aa49816813dee490d224e6d627f7ca42060c825e533cb85158d99fbd7f9"
+      },
+      {
+        "file": "wit/decorations.wit",
+        "sha256": "21ad3281b84221340f3690f06256d7fa79c6447aadf0f8dcef8190624805e441"
+      },
+      {
+        "file": "wit/details.wit",
+        "sha256": "37b141d9b4714bc3c83d5b817bdab2d09df4e4630e66fdbffb702ebb074341f0"
+      },
+      {
+        "file": "wit/diagnostics.wit",
+        "sha256": "8c29348abdb4cd96b40fdb0097f1fed792366f20f02d591e3b6c6efd9f683138"
+      },
+      {
+        "file": "wit/endpoints.wit",
+        "sha256": "7931ff0979b519e6657d621807f9c46054b6aeac85252efbebac72b02ff8c3ca"
+      },
+      {
+        "file": "wit/events.wit",
+        "sha256": "1d95c518d2239b2c83529955b518d120b362bbe8ce60ab1d3f88c118057829e4"
+      },
+      {
+        "file": "wit/exports.wit",
+        "sha256": "61c5fa4a8dea36204dfdb46c0a2a7e8e491f0ab675e246acb8648be39a7e98cf"
+      },
+      {
+        "file": "wit/extensions.wit",
+        "sha256": "8d8d0d58a1514b6fbf596d2b648a8144bb89f1d9c693ad43ccefd7359ab390fa"
+      },
+      {
+        "file": "wit/file-actions.wit",
+        "sha256": "d3408e3b8c29abd52f606e044e0ea93f24b7c682848222884ef4ef89790f8624"
+      },
+      {
+        "file": "wit/fs.wit",
+        "sha256": "9cee37cb6f59827032a8863d4254e1eb633ad48eb3e671b7e90fb3da849f403d"
+      },
+      {
+        "file": "wit/host.wit",
+        "sha256": "8d72c05ebb982a03fa0827b388229e268a54a882640996a58a9ba9c2cfbf37e6"
+      },
+      {
+        "file": "wit/hover-actions.wit",
+        "sha256": "87ca56419a86f0ba07adbdb383c207a786f4813cc878482aea86bfef99a313f4"
+      },
+      {
+        "file": "wit/hover.wit",
+        "sha256": "0d0d011e8e787134bbe753edf60cf5c1ef9430af14cbabfc252698b437a9e8a4"
+      },
+      {
+        "file": "wit/indexing.wit",
+        "sha256": "a30b6d2f49238858d64ce9ebbf170cf2ceba1204df2dcaab3caa4f04e5735c87"
+      },
+      {
+        "file": "wit/injections.wit",
+        "sha256": "982adf23c080adb8716231f34ec8fb4059f77d3cc7529c4cae89ab341955c4df"
+      },
+      {
+        "file": "wit/inlay.wit",
+        "sha256": "7e0c71939ca54dd3656d126e82e37f2ae16cfbc4772b1c3fe586405300187ecc"
+      },
+      {
+        "file": "wit/io.wit",
+        "sha256": "acda1d68045d3332905a6482e600724bd156f8e91255f142fdc42ce0af80f005"
+      },
+      {
+        "file": "wit/language-features.wit",
+        "sha256": "43a22a03da12b5ce47cd3ad0ca49fd3c6ee262eeb5fbe950f4715f15d436cd6e"
+      },
+      {
+        "file": "wit/mcp.wit",
+        "sha256": "2f5c6c69d086a246f97529a1d9ad95a32daaf4fe637430e4b2f7dc56224fcaf5"
+      },
+      {
+        "file": "wit/plugin.wit",
+        "sha256": "e5666cecb72f9313bf5721d5b4e4c2460111f06546997eaabbcb74ae8c919609"
+      },
+      {
+        "file": "wit/providers.wit",
+        "sha256": "1c9e1984ec9b660b63c756c6d04090113060927a1cbb4ad856ccf80068b1fd4f"
+      },
+      {
+        "file": "wit/run-targets.wit",
+        "sha256": "b0056e09cb6ea13e5f088671141c5971b41603a1d7c13699a2d46543b6ded54e"
+      },
+      {
+        "file": "wit/run.wit",
+        "sha256": "4637f7432600c44832095df28c178cc947feca2e4d2516978b96a3c53c711d7a"
+      },
+      {
+        "file": "wit/search.wit",
+        "sha256": "152fcf03ebf3160eae26543c7f647b5cd40407240db61ff3715e536e24f7a0b2"
+      },
+      {
+        "file": "wit/semantic.wit",
+        "sha256": "2adeca8105f5fb6f895f6da7c97e1e517a2e45a0d9ad5fcbf38dae84093f203f"
+      },
+      {
+        "file": "wit/types.wit",
+        "sha256": "a76ecde3e5bf4386aa53e28a16b88eb6e6484ed67e6ee30722583386ab59819b"
+      },
+      {
+        "file": "wit/views.wit",
+        "sha256": "48f514ee6371a5fc50e1b27a758c8fc6f97e754db8a0bffa73b3b155237f037f"
+      },
+      {
+        "file": "wit/workspace.wit",
+        "sha256": "ee36726be05f8f4bf580b4fff3e693c3234798594914a788abe84340ba7653ca"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "file": "plugins/company/coldwave-brief/icon-theme.svg",
+      "sha256": "78c17eb508beae3937c9781b691950c9c77156aff6bfd942d75bbbc49c95b726"
+    },
+    {
+      "file": "plugins/company/coldwave-brief/locales/en.json",
+      "sha256": "ff50b5a472beb7813f2ebcc34b26ec44a0f8946ec600d932a75fac3fdece90f6"
+    },
+    {
+      "file": "plugins/company/coldwave-brief/locales/zh.json",
+      "sha256": "0055cb1679282d5c011342540cccb498455ac748bae5450b6d672405e3af1ef8"
+    },
+    {
+      "file": "plugins/company/coldwave-brief/plugin.toml",
+      "sha256": "b60e94cc7506b26d03b0b5ff5e3e6cf4f41c56fe5b27fed146608d589e504c1a"
+    },
+    {
+      "file": "plugins/company/coldwave-brief/settings.schema.json",
+      "sha256": "f5f36ee9bdaa400558d182def2a20d09ac15acf3a9e2924a6096c42fa5b2e416"
+    },
+    {
+      "file": "plugins/company/coldwave-brief/web/app.js",
+      "sha256": "ce7ade41934541c6c9bd630548200ae24455e4d5a27ae25c3965304e9b315579"
+    },
+    {
+      "file": "plugins/company/coldwave-brief/web/index.html",
+      "sha256": "9f0b52156d9e45e1bf51bbf19c8afa7ae48375ced1c7a5f66c330b7789711059"
+    },
+    {
+      "file": "plugins/company/coldwave-brief/web/rpc.js",
+      "sha256": "e66516b8eb8f3989b325f6fdbac5b1b8dbc103fd1121134d362a73f296b1a55d"
+    },
+    {
+      "file": "plugins/company/coldwave-brief/web/style.css",
+      "sha256": "6bedf305c578e7db8f203d949aa2e327a459e709e6e51e88ea074643a2bd19dc"
+    },
+    {
+      "file": "plugins/company/coldwave-brief/web/tests/workflow.test.mjs",
+      "sha256": "d9247a0165cabe09b0e4b5e5aba2e6cd790099ed6203bcd99ea06bc21440d41d"
+    },
+    {
+      "file": "plugins/company/coldwave-brief/web/text.js",
+      "sha256": "70cb7740bd9d13ab4200c0d9ec7deb315c602b0274ca3e98cabd904f496c1f02"
+    }
+  ]
+}

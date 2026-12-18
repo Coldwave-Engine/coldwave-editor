@@ -1,0 +1,131 @@
+/**
+ * "VS Code (Windows)" keymap: the macOS VS Code preset with ⌘ read as Ctrl,
+ * plus the bindings where VS Code's Windows defaults differ.
+ */
+import { vscodeMacos } from "./vscode-macos";
+
+/** `Meta` becomes `Ctrl`; a stroke that already uses Ctrl has no Windows spelling and is dropped. */
+function withCtrl(binding: string): string | null {
+  const strokes = binding.split(" ").map((s) => {
+    const parts = s.split("+");
+    if (parts.includes("Meta") && parts.includes("Ctrl")) return null;
+    return parts.map((p) => (p === "Meta" ? "Ctrl" : p)).join("+");
+  });
+  return strokes.includes(null) ? null : strokes.join(" ");
+}
+
+const translated = Object.fromEntries(
+  Object.entries(vscodeMacos).map(([id, keys]) => [id, keys.map(withCtrl).filter((k): k is string => k !== null)]),
+);
+
+export const vscodeWindows: Record<string, string[]> = {
+  ...translated,
+  "navigate.back": ["Alt+Left", "Button4"],
+  "navigate.forward": ["Alt+Right", "Button5"],
+  "find.replaceInFile": ["Ctrl+H"],
+  "find.next": ["F3"],
+  "find.previous": ["Shift+F3"],
+  "editor.scrollUp": ["Ctrl+Up"],
+  "editor.scrollDown": ["Ctrl+Down"],
+  "find.popup.nextResult": ["F3"],
+  "find.popup.previousResult": ["Shift+F3"],
+  "code.extendSelection": ["Alt+Shift+Right"],
+  "code.shrinkSelection": ["Alt+Shift+Left"],
+  "code.fold": ["Ctrl+Shift+["],
+  "code.unfold": ["Ctrl+Shift+]"],
+  "code.joinLines": [],
+  "file.openProject": ["Ctrl+K Ctrl+O"],
+  "editor.closeTab": ["Ctrl+W", "Ctrl+F4"],
+  "toolwindow.closeContent": ["Ctrl+W", "Ctrl+F4"],
+  "editor.nextTab": ["Ctrl+PageDown"],
+  "editor.prevTab": ["Ctrl+PageUp"],
+  "db.nextResultTab": ["Ctrl+PageDown"],
+  "db.previousResultTab": ["Ctrl+PageUp"],
+  "window.toggleFullScreen": ["F11"],
+  "project.rename": ["F2"],
+  "project.delete": ["Delete"],
+  "db.drop": ["Delete"],
+  "project.copyAbsolutePath": ["Alt+Shift+C"],
+  "project.open": [],
+  "project.openInRightSplit": ["Ctrl+Enter"],
+  // Editing extras, image viewer (keyWhen: image focused) and Markdown editor layouts
+  "code.cyclicExpandWord": [],
+  "code.cyclicExpandWordBackward": [],
+  "editor.copyReference": [],
+  "code.pasteAsPlainText": [],
+  "code.expressionTypeInfo": [],
+  "code.implementMethods": [],
+  "code.overrideMethods": [],
+  "image.zoomIn": [],
+  "image.zoomOut": [],
+  "image.actualSize": [],
+  "image.fitToWindow": [],
+  "image.toggleChessboard": [],
+  "markdown.editorOnly": [],
+  "markdown.editorAndPreview": ["Ctrl+K V"],
+  "markdown.previewOnly": ["Ctrl+Shift+V"],
+  // Agents (VS Code's chat: Ctrl+Shift+I)
+  "agents.newTask": ["Ctrl+Shift+I"],
+  "agents.focusInput": ["Ctrl+L"],
+  "agents.cycleEffort": ["Alt+T"],
+  "agents.showToolWindow": [],
+  "agents.sendToAgent": [],
+  "studio.layout.toggle": ["Ctrl+Alt+Shift+0"],
+  "studio.layout.focus": ["Ctrl+Alt+C"],
+  // Code's keys: the text's only while it has the focus in Code.
+  "studio.code.why": ["Alt+W"],
+  "studio.code.keepHere": ["Alt+K"],
+  "studio.code.notHere": ["Alt+N"],
+  "studio.trial.placeAfter": ["Alt+Down"],
+  "studio.trial.placeBefore": ["Alt+Up"],
+  "studio.code.pointAtLine": ["Ctrl+L"],
+  // A game's script: where the game names what the caret is on, and renaming it there (theirs while a script has the focus).
+  "studio.code.uses": ["Alt+Shift+F12"],
+  "studio.code.rename": ["F2"],
+  // Over the game, as in every player: these win there over the same keys elsewhere.
+  "studio.game.playPause": ["Space", "K", "Ctrl+Enter"],
+  "studio.clearSelection": ["Escape"],
+  "studio.game.stepBack": [",", "J"],
+  "studio.game.step": [".", "L"],
+  "studio.pause.continue": ["F5"],
+  "studio.pause.over": ["F10"],
+  "studio.pause.into": ["F11"],
+  "studio.pause.out": ["Shift+F11"],
+  "studio.conversation.toggle": ["C"],
+  "studio.step.undo": ["Ctrl+Z"],
+  "studio.step.redo": ["Ctrl+Shift+Z"],
+  "studio.thing.delete": ["Backspace", "Delete"],
+  "studio.thing.duplicate": ["Ctrl+D"],
+  "studio.shortcuts": ["Shift+/"],
+  "studio.find.open": ["Ctrl+K"],
+  "studio.export": ["Ctrl+E"],
+  "studio.assets.viewOpened": ["V"],
+  "studio.thing.addEmpty": ["Shift+A"],
+  "studio.view.frame": ["F"],
+  "studio.view.fit": ["Ctrl+0"],
+  "studio.view.actual": ["Ctrl+1"],
+  "studio.tool.select": ["V"],
+  "studio.tool.pan": ["H"],
+  "studio.tool.move": ["M"],
+  "studio.tool.rotate": ["T"],
+  "studio.tool.scale": ["S"],
+  "studio.tool.measure": ["R"],
+  "studio.tool.why": ["W"],
+  "studio.thing.grab": ["G"],
+  "studio.thing.resize": [],
+  "studio.tiles.brush": ["B"],
+  "studio.tiles.erase": ["E"],
+  "studio.tiles.fill": ["G"],
+  "studio.tiles.rectangle": ["U"],
+  "studio.tiles.smaller": ["["],
+  "studio.tiles.larger": ["]"],
+  "studio.tiles.stop": ["Escape"],
+  "studio.nudge.left": ["Left"],
+  "studio.nudge.leftFar": ["Shift+Left"],
+  "studio.nudge.right": ["Right"],
+  "studio.nudge.rightFar": ["Shift+Right"],
+  "studio.nudge.up": ["Up"],
+  "studio.nudge.upFar": ["Shift+Up"],
+  "studio.nudge.down": ["Down"],
+  "studio.nudge.downFar": ["Shift+Down"],
+};

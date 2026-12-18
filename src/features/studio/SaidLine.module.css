@@ -1,0 +1,93 @@
+/* What the game said: one line under the transport, and the list of them over the rail. */
+
+.anchor {
+  position: relative;
+}
+
+.said {
+  display: flex;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.line,
+.more,
+.row {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.line {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--mn);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more {
+  flex: none;
+  white-space: nowrap;
+}
+
+.line:not(:disabled):hover,
+.more:hover,
+.row:not(:disabled):hover .place {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.line:focus-visible,
+.more:focus-visible,
+.row:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 2px;
+}
+
+.list {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  width: min(640px, 80vw);
+  max-height: 320px;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  overflow-y: auto;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  background: var(--s2);
+  color: var(--ink);
+  font-family: var(--mn);
+  font-size: 11px;
+  line-height: 22px;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.place {
+  flex: none;
+  width: 144px;
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}

@@ -1,0 +1,30 @@
+# The secret scan of the public editor's tree (tools/public_tree/public_tree): gitleaks' own
+# rules, less the made-up values below. Each was read where it is written; none is a secret.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Keys made for tests: the database and SSH crates' fixtures, never used anywhere but their tests"
+paths = [
+    '''^crates/ide-db/tests/fixtures/snowflake/''',
+    '''^crates/ide-ssh/tests/fixtures/ssh/''',
+]
+
+[[allowlists]]
+description = "Recorded agent sessions (message ids, a turn's attribution id), a WebSocket handshake's nonce, a key's PEM label in a parser, and tests' made-up tokens and credentials"
+regexTarget = "line"
+regexes = [
+    '''Sec-WebSocket-Key["\s:,]+dGhlIHNhbXBsZSBub25jZQ==''',
+    '''-----BEGIN PRIVATE KEY-----\)"\)''',
+    '''sk-proj-1234567890abcdefghij''',
+    '''glpat-(?:abcdefghijklmnopqrst|1234567890abcdefghij)''',
+    '''-u bob:secret''',
+    '''nkey='Shift\+Escape''',
+    '''key: "f004d79a30f9e787420394b2cf15f80fdac669408f8330b14290b50aad67f20a"''',
+    '''"turnAttributionKey":"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"''',
+]
+
+[[allowlists]]
+description = "An agent's message ids in recorded sessions (crates/ide-agent/tests/fixtures)"
+regexTarget = "match"
+regexes = ['''msg_01[A-Za-z0-9]{22}''']

@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""The public editor's commits, made from a commit of this repository and checked.
+
+The engine's `tools/public_tree` in the editor's shape: the same steps and checks, with
+upstream's files (the fork's) as the files another project wrote.
+
+    tools/public_tree/public_tree OUT --email ADDRESS [--commit REV] [--date WHEN] [--onto PUBLIC]
+
+Without --onto it makes OUT (a folder that is not there yet) a fresh repository with ONE
+commit: the tree of REV (origin/main when left out) less EXCLUDED, written by the company,
+with no parent, no signature and nothing of this repository's history.
+
+With --onto PUBLIC (a clone of the public repository, clean and on main) OUT is not used: it
+writes REV's tree less EXCLUDED as ONE new commit on top of PUBLIC's HEAD, by the company and
+unsigned. This repository stays the main line; the public one receives these exports.
+
+Each commit's message is "Coldwave editor VERSION, DATE", a blank line, then the trailer
+`Exported-from: <REV's full hash>`, which is how a maintainer finds the source (a hash shows
+no content). An export adds one `Co-authored-by: Name <address>` trailer for each outside
+contributor: an author of a commit after the previous export's `Exported-from` (read from
+PUBLIC's HEAD) up to REV whose address is neither the company's nor on the maintainers' list,
+which is kept outside every repository like the list of private names
+(~/.config/coldwave/maintainers, or the file COLDWAVE_MAINTAINERS names; one address a line,
+`#` starts a comment). An export is refused when PUBLIC is not clean or not on main, when its
+HEAD names no `Exported-from`, or when REV does not descend from it.
+
+Then it checks what it made, and exits 1 with the commit left to look at when a check refuses:
+
+- the gate's `public` stage, the made tree's own `scripts/public`, with the list of private
+  names (without the list it refuses: the stage would check paths and addresses only), over
+  the tree and over the commit's message;
+- a secret scan, `gitleaks git` with `gitleaks.toml` beside this file (without gitleaks it
+  refuses);
+- an address of a person (`name@host`) in a file of ours: only the company's and made-up
+  ones (`example.*`, `.invalid`) may be written. A file upstream wrote keeps its authors'
+  (the fork tool's list, UPSTREAM_PATHS);
+- a dependency taken from a git repository that is not the company's or upstream's (SOURCES):
+  a person's account is not a place a public editor depends on;
+- the commit's tree is REV's less EXCLUDED, file for file;
+- every commit of the history is by the company as author and committer, unsigned, with one
+  parent except the first.
+
+It pushes nothing and adds no remote; after an export it prints the push for the owner to
+run. The address has no default: a maintainer names the company's (a no-reply one), and it
+is written nowhere in this repository.
+"""
+import argparse
+from datetime import datetime
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+COMPANY = "JOYDLE INTERACTIVE LTD"
+TITLE = "Coldwave editor {version}, {day}"
+EXPORTED_FROM = "Exported-from"
+
+# What the private repository has and the public one does not: a path (a folder ends in
+# `/`) and why. A path here that REV does not have stops the run, so the list stays true.
+EXCLUDED = {
+    "PRODUCT.md": "upstream's brief for its own product, its users and its brand: it describes upstream's editor, not this one",
+    "docs/superpowers/": "two working plans written for a coding agent during one feature; how the editor works is in docs/fork",
+    "e2e/fixtures/studio/car-3d-r258.json": "a 2 MB recording made for a later switch (e2e/carRecording.ts still names car-3d.json): nothing reads it yet",
+    "experiments/": "a dated spike of the browser view, kept for its evidence; nothing builds, runs or reads it, and the view it tried is in src/features/browser",
+}
+
+# The files another project wrote, carried as it wrote them: upstream's, as the fork tool
+# lists them (the gate's `public` stage reads the same list).
+UPSTREAM_PATHS = ".coldwave/upstream-paths.txt"
+# The places a public editor may take a dependency from by git: the company's repositories,
+# and upstream's own public forks, which upstream's tree already names.
+SOURCES = re.compile(r"https://github\.com/(?:joydle|l0ng-ai)/")
+ADDRESS = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I)
+MADE_UP = re.compile(r"@(?:[\w.-]+\.)?example\.\w+$|\.invalid$|@joydle\.dev$", re.I)
+# A picture's name at a scale (`icon@2x.png`) has the shape of an address and is not one.
+PICTURE = re.compile(r"\.(?:png|svg|jpe?g|webp|ico|gif)$", re.I)
+# Third-party notices this repository carries as their authors wrote them.
+NOTICES = ("plugins/company/coldwave-atelier/notices/",)
+GIT_SOURCE = re.compile(r"git\s*=\s*\"([^\"]+)\"")
+# No hook, signature or template of this machine reaches a commit.
+GIT = ("git", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=", "-c", "init.templateDir=")
+
+
+def run(*args, cwd=None, env=None, feed=None):
+    return subprocess.run(args, cwd=cwd, env=env, input=feed, capture_output=True, text=True, errors="replace")
+
+
+def must(*args, **how):
+    done = run(*args, **how)
+    if done.returncode:
+        sys.exit(f"public_tree: `{' '.join(args)}` failed:\n{(done.stderr or done.stdout).strip()}")
+    return done.stdout
+
+
+def exported_from(message):
+    """The private commit a public commit's message names: its one `Exported-from:` trailer in
+    the last paragraph, or None."""
+    paragraphs = message.strip().split("\n\n")
+    if len(paragraphs) < 2:
+        return None
+    found = re.findall(rf"^{EXPORTED_FROM}: ([0-9a-f]{{40}})$", paragraphs[-1], re.M)
+    return found[0] if len(found) == 1 else None
+
+
+def maintainers(path):
+    """The maintainers' addresses, lower-cased, from the list kept outside every repository."""
+    if not path.is_file():
+        sys.exit(f"public_tree: no list of maintainers' addresses at {path} (or name one with COLDWAVE_MAINTAINERS): "
+                 "without it every author would be credited as an outside contributor")
+    return {line.split("#", 1)[0].strip().lower() for line in path.read_text().splitlines()} - {""}
+
+
+def coauthors(authors, known):
+    """`Co-authored-by:` trailers for the outside contributors among `authors` ((name, address)
+    of each commit, oldest first): one each, in the order of their first commit."""
+    seen, lines = set(), []
+    for name, address in authors:
+        if address.lower() in known or address.lower() in seen:
+            continue
+        seen.add(address.lower())
+        lines.append(f"Co-authored-by: {name} <{address}>")
+    return lines
+
+
+def message(version, day, rev, credited=()):
+    return "\n".join((TITLE.format(version=version, day=day), "", f"{EXPORTED_FROM}: {rev}", *credited)) + "\n"
+
+
+def tree_of(repo, rev):
+    """The tree REV less EXCLUDED would have, as git names it (no file is written)."""
+    have = set(must("git", "ls-tree", "-r", "--name-only", rev, cwd=repo).splitlines())
+    for path in EXCLUDED:
+        if not any(name == path or (path.endswith("/") and name.startswith(path)) for name in have):
+            sys.exit(f"public_tree: EXCLUDED names {path}, which {rev} does not have: take it off the list")
+    with tempfile.TemporaryDirectory() as scratch:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(scratch, "index")))
+        must("git", "read-tree", rev, cwd=repo, env=env)
+        must("git", "rm", "-r", "-q", "--cached", "--", *EXCLUDED, cwd=repo, env=env)
+        return must("git", "write-tree", cwd=repo, env=env).strip()
+
+
+def write(repo, rev, folder):
+    """REV's files less EXCLUDED into `folder`, whose files (all but .git) go first; the
+    workspace's version."""
+    for entry in folder.iterdir():
+        if entry.name != ".git":
+            shutil.rmtree(entry) if entry.is_dir() and not entry.is_symlink() else entry.unlink()
+    archive = subprocess.run(["git", "archive", "--format=tar", rev], cwd=repo, capture_output=True)
+    if archive.returncode or subprocess.run(["tar", "-x", "-C", str(folder)], input=archive.stdout).returncode:
+        sys.exit("public_tree: could not write the tree out")
+    for path in EXCLUDED:
+        target = folder / path
+        shutil.rmtree(target) if target.is_dir() else target.unlink()
+    return re.search(r'^version = "([^"]+)"', (folder / "Cargo.toml").read_text(), re.M).group(1)
+
+
+def commit(folder, identity, text):
+    # Every file written is one of REV's, so one the repository ignores is added all the same.
+    must(*GIT, "add", "-A", "-f", cwd=folder)
+    must(*GIT, "commit", "-q", "-F", "-", cwd=folder, env=identity, feed=text)
+    return len(must("git", "ls-files", cwd=folder).splitlines())
+
+
+def previous_export(repo, rev, public):
+    """The private commit PUBLIC's HEAD was exported from; refuses what an export may not be on."""
+    if run("git", "status", "--porcelain", "--ignored", cwd=public).stdout.strip():
+        sys.exit(f"public_tree: {public} is not clean (nothing changed, untracked or ignored may be there)")
+    if run("git", "symbolic-ref", "--short", "-q", "HEAD", cwd=public).stdout.strip() != "main":
+        sys.exit(f"public_tree: {public} is not on main")
+    before = exported_from(must("git", "log", "-1", "--format=%B", cwd=public))
+    if not before:
+        sys.exit(f"public_tree: {public}'s HEAD names no `{EXPORTED_FROM}:` commit: it is not an export of this repository")
+    if run("git", "cat-file", "-e", f"{before}^{{commit}}", cwd=repo).returncode:
+        sys.exit(f"public_tree: the previous export's commit {before} is not in this repository")
+    if before == rev:
+        sys.exit(f"public_tree: {rev[:9]} is the commit the previous export was made from: nothing to export")
+    if run("git", "merge-base", "--is-ancestor", before, rev, cwd=repo).returncode:
+        sys.exit(f"public_tree: {rev[:9]} does not descend from the previous export's {before[:9]}")
+    return before
+
+
+def stage(out, where):
+    """What the tree's own `public` stage says of the repository at `where`, or nothing."""
+    done = run(sys.executable, "-I", str(out / "scripts/public"), cwd=where)
+    said = done.stdout.strip().splitlines()
+    if any(line.startswith("no list of private names") for line in said):
+        return ["the list of private names is not on this machine: the stage checked paths and addresses only"]
+    return said if done.returncode else []
+
+
+def checks(out, identity, tree):
+    """Every refusal, as lines."""
+    bad = [f"public: {line}" for line in stage(out, out)]
+    with tempfile.TemporaryDirectory() as scratch:
+        # The stage reads commits since origin/main, which a first commit has none of: the
+        # message is held to it as a file of a repository of its own.
+        must("git", "init", "-q", cwd=scratch)
+        Path(scratch, "message").write_text(must("git", "log", "-1", "--format=%B", cwd=out))
+        must("git", "add", "message", cwd=scratch)
+        bad += [f"public, the commit's message: {line}" for line in stage(out, scratch)]
+    if shutil.which("gitleaks"):
+        config = Path(__file__).with_name("gitleaks.toml")
+        done = run("gitleaks", "git", "--no-banner", "--redact", "-v", "--config", str(config), str(out))
+        if done.returncode:
+            found = re.findall(r"^File:\s+(.*)\n^Line:\s+(\d+)", done.stdout, re.M)
+            rules = re.findall(r"^RuleID:\s+(.*)", done.stdout, re.M)
+            bad += [f"gitleaks: {path}:{line}: {rule}" for (path, line), rule in zip(found, rules)]
+            bad += [] if found else [f"gitleaks: {(done.stderr or done.stdout).strip()[-300:]}"]
+    else:
+        bad.append("gitleaks is not installed: no secret scan ran (brew install gitleaks)")
+    listed = out / UPSTREAM_PATHS
+    theirs = frozenset(listed.read_text().splitlines()) if listed.is_file() else frozenset()
+    for line in must("git", "grep", "-I", "-n", "-o", "-P", "--no-color", ADDRESS.pattern, cwd=out).splitlines():
+        path, number, address = line.split(":", 2)
+        if path in theirs or path == UPSTREAM_PATHS or path.startswith(NOTICES):
+            continue
+        if not MADE_UP.search(address) and not PICTURE.search(address):
+            bad.append(f"{path}:{number}: a person's address")
+    for path in must("git", "ls-files", "Cargo.toml", "*/Cargo.toml", cwd=out).splitlines():
+        for number, text in enumerate((out / path).read_text().splitlines(), 1):
+            for source in GIT_SOURCE.findall(text.split("#", 1)[0]):
+                if not SOURCES.match(source):
+                    bad.append(f"{path}:{number}: a dependency from a repository that is not the company's ({source})")
+    made = must("git", "rev-parse", "HEAD^{tree}", cwd=out).strip()
+    if made != tree:
+        bad.append(f"the commit's tree {made[:9]} is not the source's less EXCLUDED ({tree[:9]})")
+    commits = must("git", "log", "--format=%an|%ae|%cn|%ce|%G?|%P", cwd=out).splitlines()
+    name, email = identity["GIT_AUTHOR_NAME"], identity["GIT_AUTHOR_EMAIL"]
+    by = f"{name}|{email}|{name}|{email}|N|"
+    if not commits or commits[-1] != by or any(not c.startswith(by) or len(c[len(by):].split()) != 1 for c in commits[:-1]):
+        bad.append(f"the history is not unsigned commits by the company, each with one parent but the first: {commits[:3]}")
+    return bad
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("out", type=Path, nargs="?", help="the new repository's folder (not used with --onto)")
+    parser.add_argument("--email", required=True, help="the company's address for the commit (a maintainer names it)")
+    parser.add_argument("--commit", default="origin/main")
+    parser.add_argument("--date", help="the commit's date and time, ISO 8601 (now when left out)")
+    parser.add_argument("--onto", type=Path, help="a clean clone of the public repository on main, to export onto")
+    args = parser.parse_args()
+    repo = must("git", "rev-parse", "--show-toplevel", cwd=Path(__file__).parent).strip()
+    rev = must("git", "rev-parse", "--verify", f"{args.commit}^{{commit}}", cwd=repo).strip()
+    identity = dict(
+        os.environ,
+        GIT_AUTHOR_NAME=COMPANY, GIT_COMMITTER_NAME=COMPANY,
+        GIT_AUTHOR_EMAIL=args.email, GIT_COMMITTER_EMAIL=args.email,
+        GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+    )
+    when = datetime.now().astimezone()
+    if args.date:
+        try:
+            when = datetime.fromisoformat(args.date)
+        except ValueError:
+            sys.exit(f"public_tree: --date {args.date} is not an ISO 8601 date (such as 2026-12-11T09:00:00+00:00)")
+        identity.update(GIT_AUTHOR_DATE=when.isoformat(), GIT_COMMITTER_DATE=when.isoformat())
+    day = when.date().isoformat()
+    tree = tree_of(repo, rev)
+    if args.onto:
+        out = args.onto.resolve()
+        if not (out / ".git").exists():
+            sys.exit(f"public_tree: {out} is not a clone of the public repository")
+        before = previous_export(repo, rev, out)
+        known = maintainers(Path(os.environ.get("COLDWAVE_MAINTAINERS") or Path.home() / ".config/coldwave/maintainers"))
+        log = must("git", "log", "--reverse", "--format=%an%x00%ae", f"{before}..{rev}", cwd=repo)
+        credited = coauthors((line.split("\0", 1) for line in log.splitlines()), known | {args.email.lower()})
+        version = write(repo, rev, out)
+        files = commit(out, identity, message(version, day, rev, credited))
+        print(f"{out}: one commit of {rev[:8]} onto the export of {before[:8]}, {files} files, "
+              f"{len(credited)} outside contributors credited")
+    else:
+        if not args.out:
+            parser.error("OUT is needed without --onto")
+        out = args.out.resolve()
+        if out.exists():
+            sys.exit(f"public_tree: {out} is there already: name a folder that is not")
+        if Path(repo) in (out, *out.parents):
+            sys.exit("public_tree: OUT is inside this repository: name a folder outside it")
+        out.mkdir(parents=True)
+        version = write(repo, rev, out)
+        must(*GIT, "init", "-q", "-b", "main", cwd=out)
+        files = commit(out, identity, message(version, day, rev))
+        size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file() and ".git" not in f.relative_to(out).parts)
+        packed = sum(f.stat().st_size for f in (out / ".git").rglob("*") if f.is_file())
+        print(f"{out}: one commit of {rev[:8]}, {files} files, {size / 1e6:.1f} MB as files, {packed / 1e6:.1f} MB as git keeps them")
+    for path, why in EXCLUDED.items():
+        print(f"left out: {path} ({why})")
+    bad = checks(out, identity, tree)
+    for line in bad:
+        print(f"REFUSED: {line}")
+    if bad:
+        undo = f" Undo the commit with `git -C {out} reset --hard HEAD~1`." if args.onto else ""
+        print(f"{len(bad)} refusals: the tree is not ready to be public. Nothing was pushed.{undo}")
+        return 1
+    print("public stage, secret scan, addresses, dependencies, the tree and the history's identity: all pass. Nothing was pushed.")
+    if args.onto:
+        print(f"To publish it: git -C {out} push origin main")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "member_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 32768
+    },
+    "client_id": {
+      "type": "string",
+      "maxLength": 128
+    }
+  },
+  "required": ["member_id", "text", "client_id"],
+  "additionalProperties": false
+}

@@ -1,0 +1,28 @@
+/* The key map under "Click to play": the action, then its keys, as values. */
+.map {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--space-3);
+  row-gap: var(--space-0-5);
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--stage-line);
+  text-align: left;
+}
+
+.map[data-several] {
+  grid-template-columns: auto auto auto;
+}
+
+.line {
+  display: contents;
+}
+
+.action {
+  font-family: var(--font-mono);
+  color: var(--stage-fg);
+}
+
+.keys {
+  font-family: var(--font-mono);
+}

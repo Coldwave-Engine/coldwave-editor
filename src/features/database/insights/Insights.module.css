@@ -1,0 +1,168 @@
+.workspace {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  gap: calc(var(--space-2) / 2);
+  padding: calc(var(--space-2) / 2);
+  container-type: size;
+}
+.actionsPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  width: min(360px, calc(100vw - var(--space-4) * 2));
+  padding: var(--space-3);
+  overflow: auto;
+}
+.actionsPanel button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.exportControls > button:first-child {
+  flex-basis: 100%;
+}
+.libraryButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  color: var(--fg-secondary);
+}
+.exportControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.canvas {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.withDrill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 35%);
+  gap: var(--space-3);
+  flex: 1;
+  min-height: 0;
+}
+.drill {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-popup-large);
+  padding: var(--space-4);
+  overflow: auto;
+  min-width: 0;
+}
+.drill header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drill h3 {
+  margin: var(--space-2) 0;
+  font-size: var(--fs-input-large);
+  font-weight: 550;
+}
+.secondary {
+  font-size: var(--fs-small);
+  color: var(--fg-secondary);
+  line-height: 1.6;
+}
+.drillTable {
+  overflow: auto;
+}
+.drillTable table {
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  width: 100%;
+}
+.drillTable th,
+.drillTable td {
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+.drillTable td {
+  font-family: var(--font-mono);
+  user-select: text;
+}
+.library {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.library label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.savedList {
+  max-height: 60vh;
+  overflow: auto;
+}
+.saved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+.savedButtons {
+  display: flex;
+  gap: var(--space-2);
+}
+.saved details {
+  width: 100%;
+  font-size: var(--fs-small);
+  color: var(--fg-secondary);
+}
+.saved pre {
+  white-space: pre-wrap;
+  max-height: 180px;
+  overflow: auto;
+}
+.queryPreview {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 240px;
+  padding: var(--space-3);
+  background: var(--bg-editor);
+  font-family: var(--font-mono);
+}
+.error {
+  color: var(--danger);
+  padding: var(--space-3);
+  font-size: var(--fs-small);
+}
+.empty {
+  padding: var(--space-4);
+  color: var(--fg-secondary);
+}
+.workspace button:focus-visible,
+.drillTable:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@container (max-width:760px) {
+  .withDrill {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .withDrill > div {
+    min-height: calc(var(--insight-plot-min) + 200px);
+  }
+  .drill {
+    flex-shrink: 0;
+    max-height: 360px;
+  }
+}

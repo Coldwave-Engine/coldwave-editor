@@ -1,0 +1,230 @@
+.home {
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--openidea-fg);
+  background: var(--openidea-bg);
+  font: var(--openidea-font-size-small, 12px) var(--openidea-font-ui, system-ui);
+}
+.header {
+  height: max(
+    var(--openidea-header-height, 34px),
+    var(--openidea-corner-inset-height, var(--openidea-header-height, 34px))
+  );
+  min-height: max(
+    var(--openidea-header-height, 34px),
+    var(--openidea-corner-inset-height, var(--openidea-header-height, 34px))
+  );
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--openidea-space-2, 8px);
+  padding: 0 var(--openidea-space-2, 8px);
+  padding-right: max(var(--openidea-space-2, 8px), var(--openidea-corner-inset-width, 64px));
+  border-bottom: 1px solid var(--openidea-border);
+  background: var(--openidea-bg-header);
+}
+.header h1 {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--openidea-fg-strong);
+  font-size: inherit;
+  font-weight: 600;
+}
+.mark {
+  width: var(--openidea-control-height-small, 20px);
+  height: var(--openidea-control-height-small, 20px);
+  color: var(--openidea-accent);
+  flex: 0 0 var(--openidea-control-height-small, 20px);
+}
+.actions,
+.recents {
+  width: min(100%, 760px);
+  align-self: center;
+  box-sizing: border-box;
+}
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: var(--openidea-space-3, 12px) var(--openidea-space-2, 8px);
+}
+.actions button {
+  height: var(--openidea-button-height, 28px);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--openidea-border);
+  border-radius: var(--openidea-radius-control, 4px);
+  color: var(--openidea-fg);
+  background: var(--openidea-bg-elevated);
+  font: inherit;
+  cursor: pointer;
+}
+.actions button:hover {
+  background: var(--openidea-bg-hover);
+}
+.primary {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--openidea-space-2, 8px);
+}
+.primary svg {
+  color: var(--openidea-accent);
+  flex: none;
+}
+.primary span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.open {
+  width: var(--openidea-button-height, 28px);
+  flex: 0 0 var(--openidea-button-height, 28px);
+  padding: 5px;
+}
+.recents {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 4px 5px var(--openidea-space-3, 12px);
+}
+.recents h2 {
+  margin: 0 6px 10px;
+  color: var(--openidea-fg-muted);
+  font-size: var(--openidea-font-size-tiny, 11px);
+  font-weight: 500;
+}
+.search {
+  box-sizing: border-box;
+  width: calc(100% - 12px);
+  height: var(--openidea-field-height, 28px);
+  margin: 0 6px var(--openidea-space-2, 8px);
+  padding: 0 var(--openidea-space-2, 8px);
+  border: 1px solid var(--openidea-border);
+  border-radius: var(--openidea-radius-control, 4px);
+  color: var(--openidea-fg);
+  background: var(--openidea-bg-input);
+  font: inherit;
+}
+.search::placeholder {
+  color: var(--openidea-fg-muted);
+}
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.row {
+  width: 100%;
+  min-height: var(--openidea-list-row-height, var(--openidea-row-height, 24px));
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--openidea-space-2, 8px);
+  align-items: start;
+  padding: var(--openidea-space-2, 8px) 6px;
+  border: 0;
+  border-radius: var(--openidea-radius-row, 4px);
+  color: var(--openidea-fg);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.row:hover:not(:disabled) {
+  background: var(--openidea-bg-hover);
+}
+.row:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.row[aria-busy="true"] {
+  opacity: 1;
+  background: var(--openidea-bg-selected);
+}
+.fileIcon {
+  margin-top: 1px;
+  color: var(--openidea-fg-muted);
+  flex: 0 0 16px;
+}
+.row[aria-busy="true"] .fileIcon {
+  color: var(--openidea-accent);
+}
+.details {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+.name,
+.path {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.name {
+  color: var(--openidea-fg-strong);
+  font-weight: 500;
+}
+.path,
+.meta {
+  color: var(--openidea-fg-muted);
+  font-size: var(--openidea-font-size-tiny, 11px);
+}
+.meta {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.meta:empty {
+  display: none;
+}
+.empty {
+  margin: 12px 6px;
+  color: var(--openidea-fg-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.empty p {
+  margin: 0 0 5px;
+}
+.error {
+  margin: 8px 6px;
+  color: var(--openidea-danger);
+  font-size: var(--openidea-font-size-small, 12px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.home button:focus-visible,
+.search:focus-visible {
+  outline: 2px solid var(--openidea-focus-ring);
+  outline-offset: -2px;
+}
+
+.retry {
+  min-height: var(--openidea-button-height, 28px);
+  margin: 0 6px var(--openidea-space-2, 8px);
+  padding: 0 var(--openidea-space-2, 8px);
+  border: 1px solid var(--openidea-border);
+  border-radius: var(--openidea-radius-control, 4px);
+  color: var(--openidea-fg);
+  background: var(--openidea-bg-elevated);
+  font: inherit;
+  cursor: pointer;
+}
+.retry:hover:not(:disabled) {
+  background: var(--openidea-bg-hover);
+}
+.retry:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

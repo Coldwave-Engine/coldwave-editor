@@ -1,0 +1,227 @@
+/* The text among a game's files, as code frame 1 draws it: what upstream's editor and its tabs
+   draw takes the kit's look here. The tabs are a row of 32 on the second surface, the one in
+   front on the first and heavier; the text is 12 on 18 in the code face, its numbers 11 in the
+   fourth ink; syntax is weight and the four inks, with one hue for a name that lives in the
+   game (a string). Nothing stands over the text's corner: the problems are the dock's. */
+:root[data-studio-layout] [data-editor-area] {
+  --fs-code: 12px;
+  --lh-code: 18px;
+  --fg-editor: var(--ink2);
+  --bg-current-line: var(--s2);
+  /* The numbers in the third ink, as frame.css .vx-l .g. */
+  --fg-line-number: var(--ink3);
+  --fg-line-number-current: var(--ink);
+  --border-gutter: transparent;
+  --border-indent-guide: var(--ln2);
+  --syn-keyword: var(--ink);
+  --syn-keyword-bold: 600;
+  --syn-literal: var(--ink);
+  --syn-literal-bold: 600;
+  --syn-builtin: var(--ink);
+  --syn-function: var(--ink);
+  --syn-function-call: var(--ink2);
+  --syn-number: var(--ink);
+  --syn-string: var(--nm);
+  --syn-comment: var(--ink3);
+  --syn-comment-style: normal;
+  --syn-type: var(--ink3);
+  --syn-constant: var(--ink);
+  --syn-constant-italic: normal;
+  --syn-variable: var(--ink2);
+  --syn-property: var(--ink2);
+  --syn-param: var(--ink2);
+  --syn-punct: var(--ink2);
+}
+
+:root[data-studio-layout] [data-editor-area] .cm-editor {
+  background: var(--s1);
+  color: var(--ink2);
+}
+
+:root[data-studio-layout] [data-editor-area] .cm-content {
+  padding-top: 6px;
+}
+
+:root[data-studio-layout] [data-editor-area] .cm-gutters {
+  border-right: 0;
+  background: var(--s1);
+}
+
+/* After the numbers, 14 to the text: the change bar, then the fold marks in what is left. */
+:root[data-studio-layout] [data-editor-area] .cm-gutters .cm-foldGutter {
+  width: 7.5px;
+}
+
+:root[data-studio-layout] [data-editor-area] .cm-gutters .cm-foldGutter .cm-gutterElement {
+  overflow: visible;
+}
+
+/* The numbers end 46 from the text's left edge and the text starts at 60. */
+:root[data-studio-layout] [data-editor-area] .cm-gutters .cm-lineNumbers .cm-gutterElement {
+  min-width: 46px;
+  padding: 0 0 0 20px;
+  font-size: 11px;
+}
+
+:root[data-studio-layout] [data-editor-area] .cm-openidea-corner {
+  /* Upstream places it with a style of its own on the element. */
+  display: none !important;
+}
+
+/* The text scrolls on code frame 1's thumb: 3 wide in the fourth surface, 2 clear of the seam. */
+:root[data-studio-layout] [data-editor-area] .cm-openidea-overviewThumb {
+  right: 2px;
+  width: 3px;
+  border-radius: 1.5px;
+  background: var(--s4);
+}
+:root[data-studio-layout] [data-editor-area] .cm-openidea-overview-onThumb .cm-openidea-overviewThumb {
+  background: var(--ln3);
+}
+
+/* The tabs. */
+:root[data-studio-layout] [data-editor-area] div:has(> [role="tablist"][aria-label]) {
+  height: 32px;
+  min-height: 32px;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--ln);
+  background: var(--s2);
+  box-shadow: none;
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] {
+  height: 32px;
+  align-items: flex-start;
+  /* Edge to edge: a tab's line is the next one's left edge. */
+  gap: 0;
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] > div {
+  height: 31px;
+  border-right: 1px solid var(--ln);
+  border-radius: 0;
+  background: none;
+  color: var(--ink3);
+  font: 400 12px/16px var(--ui);
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] > div:hover {
+  color: var(--ink);
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] > div:has(> [aria-selected="true"]) {
+  height: 32px;
+  background: var(--s1);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] [role="tab"] {
+  height: 100%;
+  gap: var(--space-1-5);
+  padding: 0 12px;
+  color: inherit;
+  font: inherit;
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] [aria-selected="true"] {
+  /* 6, then the close (14 in a box of 18), then 6 to the tab's line. */
+  padding-right: 30px;
+}
+
+/* A tab's mark is the tree's for its kind of file, quiet: upstream's coloured badge gives way
+   to the kit's glyph (script, scene, or a plain file), 14 in the third ink. */
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] [role="tab"] > svg:first-child {
+  display: none;
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] [role="tab"]::before {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--ink3);
+  content: "";
+  mask: var(--tab-mark) center / 14px 14px no-repeat;
+  --tab-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.5h5.5L12 5v8.5H4zM9.5 2.5V5H12'/%3E%3C/svg%3E");
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] [role="tab"][data-tooltip$=".luau"]::before {
+  --tab-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.4 4.2L2 8l3.4 3.8M10.6 4.2L14 8l-3.4 3.8M9 2.8L7 13.2'/%3E%3C/svg%3E");
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] [role="tab"][data-tooltip$=".toml"]::before {
+  --tab-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6h11v7.5h-11zM2.5 6l1-3.2 10.3 1.5.2 1.7M6 3.3l1 2.7M9.8 3.9l1 2.1'/%3E%3C/svg%3E");
+}
+
+/* Only the tab in front has its close. */
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] [data-tab-close] {
+  display: none;
+  right: 6px;
+  width: 18px;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  /* The tab's own ink, as the frame's. */
+  color: inherit;
+}
+
+:root[data-studio-layout]
+  [data-editor-area]
+  [role="tablist"][aria-label]
+  > div:has(> [aria-selected="true"])
+  [data-tab-close] {
+  display: flex;
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] + div {
+  height: 31px;
+  padding: 0 6px 0 12px;
+  color: var(--ink3);
+}
+
+/* What stands at the strip's end, as the frame's: marks of 14 in boxes of 24, 2 apart; two
+   files side by side, then More, its three dots in a row. */
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] + div > div {
+  gap: var(--space-0-5);
+  padding: 0;
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] + div > div > button:not([data-says]) {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  color: var(--ink3);
+}
+
+:root[data-studio-layout] [data-editor-area] [role="tablist"][aria-label] + div > div > button:not([data-says]) > svg {
+  display: none;
+}
+
+:root[data-studio-layout]
+  [data-editor-area]
+  [role="tablist"][aria-label]
+  + div
+  > div
+  > button:not([data-says])::before {
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  content: "";
+  mask: var(--tab-mark) center / 14px 14px no-repeat;
+  --tab-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 3h11v10h-11zM10 3v10'/%3E%3C/svg%3E");
+}
+
+:root[data-studio-layout]
+  [data-editor-area]
+  [role="tablist"][aria-label]
+  + div
+  > div
+  > button[aria-haspopup="menu"]::before {
+  --tab-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3.8 8h.1M8 8h.1M12.2 8h.1'/%3E%3C/svg%3E");
+}
+
+/* The frame's text has no bar of the functions the caret is in: where the game is held is said
+   by the Stopped panel's call path, and what a file holds by the pane under the files. */
+:root[data-studio-layout] [data-editor-area] nav {
+  display: none;
+}

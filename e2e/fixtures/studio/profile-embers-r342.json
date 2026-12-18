@@ -1,0 +1,1734 @@
+{
+ "$comment": "Answers of the engine's profiler, slice 2 (r342, branch profiler, commit 81442001), recorded over stdio on a copy of Embers: 900 steps, a picture every third, on a busy machine.",
+ "engine": "frost 0.0.1 r342 (commit 81442001cf90, source 7d064bfe07ff08e5)",
+ "profile.frame (none yet)": {
+  "counters": [],
+  "frame": 0,
+  "spans": [],
+  "step": null,
+  "total_ms": 0.0,
+  "why": "no frame has ended yet: nothing has been asked or played"
+ },
+ "profile.summary": {
+  "bound": "gpu",
+  "counters": {
+   "draw_calls": 81,
+   "levels": {
+    "gpu.buffer_bytes": 239824,
+    "gpu.target_bytes": 18985088,
+    "gpu.texture_bytes": 2554804
+   },
+   "script_work": 75,
+   "triangles": 23676
+  },
+  "frame": {
+   "cpu_ms": 1.332,
+   "gpu_ms": 1.86,
+   "max_ms": 556.263,
+   "median_ms": 1.332,
+   "missed": 0,
+   "p99_ms": 314.225,
+   "period_ms": 16.666,
+   "present_ms": null
+  },
+  "frames": 600,
+  "from": 602,
+  "gpu_unavailable": null,
+  "load": {
+   "average": 24.27,
+   "cores": 14
+  },
+  "spikes": 3,
+  "text": "Frames 602–1201 (600): median 1.33 ms, p99 314.2 ms, worst 556.3 ms. GPU-bound: the graphics card takes 1.86 ms of the median frame, the processor 1.33 ms. The largest costs a frame: sky.slice 40.8 ms (3064%, cpu), bloom 1.14 ms (85%, gpu), soften 1.12 ms (84%, gpu), layers 1.12 ms (84%, gpu). A median frame drawn: 81 draw calls, 23676 triangles; a median step: 75 script work. 3 spikes; the worst at frame 1019 (step 763): 556.3 ms against a 1.33 ms median. The game did more: draw_calls 81 against a median of 0, triangles 23676 against a median of 0; sky.slice took 439.2 ms against its 150.4 ms median. The machine is busy (load 24.3 on 14 processors): a slow step may be the machine's, not the game's. Its work is the same in every run: game.seek to the step before and profile.frame {step} times it again, or profile.ab compares on the same steps.",
+  "to": 1201,
+  "top": [
+   {
+    "at": null,
+    "kind": "cpu",
+    "ms": 40.814,
+    "name": "sky.slice",
+    "share": 30.636
+   },
+   {
+    "at": null,
+    "kind": "gpu",
+    "ms": 1.135,
+    "name": "bloom",
+    "share": 0.852
+   },
+   {
+    "at": null,
+    "kind": "gpu",
+    "ms": 1.123,
+    "name": "soften",
+    "share": 0.843
+   },
+   {
+    "at": null,
+    "kind": "gpu",
+    "ms": 1.115,
+    "name": "layers",
+    "share": 0.837
+   },
+   {
+    "at": null,
+    "kind": "gpu",
+    "ms": 1.081,
+    "name": "bright",
+    "share": 0.812
+   },
+   {
+    "at": null,
+    "kind": "gpu",
+    "ms": 1.049,
+    "name": "meshes",
+    "share": 0.787
+   },
+   {
+    "at": null,
+    "kind": "cpu",
+    "ms": 0.829,
+    "name": "gpu.submit",
+    "share": 0.623
+   },
+   {
+    "at": null,
+    "kind": "gpu",
+    "ms": 0.458,
+    "name": "ao_soften",
+    "share": 0.344
+   }
+  ]
+ },
+ "profile.spikes": {
+  "count": 4,
+  "latest": 1199,
+  "load": {
+   "average": 24.27,
+   "cores": 14
+  },
+  "rule": {
+   "budget_ms": null,
+   "held_to_ms": 25.0,
+   "ratio": 2.0
+  },
+  "spikes": [
+   {
+    "around": {
+     "from": 933,
+     "to": 1202
+    },
+    "cause": "game_work",
+    "counters": {
+     "draw_calls": [
+      81,
+      0
+     ],
+     "script_work": [
+      0,
+      75
+     ],
+     "triangles": [
+      23676,
+      0
+     ]
+    },
+    "drew": 763,
+    "frame": 1019,
+    "from": 963,
+    "gpu_median_ms": 1.391,
+    "gpu_ms": 2.941,
+    "median_ms": 1.333,
+    "missed": 0,
+    "passes": [
+     {
+      "median_ms": 0.019,
+      "ms": 0.016,
+      "name": "shadow.spot"
+     },
+     {
+      "median_ms": 0.043,
+      "ms": 0.748,
+      "name": "sky"
+     },
+     {
+      "median_ms": 0.043,
+      "ms": 0.693,
+      "name": "ao_seen"
+     }
+    ],
+    "ratio": 417.24,
+    "spans": [
+     {
+      "at": null,
+      "median_ms": 150.449,
+      "ms": 439.183,
+      "name": "sky.slice"
+     },
+     {
+      "at": null,
+      "median_ms": 3.181,
+      "ms": 5.744,
+      "name": "gpu.submit"
+     },
+     {
+      "at": null,
+      "median_ms": 0.432,
+      "ms": 0.447,
+      "name": "render.build"
+     }
+    ],
+    "steps": null,
+    "total_ms": 556.263,
+    "until": 1199,
+    "why": "The game did more: draw_calls 81 against a median of 0, triangles 23676 against a median of 0; sky.slice took 439.2 ms against its 150.4 ms median."
+   },
+   {
+    "around": {
+     "from": 633,
+     "to": 989
+    },
+    "cause": "game_work",
+    "counters": {
+     "draw_calls": [
+      81,
+      0
+     ],
+     "script_work": [
+      0,
+      75
+     ],
+     "triangles": [
+      23676,
+      0
+     ]
+    },
+    "drew": 700,
+    "frame": 935,
+    "from": 663,
+    "gpu_median_ms": 1.892,
+    "gpu_ms": 3.285,
+    "median_ms": 1.336,
+    "missed": 0,
+    "passes": [
+     {
+      "median_ms": 0.026,
+      "ms": 0.018,
+      "name": "shadow.spot"
+     },
+     {
+      "median_ms": 0.06,
+      "ms": 0.038,
+      "name": "sky"
+     },
+     {
+      "median_ms": 0.052,
+      "ms": 0.036,
+      "name": "ao_seen"
+     }
+    ],
+    "ratio": 359.92,
+    "spans": [
+     {
+      "at": null,
+      "median_ms": 150.061,
+      "ms": 413.042,
+      "name": "sky.slice"
+     },
+     {
+      "at": null,
+      "median_ms": 3.127,
+      "ms": 8.081,
+      "name": "gpu.submit"
+     },
+     {
+      "at": null,
+      "median_ms": 0.432,
+      "ms": 0.984,
+      "name": "render.build"
+     }
+    ],
+    "steps": null,
+    "total_ms": 481.087,
+    "until": 959,
+    "why": "The game did more: draw_calls 81 against a median of 0, triangles 23676 against a median of 0; sky.slice took 413.0 ms against its 150.1 ms median."
+   },
+   {
+    "around": {
+     "from": 333,
+     "to": 689
+    },
+    "cause": "game_work",
+    "counters": {
+     "draw_calls": [
+      81,
+      0
+     ],
+     "script_work": [
+      0,
+      75
+     ],
+     "triangles": [
+      23676,
+      0
+     ]
+    },
+    "drew": 472,
+    "frame": 631,
+    "from": 363,
+    "gpu_median_ms": 2.72,
+    "gpu_ms": 10.176,
+    "median_ms": 2.091,
+    "missed": 0,
+    "passes": [
+     {
+      "median_ms": 0.059,
+      "ms": 0.107,
+      "name": "shadow.spot"
+     },
+     {
+      "median_ms": 0.123,
+      "ms": 0.187,
+      "name": "sky"
+     },
+     {
+      "median_ms": 0.137,
+      "ms": 0.145,
+      "name": "ao_seen"
+     }
+    ],
+    "ratio": 103.01,
+    "spans": [
+     {
+      "at": null,
+      "median_ms": 162.778,
+      "ms": 158.118,
+      "name": "sky.slice"
+     },
+     {
+      "at": null,
+      "median_ms": 3.023,
+      "ms": 4.44,
+      "name": "gpu.submit"
+     },
+     {
+      "at": null,
+      "median_ms": 0.193,
+      "ms": 0.675,
+      "name": "profile.gpu"
+     }
+    ],
+    "steps": null,
+    "total_ms": 215.437,
+    "until": 659,
+    "why": "The game did more: draw_calls 81 against a median of 0, triangles 23676 against a median of 0; gpu.submit took 4.44 ms against its 3.02 ms median."
+   },
+   {
+    "around": {
+     "from": 33,
+     "to": 389
+    },
+    "cause": "game_work",
+    "counters": {
+     "draw_calls": [
+      81,
+      0
+     ],
+     "script_work": [
+      0,
+      75
+     ],
+     "triangles": [
+      23676,
+      0
+     ]
+    },
+    "drew": 133,
+    "frame": 179,
+    "from": 63,
+    "gpu_median_ms": null,
+    "gpu_ms": 5.677,
+    "median_ms": 18.189,
+    "missed": 0,
+    "passes": [
+     {
+      "median_ms": 0.044,
+      "ms": 0.076,
+      "name": "shadow.spot"
+     },
+     {
+      "median_ms": 0.068,
+      "ms": 0.125,
+      "name": "sky"
+     },
+     {
+      "median_ms": 0.068,
+      "ms": 0.129,
+      "name": "ao_seen"
+     }
+    ],
+    "ratio": 62.7,
+    "spans": [
+     {
+      "at": null,
+      "median_ms": 332.617,
+      "ms": 995.169,
+      "name": "sky.slice"
+     },
+     {
+      "at": null,
+      "median_ms": 2.916,
+      "ms": 3.794,
+      "name": "gpu.submit"
+     },
+     {
+      "at": null,
+      "median_ms": 0.066,
+      "ms": 0.841,
+      "name": "profile.gpu"
+     }
+    ],
+    "steps": null,
+    "total_ms": 1140.511,
+    "until": 359,
+    "why": "The game did more: draw_calls 81 against a median of 0, triangles 23676 against a median of 0; sky.slice took 995.2 ms against its 332.6 ms median."
+   }
+  ],
+  "text": "4 spikes since frame 0 (4 game_work); the worst at frame 1019: 556.3 ms against a 1.33 ms median, cause game_work, why in its record. The machine is busy (load 24.3 on 14 processors): a slow step may be the machine's, not the game's. Its work is the same in every run: game.seek to the step before and profile.frame {step} times it again, or profile.ab compares on the same steps."
+ },
+ "profile.frames": {
+  "from": 604,
+  "gpu": {
+   "frames": 147,
+   "max_ms": 10.176,
+   "median_ms": 1.769,
+   "name": "gpu"
+  },
+  "kept": 600,
+  "max_ms": 556.263,
+  "median_ms": 1.332,
+  "missed": 0,
+  "passes": [
+   {
+    "frames": 147,
+    "max_ms": 1.16,
+    "median_ms": 0.028,
+    "name": "shadow.spot"
+   },
+   {
+    "frames": 147,
+    "max_ms": 0.954,
+    "median_ms": 0.069,
+    "name": "sky"
+   },
+   {
+    "frames": 147,
+    "max_ms": 1.141,
+    "median_ms": 0.093,
+    "name": "ao_seen"
+   },
+   {
+    "frames": 147,
+    "max_ms": 1.993,
+    "median_ms": 0.237,
+    "name": "ao_occlude"
+   },
+   {
+    "frames": 147,
+    "max_ms": 4.551,
+    "median_ms": 0.449,
+    "name": "ao_soften"
+   },
+   {
+    "frames": 147,
+    "max_ms": 5.7,
+    "median_ms": 1.03,
+    "name": "meshes"
+   },
+   {
+    "frames": 147,
+    "max_ms": 6.432,
+    "median_ms": 1.062,
+    "name": "bright"
+   },
+   {
+    "frames": 147,
+    "max_ms": 9.464,
+    "median_ms": 1.101,
+    "name": "soften"
+   },
+   {
+    "frames": 147,
+    "max_ms": 9.524,
+    "median_ms": 1.13,
+    "name": "bloom"
+   },
+   {
+    "frames": 147,
+    "max_ms": 9.844,
+    "median_ms": 1.109,
+    "name": "layers"
+   }
+  ],
+  "present": null,
+  "spans": [
+   {
+    "frames": 449,
+    "max_ms": 6.076,
+    "median_ms": 0.297,
+    "name": "step"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.034,
+    "median_ms": 0.003,
+    "name": "input"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.0,
+    "median_ms": 0.0,
+    "name": "stream"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.119,
+    "median_ms": 0.02,
+    "name": "ui"
+   },
+   {
+    "frames": 449,
+    "max_ms": 5.525,
+    "median_ms": 0.097,
+    "name": "physics"
+   },
+   {
+    "frames": 449,
+    "max_ms": 5.403,
+    "median_ms": 0.037,
+    "name": "physics.sync"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.1,
+    "median_ms": 0.029,
+    "name": "physics.movers"
+   },
+   {
+    "frames": 449,
+    "max_ms": 2.479,
+    "median_ms": 0.012,
+    "name": "physics.solve"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.048,
+    "median_ms": 0.005,
+    "name": "physics.write"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.738,
+    "median_ms": 0.092,
+    "name": "scripts"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.413,
+    "median_ms": 0.078,
+    "name": "script main.luau"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.412,
+    "median_ms": 0.077,
+    "name": "step()"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.053,
+    "median_ms": 0.003,
+    "name": "find"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.116,
+    "median_ms": 0.01,
+    "name": "each"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.142,
+    "median_ms": 0.023,
+    "name": "events"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.311,
+    "median_ms": 0.025,
+    "name": "animation"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.259,
+    "median_ms": 0.005,
+    "name": "layout"
+   },
+   {
+    "frames": 449,
+    "max_ms": 0.0,
+    "median_ms": 0.0,
+    "name": "sound"
+   },
+   {
+    "frames": 149,
+    "max_ms": 0.984,
+    "median_ms": 0.432,
+    "name": "render.build"
+   },
+   {
+    "frames": 149,
+    "max_ms": 439.183,
+    "median_ms": 150.516,
+    "name": "sky.slice"
+   },
+   {
+    "frames": 149,
+    "max_ms": 0.001,
+    "median_ms": 0.0,
+    "name": "render.meshes"
+   },
+   {
+    "frames": 149,
+    "max_ms": 31.457,
+    "median_ms": 3.215,
+    "name": "gpu.submit"
+   },
+   {
+    "frames": 149,
+    "max_ms": 0.917,
+    "median_ms": 0.334,
+    "name": "profile.gpu"
+   },
+   {
+    "frames": 75,
+    "max_ms": 0.068,
+    "median_ms": 0.023,
+    "name": "emit"
+   }
+  ],
+  "to": 1203
+ },
+ "profile.frame": {
+  "counters": [
+   {
+    "name": "lights.used",
+    "value": 18
+   },
+   {
+    "name": "quads",
+    "value": 62
+   },
+   {
+    "name": "instance_bytes",
+    "value": 2728
+   },
+   {
+    "name": "instance_buffer_bytes",
+    "value": 11264
+   },
+   {
+    "name": "meshes",
+    "value": 109
+   },
+   {
+    "name": "triangles.shadow",
+    "value": 11820
+   },
+   {
+    "name": "triangles",
+    "value": 23676
+   },
+   {
+    "name": "draw_calls",
+    "value": 81
+   },
+   {
+    "name": "gpu.texture_bytes",
+    "value": 2554804
+   },
+   {
+    "name": "gpu.buffer_bytes",
+    "value": 239824
+   },
+   {
+    "name": "gpu.target_bytes",
+    "value": 18985088
+   }
+  ],
+  "frame": 1199,
+  "gpu": null,
+  "spans": [
+   {
+    "count": 2,
+    "max_ms": 0.217,
+    "name": "render.build",
+    "total_ms": 0.422
+   },
+   {
+    "count": 1,
+    "max_ms": 159.294,
+    "name": "sky.slice",
+    "total_ms": 159.294
+   },
+   {
+    "count": 1,
+    "max_ms": 0.0,
+    "name": "render.meshes",
+    "total_ms": 0.0
+   },
+   {
+    "count": 1,
+    "max_ms": 3.157,
+    "name": "gpu.submit",
+    "total_ms": 3.157
+   },
+   {
+    "count": 3,
+    "max_ms": 0.328,
+    "name": "profile.gpu",
+    "total_ms": 0.334
+   }
+  ],
+  "step": 898,
+  "total_ms": 208.673,
+  "why": null
+ },
+ "profile.frame {step: 700}": {
+  "counters": {
+   "draw_calls": 81,
+   "instance_buffer_bytes": 11264,
+   "instance_bytes": 2728,
+   "lights.used": 18,
+   "meshes": 109,
+   "physics.synced": 3,
+   "quads": 62,
+   "script_work": 75,
+   "script_work main.luau": 75,
+   "triangles": 23676,
+   "triangles.shadow": 11820
+  },
+  "ms": 0.271,
+  "note": null,
+  "recorded": true,
+  "replayed": false,
+  "spans": [
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.271,
+    "name": "step",
+    "parent": null
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.002,
+    "name": "input",
+    "parent": 0
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.0,
+    "name": "stream",
+    "parent": 0
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.018,
+    "name": "ui",
+    "parent": 0
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.074,
+    "name": "physics",
+    "parent": 0
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.027,
+    "name": "physics.sync",
+    "parent": 4
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.027,
+    "name": "physics.movers",
+    "parent": 4
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.011,
+    "name": "physics.solve",
+    "parent": 4
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.004,
+    "name": "physics.write",
+    "parent": 4
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.117,
+    "name": "scripts",
+    "parent": 0
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.104,
+    "name": "script main.luau",
+    "parent": 9
+   },
+   {
+    "at": "main.luau:216",
+    "count": 1,
+    "ms": 0.104,
+    "name": "step()",
+    "parent": 10
+   },
+   {
+    "at": "main.luau:217",
+    "count": 1,
+    "ms": 0.001,
+    "name": "find",
+    "parent": 11
+   },
+   {
+    "at": "main.luau:75",
+    "count": 1,
+    "ms": 0.0,
+    "name": "find",
+    "parent": 11
+   },
+   {
+    "at": "main.luau:79",
+    "count": 1,
+    "ms": 0.0,
+    "name": "find",
+    "parent": 11
+   },
+   {
+    "at": "main.luau:226",
+    "count": 1,
+    "ms": 0.005,
+    "name": "each",
+    "parent": 11
+   },
+   {
+    "at": "main.luau:231",
+    "count": 1,
+    "ms": 0.001,
+    "name": "events",
+    "parent": 11
+   },
+   {
+    "at": "main.luau:258",
+    "count": 1,
+    "ms": 0.002,
+    "name": "each",
+    "parent": 11
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.025,
+    "name": "animation",
+    "parent": 0
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.007,
+    "name": "layout",
+    "parent": 0
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.02,
+    "name": "events",
+    "parent": 0
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.0,
+    "name": "sound",
+    "parent": null
+   },
+   {
+    "at": null,
+    "count": 2,
+    "ms": 0.984,
+    "name": "render.build",
+    "parent": null
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 413.042,
+    "name": "sky.slice",
+    "parent": null
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 0.0,
+    "name": "render.meshes",
+    "parent": null
+   },
+   {
+    "at": null,
+    "count": 1,
+    "ms": 8.081,
+    "name": "gpu.submit",
+    "parent": null
+   },
+   {
+    "at": null,
+    "count": 3,
+    "ms": 0.336,
+    "name": "profile.gpu",
+    "parent": 25
+   }
+  ],
+  "step": 700,
+  "stopped": false,
+  "why": null
+ },
+ "render.passes": {
+  "culled": [],
+  "declared": true,
+  "passes": [
+   {
+    "bars": false,
+    "clears": true,
+    "cpu_ms": 0.004042,
+    "depth": null,
+    "draw_calls": 1,
+    "draws": "sky",
+    "gpu_ms": 0.417,
+    "into": "scene",
+    "name": "sky",
+    "pipeline": 0,
+    "read": []
+   },
+   {
+    "bars": false,
+    "clears": true,
+    "cpu_ms": 0.011333,
+    "depth": 5,
+    "draw_calls": 24,
+    "draws": "distance",
+    "gpu_ms": 0.569,
+    "into": "ao_distance",
+    "name": "ao_seen",
+    "pipeline": 3,
+    "read": []
+   },
+   {
+    "bars": false,
+    "clears": true,
+    "cpu_ms": 0.014957999999999999,
+    "depth": null,
+    "draw_calls": 1,
+    "effect": "ao",
+    "gpu_ms": 1.361,
+    "into": "ao_rough",
+    "name": "ao_occlude",
+    "pipeline": 4,
+    "read": [
+     "ao_distance"
+    ],
+    "strength": 0.800000011920929,
+    "threshold": 1.2000000476837158
+   },
+   {
+    "bars": false,
+    "clears": true,
+    "cpu_ms": 0.010209,
+    "depth": null,
+    "draw_calls": 1,
+    "effect": "ao_blur",
+    "gpu_ms": 2.062,
+    "into": "ao",
+    "name": "ao_soften",
+    "pipeline": 5,
+    "read": [
+     "ao_rough",
+     "ao_distance"
+    ],
+    "strength": 0.800000011920929,
+    "threshold": 1.2000000476837158
+   },
+   {
+    "bars": false,
+    "clears": false,
+    "cpu_ms": 0.729792,
+    "depth": 0,
+    "draw_calls": 49,
+    "draws": "meshes",
+    "gpu_ms": 3.497,
+    "into": "scene",
+    "name": "meshes",
+    "pipeline": 10,
+    "read": [
+     "ao"
+    ]
+   },
+   {
+    "bars": false,
+    "clears": true,
+    "cpu_ms": 0.019792,
+    "depth": null,
+    "draw_calls": 1,
+    "effect": "bright",
+    "gpu_ms": 3.677,
+    "into": "glow",
+    "name": "bright",
+    "pipeline": 11,
+    "read": [
+     "scene"
+    ],
+    "strength": 0.800000011920929,
+    "threshold": 0.800000011920929
+   },
+   {
+    "bars": false,
+    "clears": true,
+    "cpu_ms": 0.008375,
+    "depth": null,
+    "draw_calls": 1,
+    "effect": "blur",
+    "gpu_ms": 3.988,
+    "into": "soft",
+    "name": "soften",
+    "pipeline": 12,
+    "read": [
+     "glow"
+    ],
+    "strength": 0.800000011920929,
+    "threshold": 0.800000011920929
+   },
+   {
+    "bars": false,
+    "clears": true,
+    "cpu_ms": 0.008375,
+    "depth": null,
+    "draw_calls": 1,
+    "effect": "add",
+    "gpu_ms": 4.026,
+    "into": "frame",
+    "name": "bloom",
+    "pipeline": 13,
+    "read": [
+     "scene",
+     "soft"
+    ],
+    "strength": 0.800000011920929,
+    "threshold": 0.800000011920929
+   },
+   {
+    "bars": true,
+    "clears": false,
+    "cpu_ms": 0.003792,
+    "depth": null,
+    "draw_calls": 2,
+    "draws": "layers",
+    "from": null,
+    "gpu_ms": 4.035,
+    "into": "frame",
+    "name": "layers",
+    "pipeline": 14,
+    "read": [],
+    "to": null
+   }
+  ],
+  "pipelines": [
+   {
+    "draws": "sky",
+    "format": "rgba8"
+   },
+   {
+    "depth": true,
+    "draws": "distance",
+    "format": "rgba8",
+    "material": "stone"
+   },
+   {
+    "depth": true,
+    "draws": "distance",
+    "format": "rgba8",
+    "material": null
+   },
+   {
+    "depth": true,
+    "draws": "distance",
+    "format": "rgba8",
+    "material": null
+   },
+   {
+    "effect": "ao",
+    "format": "rgba8"
+   },
+   {
+    "effect": "ao_blur",
+    "format": "rgba8"
+   },
+   {
+    "depth": true,
+    "draws": "meshes",
+    "format": "rgba8",
+    "material": "stone"
+   },
+   {
+    "depth": true,
+    "draws": "meshes",
+    "format": "rgba8",
+    "material": null
+   },
+   {
+    "depth": true,
+    "draws": "meshes",
+    "format": "rgba8",
+    "material": null
+   },
+   {
+    "depth": true,
+    "draws": "specks",
+    "format": "rgba8"
+   },
+   {
+    "depth": true,
+    "draws": "meshes",
+    "format": "rgba8",
+    "material": null
+   },
+   {
+    "effect": "bright",
+    "format": "rgba8"
+   },
+   {
+    "effect": "blur",
+    "format": "rgba8"
+   },
+   {
+    "effect": "add",
+    "format": "rgba8"
+   },
+   {
+    "draws": "quads",
+    "format": "rgba8"
+   },
+   {
+    "draws": "shapes",
+    "format": "rgba8"
+   }
+  ],
+  "step": 900,
+  "targets": [
+   {
+    "format": "depth",
+    "name": "depth",
+    "shares": [],
+    "size": "frame",
+    "texture": 0
+   },
+   {
+    "format": "rgba8",
+    "name": "scene",
+    "shares": [],
+    "size": "frame",
+    "texture": 1
+   },
+   {
+    "format": "rgba8",
+    "name": "glow",
+    "shares": [],
+    "size": "frame/4",
+    "texture": 2
+   },
+   {
+    "format": "rgba8",
+    "name": "soft",
+    "shares": [],
+    "size": "frame/4",
+    "texture": 3
+   },
+   {
+    "format": "rgba8",
+    "name": "ao_distance",
+    "shares": [],
+    "size": "frame",
+    "texture": 4
+   },
+   {
+    "format": "depth",
+    "name": "ao_depth",
+    "shares": [],
+    "size": "frame",
+    "texture": 5
+   },
+   {
+    "format": "rgba8",
+    "name": "ao_rough",
+    "shares": [],
+    "size": "frame",
+    "texture": 6
+   },
+   {
+    "format": "rgba8",
+    "name": "ao",
+    "shares": [],
+    "size": "frame",
+    "texture": 7
+   }
+  ],
+  "textures": 8
+ },
+ "profile.flame": {
+  "against": null,
+  "every": 1024,
+  "from": 600,
+  "steps": 301,
+  "text": "301 steps. Most script work a step, at the line: main.luau:228 27 units, main.luau:227 7 units, main.luau:261 7 units. Most time a step, its own: sky.slice 56.293 ms, gpu.submit 1.138 ms, render.build 0.161 ms.",
+  "time": [
+   {
+    "at": null,
+    "name": "step",
+    "own": 0.009,
+    "parent": null,
+    "total": 0.358
+   },
+   {
+    "at": null,
+    "name": "input",
+    "own": 0.004,
+    "parent": 0,
+    "total": 0.004
+   },
+   {
+    "at": null,
+    "name": "ui",
+    "own": 0.026,
+    "parent": 0,
+    "total": 0.026
+   },
+   {
+    "at": null,
+    "name": "physics",
+    "own": 0.006,
+    "parent": 0,
+    "total": 0.139
+   },
+   {
+    "at": null,
+    "name": "physics.sync",
+    "own": 0.073,
+    "parent": 3,
+    "total": 0.073
+   },
+   {
+    "at": null,
+    "name": "physics.movers",
+    "own": 0.032,
+    "parent": 3,
+    "total": 0.032
+   },
+   {
+    "at": null,
+    "name": "physics.solve",
+    "own": 0.022,
+    "parent": 3,
+    "total": 0.022
+   },
+   {
+    "at": null,
+    "name": "physics.write",
+    "own": 0.006,
+    "parent": 3,
+    "total": 0.006
+   },
+   {
+    "at": null,
+    "name": "scripts",
+    "own": 0.019,
+    "parent": 0,
+    "total": 0.103
+   },
+   {
+    "at": null,
+    "name": "script main.luau",
+    "own": 0.001,
+    "parent": 8,
+    "total": 0.084
+   },
+   {
+    "at": "main.luau:216",
+    "name": "step()",
+    "own": 0.061,
+    "parent": 9,
+    "total": 0.084
+   },
+   {
+    "at": "main.luau:217",
+    "name": "find",
+    "own": 0.003,
+    "parent": 10,
+    "total": 0.003
+   },
+   {
+    "at": "main.luau:75",
+    "name": "find",
+    "own": 0.001,
+    "parent": 10,
+    "total": 0.001
+   },
+   {
+    "at": "main.luau:226",
+    "name": "each",
+    "own": 0.009,
+    "parent": 10,
+    "total": 0.009
+   },
+   {
+    "at": "main.luau:231",
+    "name": "events",
+    "own": 0.002,
+    "parent": 10,
+    "total": 0.002
+   },
+   {
+    "at": "main.luau:258",
+    "name": "each",
+    "own": 0.003,
+    "parent": 10,
+    "total": 0.003
+   },
+   {
+    "at": null,
+    "name": "animation",
+    "own": 0.032,
+    "parent": 0,
+    "total": 0.032
+   },
+   {
+    "at": null,
+    "name": "layout",
+    "own": 0.02,
+    "parent": 0,
+    "total": 0.02
+   },
+   {
+    "at": null,
+    "name": "events",
+    "own": 0.026,
+    "parent": 0,
+    "total": 0.026
+   },
+   {
+    "at": null,
+    "name": "render.build",
+    "own": 0.161,
+    "parent": null,
+    "total": 0.161
+   },
+   {
+    "at": null,
+    "name": "sky.slice",
+    "own": 56.293,
+    "parent": null,
+    "total": 56.293
+   },
+   {
+    "at": null,
+    "name": "gpu.submit",
+    "own": 1.138,
+    "parent": null,
+    "total": 1.254
+   },
+   {
+    "at": null,
+    "name": "profile.gpu",
+    "own": 0.116,
+    "parent": 21,
+    "total": 0.116
+   },
+   {
+    "at": "main.luau:97",
+    "name": "emit",
+    "own": 0.004,
+    "parent": 10,
+    "total": 0.004
+   }
+  ],
+  "to": 900,
+  "work": [
+   {
+    "at": null,
+    "lines": [
+     {
+      "at": "main.luau:228",
+      "own": 27.0
+     },
+     {
+      "at": "main.luau:227",
+      "own": 7.0
+     },
+     {
+      "at": "main.luau:261",
+      "own": 7.0
+     }
+    ],
+    "name": "main.luau:216",
+    "own": 58.0,
+    "parent": null,
+    "total": 78.0
+   },
+   {
+    "at": null,
+    "lines": [
+     {
+      "at": "main.luau:44",
+      "own": 7.0
+     },
+     {
+      "at": "main.luau:45",
+      "own": 3.0
+     }
+    ],
+    "name": "main.luau:43",
+    "own": 10.0,
+    "parent": 0,
+    "total": 10.0
+   },
+   {
+    "at": null,
+    "lines": [
+     {
+      "at": "main.luau:75",
+      "own": 3.0
+     },
+     {
+      "at": "main.luau:76",
+      "own": 3.0
+     }
+    ],
+    "name": "main.luau:74",
+    "own": 7.0,
+    "parent": 0,
+    "total": 7.0
+   },
+   {
+    "at": null,
+    "lines": [
+     {
+      "at": "main.luau:94",
+      "own": 3.0
+     }
+    ],
+    "name": "main.luau:84",
+    "own": 3.0,
+    "parent": 0,
+    "total": 3.0
+   }
+  ]
+ },
+ "profile.flame against": {
+  "against": {
+   "from": 600,
+   "steps": 150,
+   "to": 749
+  },
+  "every": 1024,
+  "from": 750,
+  "steps": 151,
+  "text": "151 steps. Most script work a step, at the line: main.luau:228 34 units, main.luau:217 7 units, main.luau:226 7 units. Most time a step, its own: sky.slice 56.966 ms, gpu.submit 1.203 ms, render.build 0.158 ms. Against the other stretch, work a step: main.luau:216 61 → 54, main.luau:84 0 → 7, main.luau:43 7 → 14.",
+  "time": [
+   {
+    "at": null,
+    "name": "step",
+    "own": 0.008,
+    "parent": null,
+    "total": 0.38,
+    "was": 0.336
+   },
+   {
+    "at": null,
+    "name": "input",
+    "own": 0.004,
+    "parent": 0,
+    "total": 0.004,
+    "was": 0.004
+   },
+   {
+    "at": null,
+    "name": "ui",
+    "own": 0.026,
+    "parent": 0,
+    "total": 0.026,
+    "was": 0.026
+   },
+   {
+    "at": null,
+    "name": "physics",
+    "own": 0.006,
+    "parent": 0,
+    "total": 0.166,
+    "was": 0.112
+   },
+   {
+    "at": null,
+    "name": "physics.sync",
+    "own": 0.092,
+    "parent": 3,
+    "total": 0.092,
+    "was": 0.053
+   },
+   {
+    "at": null,
+    "name": "physics.movers",
+    "own": 0.032,
+    "parent": 3,
+    "total": 0.032,
+    "was": 0.033
+   },
+   {
+    "at": null,
+    "name": "physics.solve",
+    "own": 0.03,
+    "parent": 3,
+    "total": 0.03,
+    "was": 0.013
+   },
+   {
+    "at": null,
+    "name": "physics.write",
+    "own": 0.007,
+    "parent": 3,
+    "total": 0.007,
+    "was": 0.006
+   },
+   {
+    "at": null,
+    "name": "scripts",
+    "own": 0.02,
+    "parent": 0,
+    "total": 0.103,
+    "was": 0.103
+   },
+   {
+    "at": null,
+    "name": "script main.luau",
+    "own": 0.001,
+    "parent": 8,
+    "total": 0.083,
+    "was": 0.085
+   },
+   {
+    "at": "main.luau:216",
+    "name": "step()",
+    "own": 0.06,
+    "parent": 9,
+    "total": 0.083,
+    "was": 0.085
+   },
+   {
+    "at": "main.luau:217",
+    "name": "find",
+    "own": 0.003,
+    "parent": 10,
+    "total": 0.003,
+    "was": 0.003
+   },
+   {
+    "at": "main.luau:79",
+    "name": "find",
+    "own": 0.0,
+    "parent": 10,
+    "total": 0.0,
+    "was": 0.0
+   },
+   {
+    "at": "main.luau:226",
+    "name": "each",
+    "own": 0.009,
+    "parent": 10,
+    "total": 0.009,
+    "was": 0.008
+   },
+   {
+    "at": "main.luau:231",
+    "name": "events",
+    "own": 0.002,
+    "parent": 10,
+    "total": 0.002,
+    "was": 0.002
+   },
+   {
+    "at": "main.luau:258",
+    "name": "each",
+    "own": 0.002,
+    "parent": 10,
+    "total": 0.002,
+    "was": 0.003
+   },
+   {
+    "at": null,
+    "name": "animation",
+    "own": 0.03,
+    "parent": 0,
+    "total": 0.03,
+    "was": 0.033
+   },
+   {
+    "at": null,
+    "name": "layout",
+    "own": 0.018,
+    "parent": 0,
+    "total": 0.018,
+    "was": 0.022
+   },
+   {
+    "at": null,
+    "name": "events",
+    "own": 0.025,
+    "parent": 0,
+    "total": 0.025,
+    "was": 0.026
+   },
+   {
+    "at": null,
+    "name": "render.build",
+    "own": 0.158,
+    "parent": null,
+    "total": 0.158,
+    "was": 0.165
+   },
+   {
+    "at": null,
+    "name": "sky.slice",
+    "own": 56.966,
+    "parent": null,
+    "total": 56.966,
+    "was": 55.615
+   },
+   {
+    "at": null,
+    "name": "gpu.submit",
+    "own": 1.203,
+    "parent": null,
+    "total": 1.321,
+    "was": 1.186
+   },
+   {
+    "at": null,
+    "name": "profile.gpu",
+    "own": 0.118,
+    "parent": 21,
+    "total": 0.118,
+    "was": 0.114
+   },
+   {
+    "at": "main.luau:97",
+    "name": "emit",
+    "own": 0.004,
+    "parent": 10,
+    "total": 0.004,
+    "was": 0.004
+   }
+  ],
+  "to": 900,
+  "work": [
+   {
+    "at": null,
+    "lines": [
+     {
+      "at": "main.luau:228",
+      "own": 34.0
+     },
+     {
+      "at": "main.luau:217",
+      "own": 7.0
+     },
+     {
+      "at": "main.luau:226",
+      "own": 7.0
+     }
+    ],
+    "name": "main.luau:216",
+    "own": 54.0,
+    "parent": null,
+    "total": 81.0,
+    "was": 75.0
+   },
+   {
+    "at": null,
+    "lines": [
+     {
+      "at": "main.luau:44",
+      "own": 7.0
+     },
+     {
+      "at": "main.luau:45",
+      "own": 7.0
+     }
+    ],
+    "name": "main.luau:43",
+    "own": 14.0,
+    "parent": 0,
+    "total": 14.0,
+    "was": 7.0
+   },
+   {
+    "at": null,
+    "lines": [
+     {
+      "at": "main.luau:94",
+      "own": 7.0
+     }
+    ],
+    "name": "main.luau:84",
+    "own": 7.0,
+    "parent": 0,
+    "total": 7.0,
+    "was": 0.0
+   },
+   {
+    "at": null,
+    "lines": [
+     {
+      "at": "main.luau:76",
+      "own": 7.0
+     }
+    ],
+    "name": "main.luau:74",
+    "own": 7.0,
+    "parent": 0,
+    "total": 7.0,
+    "was": 7.0
+   }
+  ]
+ }
+}

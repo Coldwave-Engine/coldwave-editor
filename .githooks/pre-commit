@@ -1,0 +1,11 @@
+#!/bin/sh
+# Before a commit: upstream's own staged-file fixes, then the fast part of the gate.
+# Turn these hooks on once per clone: git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)"
+# Git points hooks at this repository through its environment; a check that runs git
+# elsewhere must not inherit that. scripts/verify drops these too.
+unset $(git rev-parse --local-env-vars)
+# No backup on the stash list: that list is shared by every worktree, and another's pop can take it.
+pnpm lint-staged --no-stash
+exec scripts/verify --fast

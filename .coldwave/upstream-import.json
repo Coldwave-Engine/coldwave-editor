@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "previousUpstream": "521e00d075cc50bfbab281b74a1ef08ee41e3a51",
+  "acceptedUpstream": "ba880dac06a921162ae71c0f402c3655096bb1c2",
+  "acceptedUpstreamDate": "2026-11-28",
+  "companyParent": "a3cb756620e29b25edc1925096d9d506c8db7cd2",
+  "companyResult": "97c91f15b3594f5e926e60999d6fed75cb618573",
+  "companyResultTree": "3a290fbfb824afdc272aa3ca89d79e3a6bca6613",
+  "verification": {
+    "status": "passed",
+    "commit": "97c91f15b3594f5e926e60999d6fed75cb618573",
+    "by": "the import's own checks, 7 Dec 2026; not the full gate (the push runs it)",
+    "base": "main a3cb75662, engine r457 (coldwave-0.0.1-r457-macos-arm64)",
+    "checks": [
+      "scripts/verify (full) on 97c91f15b: format, lint, typecheck, unused code, branding --check, lengths, browser specs and unit test files of ours listed, unit tests of ours, rust format, clippy engine and host, engine crate tests (r457), language crate tests, host settings defaults, app crate tests, app crate built as the app, production frontend build, browser tests (the gate's set, 2 workers): all ok but the fork tool tests, whose only 2 failures need the accepted baseline (test_verify upstream-paths and test_fork_differs) and are run on the manifest commit after this receipt",
+      "scripts/verify (full) on c3f003233 before the two fixes after it: browser tests 680 passed, 3 failed: e2e/export.spec.ts:433 (passed alone, retries 0), e2e/windowMeasures.spec.ts:97 (fixed in 75e756e39), e2e/gameDialogs.spec.ts:78 (rewritten in 97c91f15b to check ours, not upstream's window dots)",
+      "python3 scripts/test_fork.py on the import's tree: Ran 86, OK; scripts/test_fork_import.py with the two new catalog tests: Ran 28, OK",
+      "python3 scripts/fork_differs.py logic against ba880dac0 on the working tree: no file differs unrecorded, none listed that does not",
+      "vitest src/features/agents src/editor/core src/editor/navigation src/editor/lsp src/features/database src/features/notebook (--maxWorkers=4): 6404 tests, 1 failure (sourceScope mock, fixed); src/platform/locales and src/features/engine: ok",
+      "cargo test --offline -p ide-agent -p ide-tui -p ide-web -p ide-db --lib: 485, 278, 152, 83 passed",
+      "cargo check --offline --workspace --all-targets: clean; cargo test --test export_bindings: bindings and command snapshot regenerated; 53 crates fetched on 7 Dec 2026, none since (offline)"
+    ],
+    "notRun": [
+      "scripts/verify --whole (every browser test against e2e/known-red.json)",
+      "upstream's own browser tests on upstream's tree at ba880dac0",
+      "the desktop app built and opened",
+      "a conversation with a real agent",
+      "plugins/build.sh: the wasm32-wasip2 target is not on this machine",
+      "the gate's pictures before and after with every picture switch on"
+    ]
+  },
+  "verificationSha256": "01597eda2eb8510bbfc76e84f5c750d80cd62a1b3b14e3e21f2a9407bc3adcc4",
+  "reviewedCompanyAdditions": [
+    ".coldwave/upstream-paths.txt",
+    "FORK.md",
+    "crates/ide-tui/src/crew.rs",
+    "crates/ide-tui/src/ui.rs",
+    "docs/fork/seams.md",
+    "e2e/gameDialogs.spec.ts",
+    "scripts/fork_import.py",
+    "scripts/fork_seams.py",
+    "scripts/test_fork_import.py",
+    "src/editor/core/model/docModel.ts",
+    "src/editor/lsp/extensions.ts",
+    "src/editor/navigation/commands.ts",
+    "src/features/database/sourceScope.test.tsx",
+    "src/features/engine/features.ts",
+    "src/features/studio/GameMenu.module.css",
+    "src/features/studio/GameMenu.tsx",
+    "src/styles/kit.css"
+  ],
+  "mergeOutputSha256": "a7f50572000f3302eddd83602a5210c42b4617cd12e96972aae9e820d4694ffb"
+}

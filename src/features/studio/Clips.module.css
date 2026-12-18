@@ -1,0 +1,410 @@
+/* The Animation layout (rest frame 5): the clips pane under the assets, the picture with its
+   clips outlined where the game was, the clip's inspector, and its lanes. The heads, rows and
+   number boxes are the Inspector's own (Studio.module.css); here only what the layout adds. */
+
+/* ---- The Clips pane, under the assets ---- */
+
+.pane {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: 216px;
+  min-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--ln);
+}
+
+/* After the pane's name: the picture the clips are on, quiet. */
+.of {
+  min-width: 0;
+  margin-right: 10px;
+  overflow: hidden;
+  color: var(--ink4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: var(--space-1);
+  overflow: auto;
+  scrollbar-width: thin;
+  outline: none;
+}
+
+.list:focus-visible {
+  outline: 1px solid var(--ink3);
+  outline-offset: -1px;
+}
+
+.listRest {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  color: var(--ink3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 22px;
+  padding: 0 var(--space-2) 0 var(--space-3);
+  color: var(--ink2);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.row:hover {
+  background: var(--s2);
+}
+
+.row[aria-selected="true"] {
+  background: var(--s4);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.rowIcon {
+  flex: none;
+  color: var(--ink3);
+}
+
+.row[aria-selected="true"] .rowIcon {
+  color: var(--ink);
+}
+
+.rowName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowSays {
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+}
+
+/* ---- The picture, where the game was ---- */
+
+.sheet {
+  /* The preview's card keeps the dark surface and its line in either theme, as the stage keeps
+     its inks: the kit's --s0 and --ln as the dark theme has them. */
+  --stage-card: rgb(13 15 19);
+  --stage-card-line: rgb(43 47 56);
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  background: var(--stage);
+  color: var(--stage-fg);
+}
+
+.sheetPicture {
+  position: absolute;
+  image-rendering: pixelated;
+}
+
+.sheetOver {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.grid path {
+  stroke: rgb(from var(--stage-fg) r g b / 0.12);
+}
+
+/* A clip's frames: dashed and quiet, in full for the picked one. */
+.clipBox {
+  fill: none;
+  stroke: rgb(from var(--stage-fg) r g b / 0.35);
+  stroke-dasharray: 3 3;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+[data-on] > .clipBox {
+  stroke: var(--stage-fg);
+  stroke-dasharray: none;
+}
+
+.clipName {
+  fill: var(--stage-faint);
+  font: 500 11px var(--ui);
+}
+
+[data-on] > .clipName {
+  fill: var(--stage-fg);
+}
+
+/* The frame showing now. */
+.now {
+  fill: none;
+  stroke: var(--red);
+  pointer-events: none;
+}
+
+.preview {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-3) var(--space-3) 10px;
+  border: 1px solid var(--stage-card-line);
+  border-radius: 6px;
+  background: var(--stage-card);
+  color: var(--stage-faint);
+  font: 400 10.5px/14px var(--mn);
+  white-space: nowrap;
+}
+
+.preview b {
+  color: var(--stage-fg);
+  font: 600 11.5px/16px var(--ui);
+}
+
+.preview canvas {
+  image-rendering: pixelated;
+}
+
+/* The onion skin (make frame 4): the frame before behind the preview's frame, at the place the
+   thing stood then, its box dashed in the stage's faint line and named beside it. */
+.stack {
+  position: relative;
+}
+
+.stack > canvas {
+  position: relative;
+}
+
+.onion {
+  position: absolute;
+  top: 0;
+  left: 0;
+  outline: 1px dashed var(--stage-faint);
+  outline-offset: 1px;
+}
+
+.onion canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.onionTag {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 8px);
+  padding: 0 6px;
+  border: 1px solid var(--stage-card-line);
+  border-radius: 3px;
+  background: var(--stage-card);
+  color: var(--stage-fg);
+  font: 400 10.5px/16px var(--ui);
+  white-space: nowrap;
+}
+
+.sheetRest {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: 420px;
+  margin: 0;
+  color: var(--stage-faint);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+/* ---- The clip, in the Inspector ---- */
+
+.rest {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--ink3);
+}
+
+.glyph {
+  background: var(--pit);
+}
+
+.glyphPicture {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+}
+
+/* A section's rows: one after another, the next section straight under, as the frame has them. */
+.body {
+  padding: 0;
+}
+
+/* Under the clip's name: what it is and where it is written, quiet. */
+.at {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: var(--fs-tiny);
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The letter that names a number, before it in its box. */
+.lead {
+  margin-right: var(--space-1-5);
+  color: var(--ink3);
+  font: 400 11.5px/16px var(--mn);
+  font-style: normal;
+}
+
+/* Loop is rest frame 5's box: on, it is filled in the first ink, its tick 11 in the panel's
+   surface, as the kit's checkbox in the dock's cards. */
+.loop {
+  display: inline-flex;
+}
+.loop input:checked + span {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--s1);
+}
+.loop input + span svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2;
+}
+
+/* A row's name that is dragged to change its number. */
+.scrub {
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.scrub:hover {
+  color: var(--ink2);
+}
+
+/* A file or a thing to go to: the kit's link, in the code face. */
+.link {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 11px/16px var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-overflow: ellipsis;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.link:hover {
+  text-decoration-color: var(--ink3);
+}
+
+.quiet {
+  color: var(--ink3);
+}
+
+.problem {
+  margin: 2px var(--space-2) var(--space-1) 28px;
+  color: var(--red);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* The line of the project file the clip is, as written: in a well, opened in Code when pressed. */
+.toml {
+  flex: none;
+  display: block;
+  margin: var(--space-1-5) var(--space-2) 0 var(--space-3);
+  padding: 7px 9px;
+  border: 1px solid var(--ln2);
+  border-radius: 5px;
+  background: var(--s0);
+  color: var(--ink2);
+  font: 400 10.5px/15px var(--mn);
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+
+.toml i {
+  color: var(--ink4);
+  font-style: normal;
+}
+
+.card button:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+/* The dock line: the clip's name in full ink, the rest as the line is. */
+.say b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---- The lanes ---- */
+
+/* A stretch of the run in which the thing played one clip. */
+.stretch {
+  position: absolute;
+  top: 5px;
+  height: 16px;
+  padding: 0 0 0 5px;
+  overflow: hidden;
+  border: 1px solid var(--ln3);
+  border-radius: 3px;
+  background: var(--s3);
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+  text-align: left;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.stretch[data-on] {
+  border-color: var(--ink2);
+  color: var(--ink);
+}
+
+/* An event a frame sent: a tick at its step. */
+.sentTick {
+  position: absolute;
+  top: 6px;
+  width: 7px;
+  height: 12px;
+  margin-left: -3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.sentTick::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 1px;
+  background: var(--ink3);
+}
+
+.stretch:focus-visible,
+.sentTick:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+/* The Onion row: its words 6 after the tick. */
+.onionWords {
+  margin-left: 6px;
+}

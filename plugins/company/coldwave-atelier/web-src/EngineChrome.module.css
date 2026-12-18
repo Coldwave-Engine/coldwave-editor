@@ -1,0 +1,195 @@
+/* Excalidraw 0.18.0 only; engine-chrome.test.mjs guards the upstream markup. */
+.engine :global(.excalidraw),
+.engine :global(.excalidraw.theme--dark) {
+  --color-primary: var(--openidea-accent);
+  --color-primary-darker: var(--openidea-accent);
+  --color-primary-darkest: var(--openidea-accent);
+  --color-primary-hover: var(--openidea-accent);
+  --color-primary-light: var(--openidea-bg-selected);
+  --color-primary-light-darker: var(--openidea-bg-selected);
+  --color-on-primary-container: var(--openidea-fg-on-accent);
+  --color-surface-primary-container: var(--openidea-bg-selected);
+  --color-surface-lowest: var(--openidea-bg);
+  --color-surface-low: var(--openidea-bg-elevated);
+  --color-surface-mid: var(--openidea-bg-header);
+  --color-surface-high: var(--openidea-bg-hover);
+  --color-on-surface: var(--openidea-fg);
+  --color-border-outline: var(--openidea-border);
+  --color-border-outline-variant: var(--openidea-border);
+  --island-bg-color: var(--openidea-bg-elevated);
+  --popup-bg-color: var(--openidea-bg-elevated);
+  --popup-secondary-bg-color: var(--openidea-bg-header);
+  --popup-text-color: var(--openidea-fg);
+  --text-primary-color: var(--openidea-fg);
+  --icon-fill-color: var(--openidea-fg);
+  --text-secondary-color: var(--openidea-fg-muted);
+  --input-bg-color: var(--openidea-bg-input);
+  --input-border-color: var(--openidea-border);
+  --input-hover-bg-color: var(--openidea-bg-hover);
+  --input-label-color: var(--openidea-fg-muted);
+  --dialog-border-color: var(--openidea-border);
+  --focus-highlight-color: var(--openidea-focus-ring);
+  --link-color: var(--openidea-accent);
+  font-family: var(--openidea-font-ui);
+}
+
+/* Keep the canvas, library sidebar, context menu, text editor, and dialogs live. */
+.engine :global(.excalidraw .App-menu_top__left),
+.engine :global(.excalidraw .shapes-section),
+.engine :global(.excalidraw .sidebar-trigger__label-element),
+.engine :global(.excalidraw .App-top-bar),
+.engine :global(.excalidraw .App-bottom-bar),
+.engine :global(.excalidraw .layer-ui__wrapper__footer),
+.engine :global(.excalidraw .welcome-screen-center),
+.engine :global(.excalidraw .welcome-screen-decor),
+.engine :global(.excalidraw .library-menu-browse-button) {
+  display: none !important;
+}
+
+/* Search is always docked upstream; keep the Library pin and reserve its Search slot. */
+.engine :global(.excalidraw .default-sidebar .sidebar-tabs-root) {
+  padding-top: 0;
+}
+.engine :global(.excalidraw .default-sidebar .sidebar__header) {
+  height: calc(var(--openidea-button-height, 28px) + var(--openidea-space-2, 8px));
+  min-height: calc(var(--openidea-button-height, 28px) + var(--openidea-space-2, 8px));
+  flex: 0 0 auto;
+  gap: var(--openidea-space-2, 8px);
+  padding: calc(var(--openidea-space-2, 8px) / 2) var(--openidea-space-2, 8px);
+}
+.engine :global(.excalidraw .default-sidebar .sidebar__header::after) {
+  left: 0;
+  width: 100%;
+}
+.engine :global(.excalidraw .default-sidebar .sidebar-triggers) {
+  margin: 0;
+  padding: 0;
+  gap: calc(var(--openidea-space-2, 8px) / 2);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  min-width: 0;
+}
+.engine :global(.excalidraw .default-sidebar .sidebar__header__buttons) {
+  width: calc(2 * var(--openidea-button-height, 28px));
+  min-width: calc(2 * var(--openidea-button-height, 28px));
+  flex: 0 0 calc(2 * var(--openidea-button-height, 28px));
+  justify-content: flex-end;
+}
+.engine :global(.excalidraw .default-sidebar .sidebar-triggers .sidebar-tab-trigger) {
+  width: calc(var(--openidea-button-height, 28px) - var(--openidea-space-1, 4px));
+  height: calc(var(--openidea-button-height, 28px) - var(--openidea-space-1, 4px));
+  flex: 0 0 calc(var(--openidea-button-height, 28px) - var(--openidea-space-1, 4px));
+  align-self: center;
+  padding: 0;
+  border-radius: var(--openidea-radius-control, 4px);
+}
+.engine :global(.excalidraw .default-sidebar .sidebar__header__buttons button) {
+  width: var(--openidea-button-height, 28px);
+  height: var(--openidea-button-height, 28px);
+  flex: 0 0 var(--openidea-button-height, 28px);
+  padding: 0;
+}
+.engine :global(.excalidraw .default-sidebar .sidebar-tab-trigger svg),
+.engine :global(.excalidraw .default-sidebar .sidebar__header__buttons button svg) {
+  width: var(--openidea-space-4, 16px);
+  height: var(--openidea-space-4, 16px);
+}
+
+/* The pinned renderer emits a grid only for populated published items. */
+.engine
+  :global(
+    .excalidraw
+      .default-sidebar
+      .library-menu-items-container__header--excal:not(:has(+ .library-menu-items-container__grid))
+  ),
+.engine :global(.excalidraw .default-sidebar .library-menu-items-container__header--excal + div:not([class])),
+.engine
+  :global(
+    .excalidraw
+      .default-sidebar
+      .library-menu-items-container__items:not(
+        :has(> .library-menu-items-container__header--excal + .library-menu-items-container__grid)
+      )
+      .library-menu-items__no-items__hint
+  ) {
+  display: none !important;
+}
+
+/* Match the host sidebar without changing canvas or document typography. */
+.engine :global(.excalidraw .default-sidebar) {
+  max-width: 100%;
+  font: var(--openidea-font-size-small, 12px) var(--openidea-font-ui, system-ui);
+}
+.engine :global(.excalidraw .default-sidebar .library-menu-items-container__grid) {
+  grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+}
+.engine :global(.excalidraw .default-sidebar .library-menu-items-container__header) {
+  color: var(--openidea-fg-muted);
+  font: 500 var(--openidea-font-size-tiny, 11px) / 1.5 var(--openidea-font-ui, system-ui);
+  margin-bottom: var(--openidea-space-2, 8px);
+}
+.engine :global(.excalidraw .default-sidebar .library-menu-items__no-items),
+.engine :global(.excalidraw.theme--dark .default-sidebar .library-menu-items__no-items),
+.engine :global(.excalidraw .default-sidebar .library-menu-items__no-items__label) {
+  color: var(--openidea-fg-muted);
+  font: var(--openidea-font-size-small, 12px) / 1.5 var(--openidea-font-ui, system-ui);
+}
+.engine :global(.excalidraw .default-sidebar .layer-ui__search-header) {
+  padding: 0 var(--openidea-space-2, 8px);
+}
+.engine :global(.excalidraw .default-sidebar .layer-ui__search-header .ExcTextField__input),
+.engine :global(.excalidraw.theme--dark .default-sidebar .layer-ui__search-header .ExcTextField__input) {
+  height: var(--openidea-field-height, 28px);
+  min-height: 0;
+  padding: 0 var(--openidea-space-2, 8px) 0 calc(2 * var(--openidea-space-4, 16px));
+  border: 1px solid var(--openidea-border);
+  border-radius: var(--openidea-radius-control, 4px);
+  background: var(--openidea-bg-input);
+  color: var(--openidea-fg);
+}
+.engine :global(.excalidraw .default-sidebar .layer-ui__search-header .ExcTextField__input:hover) {
+  border-color: var(--openidea-border);
+}
+.engine :global(.excalidraw .default-sidebar .layer-ui__search-header .ExcTextField__input:focus-within) {
+  outline: 2px solid var(--openidea-focus-ring);
+  outline-offset: -2px;
+  border-color: var(--openidea-border);
+}
+.engine :global(.excalidraw .default-sidebar .layer-ui__search-header .ExcTextField__input input) {
+  height: 100%;
+  min-height: 0;
+  color: var(--openidea-fg);
+  font: var(--openidea-font-size-small, 12px) / 1.5 var(--openidea-font-ui, system-ui);
+}
+.engine :global(.excalidraw .default-sidebar .layer-ui__search-header .ExcTextField__input input::placeholder) {
+  color: var(--openidea-fg-muted);
+  font: inherit;
+}
+.engine :global(.excalidraw .default-sidebar .layer-ui__search-header .ExcTextField svg) {
+  left: var(--openidea-space-2, 8px);
+  width: var(--openidea-space-4, 16px);
+  height: var(--openidea-space-4, 16px);
+  color: var(--openidea-fg-muted);
+}
+.engine :global(.excalidraw .default-sidebar .layer-ui__search-count .result-nav-btn) {
+  width: var(--openidea-button-height, 28px);
+  height: var(--openidea-button-height, 28px);
+}
+
+.engine :global(.excalidraw .default-sidebar .library-menu-dropdown-container .dropdown-menu-button) {
+  width: var(--openidea-button-height, 28px);
+  height: var(--openidea-button-height, 28px);
+  padding: calc(var(--openidea-space-2, 8px) / 2);
+  border: 0;
+  border-radius: var(--openidea-radius-control, 4px);
+  color: var(--openidea-fg);
+  background: transparent;
+}
+.engine :global(.excalidraw .default-sidebar .library-menu-dropdown-container .dropdown-menu-button:hover) {
+  background: var(--openidea-bg-hover);
+}
+.engine :global(.excalidraw .default-sidebar .library-menu-dropdown-container .dropdown-menu-button:focus-visible) {
+  outline: 2px solid var(--openidea-focus-ring);
+  outline-offset: -2px;
+}

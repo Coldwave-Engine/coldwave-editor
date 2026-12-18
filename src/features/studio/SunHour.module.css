@@ -1,0 +1,23 @@
+/* A sun's Time of day, as the world frame's sky section draws it. */
+
+/* Where the sun stands: a value of the engine's, in the values' face. */
+.value {
+  color: var(--ink2);
+}
+
+/* The frame's note under the rows. */
+.note {
+  margin: 0;
+  padding: 2px 12px 0 28px;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--ink3);
+}
+
+/* Put back and Keep, at the end of the rows' width, while the hour is a preview. */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1-5);
+  padding: var(--space-2) var(--space-1-5) 0 28px;
+}

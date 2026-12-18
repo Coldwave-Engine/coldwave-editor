@@ -1,0 +1,99 @@
+/* The interface's nodes in the Things tree: a row is the tree's own (Surface.module.css); here
+   only what a node's row adds. */
+
+/* The row holds two controls: the pick, and the focus mark at its end. */
+.node {
+  position: relative;
+  gap: var(--space-1-5);
+  cursor: default;
+}
+
+.fold {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 14px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+/* The pick: the node's mark, its name, what it says, and at its end what it is. */
+.pick {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.name {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What it is and how it stands, at the row's end, in words (rest frame 7, .vx-row .sc.kd). */
+.says {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--ink3);
+  font: 400 11px/16px var(--ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A node the game is not showing is quieter. */
+.node[data-hidden] .name {
+  color: var(--ink4);
+}
+
+/* The mark that gives the node the focus, over the row's end: unseen until the row is pointed at
+   or holds the keyboard. */
+.focus {
+  position: absolute;
+  top: 2px;
+  right: var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--s3);
+  color: var(--ink2);
+  opacity: 0;
+}
+
+.node:hover .focus,
+.node:focus-within .focus {
+  opacity: 1;
+}
+
+.focus:hover {
+  background: var(--s4);
+  color: var(--ink);
+}
+
+.fold:focus-visible,
+.pick:focus-visible,
+.focus:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}

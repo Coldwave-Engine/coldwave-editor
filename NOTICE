@@ -1,0 +1,30 @@
+OpenIDEA
+Copyright 2026 OpenIDEA contributors
+
+This product includes software and icons developed by JetBrains s.r.o. and
+contributors as part of the IntelliJ Platform (https://github.com/JetBrains/intellij-community,
+https://github.com/JetBrains/intellij-plugins), licensed under the Apache License 2.0.
+Copyright 2000-2026 JetBrains s.r.o. and contributors.
+
+Some Simplified Chinese UI terms follow the Visual Studio Code Simplified Chinese
+language pack (https://github.com/microsoft/vscode-loc), Copyright (c) Microsoft
+Corporation, licensed under the MIT License.
+
+OpenIDEA is not affiliated with, endorsed by or sponsored by JetBrains s.r.o.
+IntelliJ and IntelliJ IDEA are trademarks of JetBrains s.r.o.
+
+See THIRD_PARTY_LICENSES.md for the full list of bundled third-party assets and their licences.
+
+------------------------------------------------------------------------------
+
+Coldwave
+Copyright 2026 The Coldwave contributors
+
+Coldwave's editor is a modified version of OpenIDEA
+(https://github.com/l0ng-ai/openidea), used under the Apache License 2.0. We
+changed it: it is named and branded Coldwave, it adds the game engine's door
+(crates/ide-engine), the game's window, the start screen, the engine's settings,
+a look and a native menu of its own and bundled packages, and it leaves out
+upstream's community files and documentation site. Each of upstream's files we
+changed is listed, with why, in docs/fork/seams.md and .coldwave/differs.txt;
+FORK.md is the record of the fork. Upstream's notices above are kept as written.

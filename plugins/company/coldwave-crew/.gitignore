@@ -1,0 +1,7 @@
+/target/
+/dist/*
+!/dist/plugin.wasm
+!/dist/build-manifest.json
+/web/*
+!/web/index.html
+!/web/manifest.json

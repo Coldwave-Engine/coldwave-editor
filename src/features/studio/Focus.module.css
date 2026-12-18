@@ -1,0 +1,162 @@
+/* Only the conversation, as the agents frame draws it (agents.html, window 5): the game as a
+   small live card at the window's top right. */
+.card {
+  position: fixed;
+  z-index: 3;
+  top: 54px;
+  right: 19px;
+  width: 322px;
+  overflow: hidden;
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s2);
+}
+.picture {
+  display: block;
+  width: 320px;
+  padding: 0;
+  border: 0;
+  background: var(--pit);
+  cursor: pointer;
+}
+.picture canvas {
+  display: block;
+  width: 320px;
+  height: auto;
+  max-height: 240px;
+  image-rendering: pixelated;
+}
+.picture:focus-visible {
+  outline: 1.5px solid var(--ink2);
+  outline-offset: -2px;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 36px;
+  padding: 0 6px;
+  border-top: 1px solid var(--ln);
+  white-space: nowrap;
+}
+.moment {
+  color: var(--ink2);
+  font: 400 11px/16px var(--mn);
+  font-variant-numeric: tabular-nums;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--ln);
+  border-radius: 5px;
+  background: none;
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+  white-space: nowrap;
+  cursor: default;
+}
+.back:hover {
+  border-color: var(--ln3);
+}
+.back:focus-visible {
+  outline: 1.5px solid var(--ink2);
+  outline-offset: 1px;
+}
+.note {
+  margin: 0;
+  padding: 7px 10px 9px;
+  border-top: 1px solid var(--ln2);
+  color: var(--ink3);
+  font: 400 11.5px/16px var(--ui);
+}
+.note b {
+  color: var(--ink2);
+  font-weight: 500;
+}
+/* A window too narrow for the card beside the 720 column: the conversation has it all. */
+@media (max-width: 1420px) {
+  .card {
+    display: none;
+  }
+}
+
+/* The conversation alone, at the frame's larger measure (.vxa-fo): the head 44 high, the
+   stream at the column's edges in 13.5/20, the person's words up to 540 wide, the bar over the
+   composer 34 high, the field in 14/20 and its row 40 high with a 28 send. What upstream draws
+   is reached by the marks it carries, so that no file of upstream's changes. */
+:global(:root[data-studio-focus] [data-toolwindow="agents"] > header) {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 0 0 8px;
+}
+:global(:root[data-studio-focus] [data-toolwindow="agents"] [data-plain][data-selection-scope]) {
+  padding: 12px 0;
+  font-size: 13.5px;
+  line-height: 20px;
+}
+:global(:root[data-studio-focus] [data-toolwindow="agents"] [data-plain] [data-message] > div > div:last-child) {
+  max-width: 540px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  line-height: 20px;
+}
+:global(:root[data-studio-focus] [data-toolwindow="agents"] [data-plain] summary[data-steps]) {
+  height: 20px;
+  font-size: 12.5px;
+}
+:global(:root[data-studio-focus] [data-toolwindow="agents"] [data-trial-bar]) {
+  height: 34px;
+  margin-top: 12px;
+  padding: 0 5px 0 12px;
+}
+:global(:root[data-studio-focus] [data-toolwindow="agents"] [data-trial-bar] button) {
+  height: 24px;
+  padding: 0 10px;
+}
+/* In the one measure the buttons follow the files, as the frame's; the room left is after them. */
+:global(:root[data-studio-focus] [data-toolwindow="agents"] [data-trial-bar] [data-trial-names]) {
+  flex: 0 1 auto;
+  margin-right: 0;
+}
+:global(
+  :root[data-studio-focus] [data-toolwindow="agents"] *:has(> [data-trial-bar]:last-child):has(+ :not([data-plain]))
+) {
+  padding: 0;
+}
+:global(:root[data-studio-focus] [data-toolwindow="agents"] *:has(> [data-agent-composer][data-plain])),
+:global(:root[data-studio-focus] [data-toolwindow="agents"] *:has(> * > [data-agent-composer][data-plain])) {
+  padding-right: 0;
+  padding-bottom: 22px;
+  padding-left: 0;
+}
+:global(:root[data-studio-focus] [data-agent-composer][data-plain] .cm-editor) {
+  font-size: 14px;
+}
+:global(:root[data-studio-focus] [data-agent-composer][data-plain] .cm-scroller),
+:global(:root[data-studio-focus] [data-agent-composer][data-plain] .cm-content),
+:global(:root[data-studio-focus] [data-agent-composer][data-plain] .cm-line) {
+  line-height: 20px;
+}
+:global(:root[data-studio-focus] [data-agent-composer][data-plain] .cm-content) {
+  min-height: 58px;
+  padding: 10px 12px 28px;
+}
+:global(:root[data-studio-focus] [data-agent-composer][data-plain] > div:last-child) {
+  min-height: 40px;
+  padding: 0 6px 0 8px;
+}
+:global(:root[data-studio-focus] [data-agent-composer][data-plain] > div:last-child [data-row-control]),
+:global(:root[data-studio-focus] [data-agent-composer][data-plain] > div:last-child [data-named] > button) {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+:global(:root[data-studio-focus] [data-agent-composer][data-plain] > div:last-child > :last-child > button:last-child),
+:global(:root[data-studio-focus] [data-agent-composer][data-plain] > div:last-child button[aria-label="Stop"]) {
+  width: 28px;
+  height: 28px;
+}

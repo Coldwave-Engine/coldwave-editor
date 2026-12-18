@@ -1,0 +1,318 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 340px;
+  height: var(--h-statusbar);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-2) 0 calc((var(--stripe-icon-button) - var(--h-statusbar) + var(--space-3) / 2) / 2 - 1px);
+  background: transparent;
+  line-height: var(--space-4);
+  cursor: pointer;
+}
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+.trigger:focus-visible,
+.action:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.avatar,
+.largeAvatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: calc(var(--h-statusbar) - var(--space-3) / 2);
+  height: calc(var(--h-statusbar) - var(--space-3) / 2);
+  line-height: 1;
+  border-radius: 50%;
+  background: var(--bg-selected);
+  color: var(--fg-strong);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.name {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* A status item's words are in the kit's third ink, as its neighbours'. */
+  color: var(--ink3);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+.chevron {
+  flex: none;
+  margin-left: calc(var(--space-2) / 2);
+  color: var(--fg-muted);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.popup {
+  width: 392px;
+  max-width: calc(100vw - 16px);
+  max-height: min(74vh, 560px);
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  font-size: var(--fs-ui);
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+}
+.identity > div {
+  min-width: 0;
+}
+.identity strong {
+  display: block;
+  color: var(--fg-strong);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.largeAvatar {
+  width: 32px;
+  height: 32px;
+  font-size: calc(var(--fs-ui) + 2px);
+}
+.username {
+  display: block;
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.services {
+  margin-left: calc(var(--space-2) / 2);
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+.refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--fg-muted);
+  background: transparent;
+  cursor: pointer;
+}
+.refresh:hover {
+  background: var(--bg-hover);
+}
+.refresh:focus-visible {
+  outline: 2px solid var(--focus-ring);
+}
+.connections {
+  border-top: 1px solid var(--border);
+  padding: 0 var(--space-2);
+  overflow-y: auto;
+  min-height: 0;
+}
+.connection {
+  padding: var(--space-2) 0;
+}
+.connection + .connection {
+  border-top: 1px solid var(--border);
+}
+.connectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px var(--space-2);
+}
+.connectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+.connectionHeader strong {
+  color: var(--fg-strong);
+  font-weight: 500;
+}
+.rowActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+.inlineBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--fg);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.inlineBtn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--fg-strong);
+}
+.inlineBtn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.inlineBtn:disabled {
+  color: var(--fg-faint);
+  cursor: default;
+}
+.inlineSignOut {
+  color: var(--fg-muted);
+}
+.inlineSignOut:hover:not(:disabled) {
+  color: var(--fg-strong);
+  border-color: var(--border-strong);
+}
+.connectionStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+}
+.connectionStatus[data-connected="true"] .dot {
+  color: var(--success);
+}
+.connectionAccount {
+  display: block;
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.context {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) 10px;
+  margin: 8px 0 0;
+  font-size: var(--fs-small);
+}
+.context dt {
+  color: var(--fg-muted);
+}
+.context dd {
+  margin: 0;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.detail {
+  margin: 8px 0 0;
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+.actions {
+  border-top: 1px solid var(--border);
+  padding-top: 5px;
+}
+.action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+  color: var(--fg);
+  background: transparent;
+  cursor: pointer;
+}
+.action:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.action:disabled {
+  color: var(--fg-faint);
+  cursor: default;
+}
+.actionArrow {
+  margin-left: auto;
+  color: var(--fg-muted);
+}
+.connect {
+  color: var(--fg-strong);
+  background: var(--bg-selected);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.signOut {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--border);
+}
+.signOut .action {
+  color: var(--fg-muted);
+}
+.error {
+  margin: 8px 0;
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+}
+@media (max-width: 700px) {
+  .services {
+    display: none;
+  }
+  .name {
+    max-width: 112px;
+  }
+}
+@media (max-width: 340px) {
+  .name {
+    display: none;
+  }
+  .trigger {
+    gap: 5px;
+  }
+}
+
+.details {
+  margin-top: var(--space-2);
+  font-size: var(--fs-small);
+}
+.details summary {
+  width: fit-content;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+.details summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.actionRow {
+  display: flex;
+  align-items: center;
+  padding-right: var(--space-2);
+}
+.actionRow .action {
+  flex: 1;
+  min-width: 0;
+}

@@ -1,0 +1,210 @@
+/* The game's saves, as the frame draws them: the panel in the dock, and what the dock line says of them. */
+
+/* The game's saves over the lanes, as the frame's dock panel of cards: a 30 head that says
+   where they are kept, then a 256 card a slot, its name and count over a value a row, each
+   changed where it stands and marked once changed here. */
+.saves {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.savesHead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 30px;
+  min-width: 0;
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid var(--ln2);
+  white-space: nowrap;
+}
+
+.savesHead b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The frame's ten between the head's words (the spacing tokens step from 8 to 12). */
+.savesHead > :not(:first-child) {
+  margin-left: 10px;
+}
+
+/* The frame's close in a head is 22 (rest frame 1), as the State panel's. */
+.savesHead > button:last-child {
+  width: 22px;
+  height: 22px;
+}
+
+.savesPlace {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+}
+
+.savesNone {
+  margin: 8px 12px 0;
+  color: var(--ink3);
+}
+
+.savesSlots {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 8px 12px 0;
+  overflow: hidden;
+}
+
+.savesSlot + .savesSlot {
+  margin-left: 10px;
+}
+
+.savesSlot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 256px;
+  min-height: 0;
+}
+
+.savesSlotHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 26px;
+  /* Clear stands 2 in from the card's end, as rest frame 1's. */
+  padding-right: 2px;
+  border-bottom: 1px solid var(--ln2);
+  white-space: nowrap;
+}
+
+.savesName {
+  color: var(--ink);
+  font: 600 11.5px/16px var(--mn);
+}
+
+.savesCount {
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.savesButton {
+  height: 20px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+.savesRow {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+  height: 26px;
+}
+
+.savesKey {
+  overflow: hidden;
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.savesValue {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  color: var(--ink);
+  font: 500 11.5px/16px var(--mn);
+}
+
+.savesValue:hover,
+.savesValue:focus-within {
+  border-color: var(--ln3);
+}
+
+.savesValue input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+
+/* A value changed here: its border steps up and it carries the frame's mark at its end. */
+.savesValue[data-changed] {
+  border-color: var(--ln3);
+}
+
+.savesValue[data-changed]::after {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+.savesCheck {
+  display: grid;
+  justify-self: start;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid var(--ln3);
+  border-radius: 3px;
+  background: var(--s0);
+  color: var(--ink);
+}
+
+.savesCheck[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--s1);
+}
+
+.savesCheck svg {
+  width: 11px;
+  height: 11px;
+}
+
+.savesCheck[aria-checked="false"] svg {
+  display: none;
+}
+
+.savesEmpty {
+  margin: 0;
+  padding: 8px 0;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.savesProblem {
+  margin: 6px 12px 0;
+  color: var(--red);
+}
+
+/* What the dock line says of the saves: quiet words, the slot and the call in the first ink. */
+.savesSay {
+  color: var(--ink3);
+}
+
+.lastName {
+  color: var(--ink);
+  font-weight: 500;
+}

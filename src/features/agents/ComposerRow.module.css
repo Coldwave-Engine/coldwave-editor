@@ -1,0 +1,303 @@
+/* A value in the row's own type, framed on hover as its other pickers are. No chevron: four
+   values and the agent fit one line of the conversation's column at its usual width. */
+.control {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--h-control);
+  /* Whole in its line: the row wraps before a control is cut. Only a name wider than the
+     row itself ends in an ellipsis. */
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 3px;
+  border-radius: var(--radius-control);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+/* In the conversation's composer the row's values are the frame's option buttons: 22 high,
+   11.5 px, framed on hover; the agent's name reads the same. */
+[data-plain] .control,
+[data-plain] [data-named] > button {
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  color: var(--ink2);
+  font-size: 11.5px;
+}
+[data-plain] [data-named] > button > svg:last-child {
+  display: none;
+}
+/* Words only, as the frame's row: no agent maker's mark before its name. */
+[data-plain] [data-named] > button > :not(svg) svg {
+  display: none;
+}
+[data-plain] .control:hover,
+[data-plain] .control[aria-expanded="true"] {
+  background: var(--s3);
+  color: var(--ink);
+}
+.control:hover,
+.control[aria-expanded="true"] {
+  background: var(--bg-toolbar-hover);
+  color: var(--fg-strong);
+}
+/* The row these controls sit in, reached from here so that no file of upstream's changes: a
+   picker with no button of its own takes no gap, and the agent's picker, where it is named,
+   reads as the row's first word: no chevron, the same padding. */
+*:has(> .control) > span:empty {
+  display: none;
+}
+*:has(> .control) > [data-named] > button {
+  padding: 0 3px;
+}
+*:has(> .control) > [data-named] > button > svg:last-child {
+  display: none;
+}
+/* The whole row as the frame draws it, reached from here too (the composer's last child is
+   its row, whether or not an agent offers settings yet): a line above it, "+" first, then the
+   agent, its model, its effort and its mode, and the send button last. Only the composer's
+   own box: the conversation above it is marked data-plain too. */
+[data-agent-composer][data-plain] > div:last-child {
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  min-height: 32px;
+  padding: 0 4px;
+  gap: var(--space-0-5);
+  border-top: 1px solid var(--ln2);
+}
+[data-agent-composer][data-plain] > div:last-child > :last-child {
+  display: contents;
+}
+[data-agent-composer][data-plain] > div:last-child > :last-child > button[aria-label="Add Context"] {
+  order: -1;
+}
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status {
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+/* A menu is anchored to the composer's left edge. It moves right to its control, but no
+   further than leaves it whole inside the composer's width: it never reaches past the column. */
+.menu,
+.modelMenu {
+  width: max-content;
+  padding: 6px 0;
+  translate: max(0px, min(var(--row-menu-at, 0px), calc(var(--row-menu-room, 100vw) - 100%))) 0;
+}
+.menu {
+  overflow-y: auto;
+}
+/* What a row does is said whole, on as many lines as it takes. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  /* The menu is the frame's 220 to 320, its 1 px border included. */
+  min-width: 218px;
+  max-width: min(318px, calc(var(--row-menu-room, 100vw) - 2px), calc(100vw - 24px));
+}
+.row,
+.asking {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  margin: 0 6px;
+  padding: 4px 8px;
+  border-radius: var(--radius-selection, 5px);
+  color: var(--fg-strong);
+  text-align: left;
+}
+.row:hover,
+.row:focus-visible {
+  outline: none;
+  background: var(--bg-tree-hover, color-mix(in srgb, var(--fg-strong) 4%, transparent));
+}
+.check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 12px;
+  height: 1lh;
+  color: var(--fg-muted);
+}
+.rowText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.detail {
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+
+.modelMenu > * {
+  min-width: 180px;
+  max-width: min(320px, var(--row-menu-room, 100vw), calc(100vw - 24px));
+}
+/* The list takes the height of its models; with many it scrolls inside the popup. */
+.modelMenu .models {
+  max-height: 240px;
+}
+.note {
+  margin: 0;
+  padding: 6px 12px;
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+/* The question a row asks before it is chosen, and its two answers, as text. */
+.asking {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+.asked {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+}
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5) var(--space-1);
+  margin: 2px 0 3px;
+  padding-left: calc(12px + var(--space-1-5));
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 16px;
+}
+/* Under the mode's own words where the rows carry a mark. */
+.ask[data-marked] {
+  padding-left: calc(12px + 14px + 2 * var(--space-1-5));
+}
+.ask > span {
+  flex-basis: 100%;
+}
+/* The two answers, as the frame's keys (.vxa-cf .vx-btn): the one in focus raised. */
+.answer {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--ln);
+  border-radius: 5px;
+  background: none;
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+  white-space: nowrap;
+}
+.answer:first-of-type {
+  background: var(--s3);
+  color: var(--ink);
+  font-weight: 500;
+}
+.answer:hover {
+  border-color: var(--ln3);
+}
+/* The answer Enter would give is ringed however the focus came to it. */
+.answer:focus {
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
+}
+.answer:disabled {
+  color: var(--ink4);
+}
+/* The list's head: what it is, and the key that steps through it (agents frame 3). */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 4px 10px 4px 30px;
+  color: var(--ink3);
+  font-size: 11px;
+  line-height: 16px;
+}
+.head span {
+  flex: 1;
+}
+.head kbd {
+  font: 400 10.5px/14px var(--mn);
+  color: var(--ink3);
+}
+/* A family's mark beside its name, in the list and on the row's control. */
+.mark {
+  flex: none;
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  color: var(--ink3);
+}
+/* A row's check and mark stand at the middle of its name and sentence together, as the frame's. */
+.row {
+  align-items: center;
+}
+/* The menu's type is the frame's: a row's name 12/16, what it does 11/15 in the third ink. */
+.rows .row,
+.rows .asking {
+  font-size: 12px;
+  line-height: 16px;
+}
+.rows .detail {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--ink3);
+}
+.row > .check {
+  height: auto;
+}
+.controlMark {
+  flex: none;
+  color: var(--ink3);
+}
+/* What the modes do not cover, closing the list (agents frame 3). */
+.note {
+  /* It wraps in the rows' width and never widens the menu. */
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+  white-space: normal;
+  margin: 6px 0 0;
+  padding: 6px 14px 0;
+  border-top: 1px solid var(--ln2);
+  color: var(--ink3);
+  font-size: 11px;
+  line-height: 15px;
+}
+.foot {
+  margin: 6px 0 0;
+  padding: 6px 14px 2px;
+  border-top: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+}
+
+/* Where a new conversation works, at the foot of the mode list (ownCopy.ts). */
+.where {
+  /* It wraps in the rows' width and never widens the menu, as the note does. */
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  border-top: 1px solid var(--ln2);
+}
+
+.whereHead {
+  margin: 0;
+  padding: 6px 10px 4px 30px;
+  color: var(--ink3);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.where .detail,
+.where .rowText {
+  white-space: normal;
+}

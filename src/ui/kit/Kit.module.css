@@ -1,0 +1,240 @@
+/*
+ * The kit's base controls (tokens in kit.css). Everything pressed is 24 high in a bar and
+ * 22 in a row of values. Resting, pointed at, pressed: a step of surface each, never a
+ * colour. Radii: 3 a value, 5 a control, 8 what floats, 10 the window.
+ */
+
+/* An icon: a 16 px box, one 1.4 px line with round ends. */
+.i {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.small {
+  width: 14px;
+  height: 14px;
+}
+.solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* A button that is an icon: a tool, a view toggle. */
+.ib {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+}
+.ib:hover {
+  background: var(--s3);
+  color: var(--ink);
+}
+.ib[aria-pressed="true"] {
+  background: var(--s4);
+  color: var(--ink);
+}
+.ib:disabled,
+.ib:disabled:hover {
+  background: none;
+  color: var(--ink4);
+}
+
+/* A button with words: plain, quiet, or the one that goes forward. */
+.btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--ln);
+  border-radius: 5px;
+  background: var(--s3);
+  color: var(--ink);
+  font: 500 12px/16px var(--ui);
+  /* The shorthand would set the figures back to proportional; a button keeps its window's. */
+  font-variant-numeric: inherit;
+  white-space: nowrap;
+}
+.btn:hover {
+  border-color: var(--ln3);
+}
+.quiet {
+  background: none;
+  color: var(--ink2);
+  font-weight: 400;
+}
+.forward {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--s1);
+}
+.btn[aria-pressed="true"] {
+  border-color: var(--ln3);
+  background: var(--s4);
+  color: var(--ink);
+}
+
+.ib:focus-visible,
+.btn:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+/* A key to press. */
+.kbd {
+  flex: none;
+  padding: 0 4px;
+  border: 1px solid var(--ln);
+  border-radius: 3px;
+  background: var(--s1);
+  color: var(--ink3);
+  font: 500 10px/14px var(--mn);
+}
+
+/* Words by role: a value, a file or a step; quiet, faint, the name of the thing. */
+.mn {
+  font-family: var(--mn);
+  font-size: 11px;
+  /* The frame's mono is drawn a hair tight (frame.css .vx-mn). */
+  letter-spacing: -0.01em;
+}
+.q {
+  color: var(--ink3);
+}
+.f {
+  color: var(--ink4);
+}
+.b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* A name in a sentence (the engine's `Transform.x`), in the values' face. */
+.code {
+  color: var(--ink2);
+  font: 400 11px/16px var(--mn);
+}
+
+/* What floats over the picture: a strip of tools, a tag of words. */
+.float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  padding: 3px;
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s2);
+}
+.float .ib {
+  width: 26px;
+  height: 26px;
+}
+.gap {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  margin: 0 3px;
+  background: var(--ln);
+}
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s2);
+  color: var(--ink2);
+  font: 400 11px/16px var(--ui);
+  white-space: nowrap;
+}
+
+/* The name of a thing in the picture: under the picked one, over the one pointed at, and
+   over one an agent holds, in the agent's colour. */
+.name {
+  position: absolute;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--s0);
+  font: 500 11px/18px var(--ui);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.nameNear {
+  border: 1px solid var(--ln3);
+  background: var(--s2);
+  color: var(--ink2);
+  line-height: 16px;
+}
+.nameAgent {
+  background: var(--blu);
+  color: var(--onblu);
+}
+
+/* Two ways to look at the same game. */
+.modes {
+  display: flex;
+  height: 24px;
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--s0);
+}
+.modes button {
+  height: 20px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink3);
+  font: 500 12px/16px var(--ui);
+}
+.modes button[aria-pressed="true"],
+.modes button[aria-selected="true"] {
+  background: var(--s4);
+  color: var(--ink);
+}
+
+/* A pane's head: its name, the other view of it, a count, what can be added. */
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-0-5);
+  height: 32px;
+  padding: 0 6px 0 12px;
+  font: 400 12px/16px var(--ui);
+  /* The shorthand would set the figures back to proportional; a head keeps its window's. */
+  font-variant-numeric: inherit;
+}
+.title {
+  margin-right: 10px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.count {
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+}
+.grow {
+  flex: 1;
+}

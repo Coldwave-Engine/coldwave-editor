@@ -1,0 +1,44 @@
+/* The damaged engine (EngineFronts.tsx), as the frame draws it: in the stage's place, on the
+   window's own ground, a block of 420 in its middle: the sentence 13 in the first ink, the words
+   in the second, the presses, then the engine's numbers 11 in the code face and the fourth ink. */
+.stage {
+  display: grid;
+  place-items: center;
+  background: var(--s1);
+}
+
+.said {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 420px;
+  color: var(--ink2);
+  font: 400 12.5px/18px var(--ui);
+}
+
+.said b {
+  color: var(--ink);
+  font: 600 13px/18px var(--ui);
+}
+
+.said p {
+  margin: 0;
+}
+
+.presses {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.repair:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.numbers {
+  margin-top: var(--space-2);
+  color: var(--ink4);
+  font-size: 11px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}

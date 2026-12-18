@@ -1,0 +1,99 @@
+.mark {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  transform: translate(-6px, -50%);
+  color: var(--ink3);
+  font: 400 12px/16px var(--ui);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 46%;
+}
+.mark > svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--grn);
+  stroke: none;
+  flex: none;
+}
+.mark[data-failed="true"] {
+  color: var(--red);
+}
+.mark[data-failed="true"] > svg {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.5px;
+}
+
+.mark[data-end="true"] > span {
+  position: absolute;
+  right: 16px;
+}
+
+.row[data-together="true"] > span {
+  color: var(--red);
+}
+.mark[data-start="true"] > svg {
+  fill: var(--ink3);
+}
+.values {
+  height: 96px;
+}
+.values > span {
+  height: 96px;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.values small {
+  display: block;
+  color: var(--red);
+}
+.values > div {
+  height: 96px;
+}
+.values svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* What a run's line ends on, beside the end of the line. */
+.end {
+  position: absolute;
+  transform: translate(8px, -50%);
+  color: var(--ink3);
+  font: 400 11.5px/16px var(--ui);
+  white-space: nowrap;
+}
+.end[data-end="true"] {
+  transform: translate(calc(-100% - 8px), -50%);
+}
+.end[data-together="true"] {
+  color: var(--red);
+}
+.values polyline {
+  fill: none;
+  stroke: var(--ink2);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+.values polyline[data-run="1"] {
+  stroke-dasharray: 4 3;
+}
+.values polyline[data-together="true"] {
+  stroke: var(--red);
+  stroke-width: 1.5px;
+}
+
+.row > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 26px;
+  height: auto;
+}

@@ -1,0 +1,121 @@
+/* HelpTooltip / ToolTip.*: feedback-bg surface with feedback-border; shortcut in secondary text. */
+.tooltip {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: min(720px, calc(100vw - 32px));
+  padding: 6px 10px;
+  border-radius: var(--radius-tooltip, 6px);
+  background: var(--bg-tooltip);
+  border: 1px solid var(--border-tooltip, var(--border-popup));
+  box-shadow: var(--shadow-tooltip);
+  color: var(--fg-tooltip);
+  font-size: var(--fs-ui);
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+}
+.tooltip[data-placed] {
+  opacity: 1;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+/* Long paths wrap inside the bubble; the shortcut stays on one line. */
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.shortcut {
+  font-family: var(--font-keys);
+  font-size: var(--fs-ui);
+  color: color-mix(in srgb, var(--fg-tooltip) 62%, transparent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stripe {
+  color: var(--fg-stripe-tooltip, var(--fg-tooltip));
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--bg-stripe-tooltip, var(--bg-tooltip));
+  border-color: var(--border-stripe-tooltip, var(--border-tooltip));
+  box-shadow: var(--shadow-stripe-tooltip, var(--shadow-tooltip));
+  line-height: 18px;
+}
+.stripe .shortcut {
+  color: color-mix(in srgb, var(--fg-stripe-tooltip, var(--fg-tooltip)) 80%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tooltip[data-placed] {
+    transition: none;
+  }
+}
+
+.rich {
+  align-items: flex-start;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 10px 12px;
+}
+.avatar {
+  flex: none;
+  border-radius: var(--radius-small);
+  object-fit: cover;
+  background: color-mix(in srgb, var(--fg-tooltip) 6%, transparent);
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+.title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.badge {
+  flex: none;
+  padding: 0 5px;
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--fg-tooltip) 7%, transparent);
+  color: color-mix(in srgb, var(--fg-tooltip) 72%, transparent);
+  font-size: var(--fs-small);
+  line-height: 18px;
+}
+.description {
+  color: color-mix(in srgb, var(--fg-tooltip) 72%, transparent);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.preview {
+  max-width: min(344px, calc(100vw - 32px));
+}
+.capture {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 3px 0 0;
+  min-width: 0;
+}
+.capture img {
+  display: block;
+  max-width: 100%;
+  max-height: min(180px, 25vh);
+  object-fit: contain;
+  object-position: left;
+  border-radius: var(--radius-small);
+}
+.capture figcaption {
+  color: color-mix(in srgb, var(--fg-tooltip) 72%, transparent);
+  font-size: var(--fs-small);
+}

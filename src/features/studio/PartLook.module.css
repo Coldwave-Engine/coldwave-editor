@@ -1,0 +1,446 @@
+/* The docked Inspector's own looks, as the frame draws them (frame.css, "inspector"). */
+
+/* The thing's own frame of its sheet: in the head, and on the Image row in its box. */
+.frame {
+  flex: none;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.image > .frame {
+  border: 1px solid var(--ln2);
+  border-radius: 5px;
+  background: var(--s0);
+}
+
+/* The Image row: the picture, then the file as a link over what the picture holds. */
+.image {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+  height: 40px;
+}
+
+.imageSays {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 15px;
+}
+
+.link {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 11px/15px var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  cursor: default;
+}
+
+.link:hover {
+  text-decoration-color: var(--ink3);
+}
+
+.link:focus-visible,
+.select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.imageHolds {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink3);
+  font-family: var(--mn);
+  font-size: 11px;
+  letter-spacing: -0.01em;
+}
+
+/* A check box, as the frame's: 14 by 14 on the deepest ground with the strong line; ticked,
+   the tick in the kit's ink. The real control lies unseen over what is drawn. */
+.tick {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+}
+
+.tick > input {
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  opacity: 0;
+  cursor: default;
+}
+
+.tickBox {
+  --icon-color: currentColor;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--ln3);
+  border-radius: 3px;
+  background: var(--s0);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.tick > input:hover + .tickBox {
+  border-color: var(--ink3);
+}
+
+.tick > input:focus-visible + .tickBox {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The kit's select: a value from a short list. */
+.select {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  height: 22px;
+  padding: 0 var(--space-1) 0 var(--space-2);
+  border: 1px solid var(--ln);
+  border-radius: 4px;
+  background: var(--s3);
+  color: var(--ink);
+  font: inherit;
+  cursor: default;
+}
+
+/* Set by hand: the line a step stronger, and the kit's diamond before the chevron. */
+.selectSet {
+  border-color: var(--ln3);
+}
+
+.selectSetMark {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin: 0 var(--space-1) 0 auto;
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+/* Its list, as the kit's menu: under the button and as wide. */
+.selectList {
+  box-sizing: border-box;
+  padding: 4px;
+  border: 1px solid var(--ln3);
+  border-radius: 8px;
+  background: var(--s2);
+  box-shadow:
+    0 12px 32px var(--sh),
+    0 2px 6px var(--sh);
+}
+
+.selectValue {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selectMark {
+  flex: none;
+  color: var(--ink3);
+}
+
+/* A part head's end: where the game declares the part, and the word that takes it off. They
+   lie over the head's end only once the pointer has rested on the part (`useRested`) or one
+   of them has the keyboard, and keep no room: a folded part's words run to the head's edge,
+   as the frame's. Unseen, they take no press: the head under them does, and folds the part. */
+.end {
+  position: absolute;
+  top: 0;
+  right: var(--space-2);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding-left: 10px;
+  background: var(--s1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+
+/* The whole head folds its part, its words too, as the frame's: the fold's button reaches over it. */
+.fold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.endOf[data-rested] .end,
+.end:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* A value a hand set: the box's line a step stronger, and the kit's diamond at its end. */
+.set {
+  border-color: var(--ln3);
+}
+
+.set::after {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-left: var(--space-1);
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+/* Flip and Tint on one row: a box each way, then the tint's word and its swatch. */
+.loose {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.loose + .loose {
+  margin-left: var(--space-1-5);
+}
+
+.loose > span {
+  gap: var(--space-1-5);
+}
+
+.tintMark {
+  margin-left: var(--space-2);
+  color: var(--ink3);
+}
+
+.loose .tint.tint {
+  width: 22px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+/* A value the engine writes: the number as a field shows it, in no box, since nothing is typed here. */
+.reading {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 var(--space-1-5);
+  color: var(--ink2);
+  font-family: var(--mn);
+  font-size: var(--fs-tiny);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The words over the rows of one sort (a car's: what drives it, what it reads back, what it is made of). */
+.rowHead {
+  padding: var(--space-1-5) var(--space-1-5) var(--space-0-5) calc(var(--space-4) + var(--space-3));
+  color: var(--ink4);
+  font-size: var(--fs-tiny);
+}
+
+/* What a number is counted in, after it: the degree sign of a turn. */
+.unit {
+  order: 1;
+  margin: 0 0 0 var(--space-1);
+}
+
+/* Three numbers on one row (a 3D thing's place, its turn, its scale): the pair's boxes, with
+   the row's gap and each box's own room drawn in so that the three fit the Inspector's 340. */
+.three {
+  flex-wrap: nowrap;
+  gap: 0 var(--space-1-5);
+}
+
+.three [data-field] {
+  padding: 0 var(--space-1);
+}
+
+.three [data-field] > i {
+  margin-right: var(--space-1);
+}
+
+/* The name with its mark at the column's end: Turn and its dial. */
+.marked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: var(--space-2);
+}
+
+.dial {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ink3);
+}
+
+/* A flat thing's dial stands after its Turn field, as wide as the frame's (22). */
+.flatDial {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--ink2);
+}
+
+/* A light's kinds: the kit's modes, closer set as the frame's. */
+.kinds {
+  margin: -1px 0;
+}
+
+.kinds button {
+  padding: 0 9px;
+  cursor: default;
+}
+
+/* A colour as its swatch and six letters. */
+.colour.colour {
+  flex: none;
+  width: 22px;
+  height: 14px;
+  border: 1px solid var(--ln3);
+  border-radius: 3px;
+}
+
+.hex {
+  color: var(--ink);
+  font: 500 11px/16px var(--mn);
+}
+
+/* What a model's part is made of: said, not set. */
+.partSays {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink3);
+}
+
+.headSign {
+  color: var(--ink2);
+}
+
+/* What the engine said of a refused turn takes the row's whole width, under the boxes. */
+.three:has(> [role="alert"]) {
+  flex-wrap: wrap;
+}
+
+/* A row's words that hold a control: in the value's column, at the reading's inset. */
+.says {
+  min-width: 0;
+  padding: 0 var(--space-1-5);
+}
+
+/* A head with nothing to fold: its title stands where the others' do, past the chevron's place. */
+.noFold {
+  padding-left: calc(12px + var(--space-1-5));
+}
+
+/* The frame a thing's clip shows: a 22 px box before the clip's choice, pressed to see the clip on its sheet. */
+.playing {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+  overflow: hidden;
+  cursor: default;
+}
+
+.playing:hover {
+  border-color: var(--ln3);
+}
+
+.playing:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Who changed a value, under it in its row and in the head: in the agent's colour, as its lane's name is. */
+.by,
+.byHead {
+  margin: 0;
+  color: var(--blu);
+  font: 500 11px/14px var(--ui);
+  white-space: nowrap;
+}
+
+.by {
+  flex-basis: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 var(--space-1-5) 2px;
+}
+
+.byHead {
+  flex: none;
+  margin-right: var(--space-1);
+}
+
+.by[data-tone="ag2"],
+.byHead[data-tone="ag2"] {
+  color: var(--ag2);
+}
+
+.by[data-tone="ag3"],
+.byHead[data-tone="ag3"] {
+  color: var(--ag3);
+}
+
+.modelPaint {
+  padding: 0 12px 0 28px;
+}
+
+.textures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+.textures button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The engine's parts under one of the frame's sections (Body): a step in from its head. */
+.groupBody {
+  padding-left: 12px;
+}
+
+/* Under a value a failing test names: what the recording has at the step on the rail (T3), in the value column. */
+.recorded {
+  margin: -2px 0 4px;
+  padding-left: calc(28px + 76px);
+  color: var(--ink3);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.recorded > span {
+  color: var(--ink);
+  font-family: var(--mn);
+}

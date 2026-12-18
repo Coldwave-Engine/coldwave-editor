@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coldwave</title>
+    <script src="./boot.js"></script>
+    <script src="./coldwave-boot.js"></script>
+    <link rel="stylesheet" href="./splash.css" />
+    <link rel="stylesheet" href="./coldwave-splash.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="splash" class="splash" data-tauri-drag-region>
+      <span class="splash-cut"></span>
+      <svg class="splash-mark" viewBox="0 0 512 512" aria-hidden="true">
+        <g transform="translate(15.32,15.32) scale(0.9402)">
+          <path
+            class="splash-arc-top"
+            d="M256,60 A196,196 0 0 1 450.3,230 L387.5,230 A134,134 0 0 0 256,122 L256,60 Z M256,60 A196,196 0 0 0 61.7,230 L124.5,230 A134,134 0 0 1 256,122 L256,60 Z"
+          />
+          <path
+            class="splash-arc-bottom"
+            d="M450.3,282 A196,196 0 0 1 256,452 L256,452 L256,416 A160,160 0 0 0 413.9,282 Z M61.7,282 A196,196 0 0 0 256,452 L256,452 L256,416 A160,160 0 0 1 98.1,282 Z"
+          />
+          <path class="splash-blade" d="M26,247 L486,247 L486,265 L26,265 Z" />
+        </g>
+      </svg>
+      <svg class="splash-word" viewBox="0 -2 716 104" role="img" aria-label="Coldwave">
+        <path
+          fill-rule="evenodd"
+          d="M82.5,16.2 A47,51.5 0 1 0 82.5,83.8 L70.2,82.5 A34,44.5 0 1 1 70.2,17.5 Z M101.5,50 A48,51.5 0 1 1 197.5,50 A48,51.5 0 1 1 101.5,50 Z M114.5,50 A35,44.5 0 1 0 184.5,50 A35,44.5 0 1 0 114.5,50 Z M221.5,0 L234.5,0 L234.5,92 L270.5,92 L273.5,100 L221.5,100 Z M290.5,0 L320.5,0 A50,50 0 0 1 320.5,100 L290.5,100 Z M303.5,8 L320.5,8 A37,42 0 0 1 320.5,92 L303.5,92 Z M386.5,0 L399,0 L423.5,73.1 L448.5,-1.5 L473.5,73.1 L498,0 L504.5,0 L470.5,101.5 L445.5,26.9 L420.5,101.5 Z M541.5,-1.5 L575.5,100 L563,100 L538.5,26.9 L514,100 L507.5,100 Z M578.5,0 L591,0 L615.5,73.1 L640,0 L646.5,0 L612.5,101.5 Z M661.5,0 L712.5,0 L715.5,8 L674.5,8 L674.5,46 L704.5,46 L706.5,54 L674.5,54 L674.5,92 L712.5,92 L715.5,100 L661.5,100 Z"
+        />
+      </svg>
+      <div class="splash-bar" role="progressbar" aria-label="Loading"><i></i></div>
+      <div class="splash-foot">
+        <span class="splash-status" role="status"></span>
+        <span class="splash-version"></span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

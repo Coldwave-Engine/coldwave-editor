@@ -1,0 +1,60 @@
+/*
+ * The timeline's grid, as the frame draws it under every lane: a faint line down the lanes at
+ * each time the ruler writes, and between two of them a short tick on the ruler.
+ */
+.lines {
+  position: absolute;
+  inset: 22px 0 0 112px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Under the act strip of a window. */
+.lines[data-under-act] {
+  top: 53px;
+}
+
+.lines > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ln2);
+}
+
+/* A dock panel stands over the lanes: nothing of them is drawn. */
+[data-panel] .lines {
+  visibility: hidden;
+}
+
+.ticks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ticks > i {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 5px;
+  background: var(--ink4);
+}
+
+/* The run's end has a mark of its own, as a whole second has. */
+.ticks > i[data-end] {
+  right: 0;
+  height: 10px;
+}
+
+/* The clock, as the frame spaces it: the moment in a box 48 wide, the rest 2 after it. */
+.clock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-0-5);
+}
+
+.clock > :first-child {
+  min-width: 48px;
+}

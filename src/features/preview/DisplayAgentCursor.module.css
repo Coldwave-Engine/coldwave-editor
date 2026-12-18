@@ -1,0 +1,61 @@
+.overlay {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.status {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  max-width: calc(100% - 2 * var(--space-2));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-floating-toolbar);
+  color: var(--fg-strong);
+  font: var(--fs-tiny) var(--font-ui);
+}
+.pointer {
+  position: absolute;
+  color: var(--accent);
+  transform: translate(-2px, -2px);
+  transition:
+    left 140ms ease-out,
+    top 140ms ease-out;
+}
+.ripple {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  animation: click 450ms ease-out both;
+}
+.overlay[data-phase="failed"] .status {
+  color: var(--danger);
+}
+@keyframes click {
+  from {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pointer {
+    transition: none;
+  }
+  .ripple {
+    animation: none;
+    opacity: 0;
+  }
+}

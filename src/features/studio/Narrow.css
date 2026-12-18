@@ -1,0 +1,80 @@
+/*
+ * What a narrow window folds outside the game's surface, as the frame's .vx-railed, .vx-shared
+ * and .vx-nar: the root says how the window is folded (narrow.ts).
+ */
+
+/* The bar's search: 220 beside the rail, 150 over the shared pane (its mark alone under 700). */
+:root[data-studio-rail] [data-find-field]:not([data-narrow]) {
+  flex: 0 1 220px;
+}
+
+:root[data-studio-shared] [data-find-field]:not([data-narrow]) {
+  flex: 0 1 150px;
+}
+
+/* A picture under 700: the target is its mark. */
+:root[data-studio-tight] [data-target-word] {
+  display: none;
+}
+
+/* The shared pane: the conversation's state leaves its head. */
+:root[data-studio-shared] [data-toolwindow="agents"] > header [role="status"] {
+  display: none;
+}
+
+/*
+ * The shared pane on the inspector: the conversation's head, the inspector, the composer. The
+ * conversation's window gives its boxes to the column, so its head comes first and what it has
+ * under the words (the changes on trial, the composer) last; the words themselves leave.
+ */
+:root[data-studio-shared="inspector"] [data-anchor="right"] {
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-studio-shared="inspector"] [data-anchor="right"] > [data-slot="right-split"],
+:root[data-studio-shared="inspector"] [data-anchor="right"] [data-toolwindow="agents"] {
+  display: contents;
+}
+
+:root[data-studio-shared="inspector"] [data-anchor="right"] [data-toolwindow="agents"] > header {
+  order: 0;
+  flex: none;
+}
+
+:root[data-studio-shared="inspector"] [data-anchor="right"] > [data-slot="right"] {
+  order: 1;
+  flex: 1 1 0 !important;
+  min-height: 0;
+  height: auto !important;
+}
+
+:root[data-studio-shared="inspector"] [data-anchor="right"] > [data-split-handle] {
+  display: none;
+}
+
+:root[data-studio-shared="inspector"] [data-anchor="right"] [data-toolwindow="agents"] > [data-toolwindow-body] {
+  order: 2;
+  flex: none;
+}
+
+:root[data-studio-shared="inspector"] [data-toolwindow="agents"] > [data-toolwindow-body] :has([data-agent-composer]) {
+  flex: none;
+}
+
+:root[data-studio-shared="inspector"]
+  [data-toolwindow="agents"]
+  > [data-toolwindow-body]
+  :has([data-agent-composer]):not(:has(> [data-agent-composer]))
+  > :not(:has([data-agent-composer]), [data-change-entry]) {
+  display: none;
+}
+
+/* The changes on trial in the pane's 300: the count and the three buttons, no file names. */
+:root[data-studio-shared] [data-toolwindow="agents"] [data-trial-bar] > span:first-child {
+  flex: 1;
+}
+
+:root[data-studio-shared] [data-toolwindow="agents"] [data-trial-bar] [data-trial-names] {
+  display: none;
+}

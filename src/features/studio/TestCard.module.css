@@ -1,0 +1,57 @@
+/* A failing test's card in time frame 3's two rows: the first as the one-row card has it, and
+   under it how far the run differs, quiet, in from the sign. */
+
+.two {
+  display: block;
+  height: auto;
+  padding: 7px 6px 8px 10px;
+}
+
+.first {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 24px;
+  white-space: nowrap;
+}
+
+.foot {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.foot > .reach {
+  flex: 1;
+  min-width: 0;
+}
+/* Over the line's own height, not under it: the card keeps the frame's two lines. */
+.foot > button {
+  margin: -1px 0 -7px;
+}
+
+.reach {
+  margin: 3px 0 0 22px;
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: 11.5px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Beside the code: the one row's words, cut with an ellipsis before the buttons. */
+.compactWords {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* More, folded beside the code: a square of the row's buttons' height. */
+.more {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  padding: 0;
+}

@@ -1,0 +1,140 @@
+/* Code's list of the game's files (CodeFiles.tsx): the column under its own head, which the
+   Things column's head draws, with the Find field under it. Colour is the mark after the tests' count only. */
+.column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  /* The frame's rows are 12 on 16, whatever the window around the column sets. */
+  font: 400 12px/16px var(--ui);
+  /* Code frame 1 draws the window's 1 px edge at x 0 and the column from x 1: its words, the
+     Find field and the rows stand that much in, their right ends where they were. */
+  padding-left: 1px;
+}
+
+/* The head's view in front is the pane's name, in its weight, 12 before the other. */
+.column [role="tablist"] {
+  gap: var(--space-0-5);
+}
+
+.column [role="tab"][aria-selected="true"] {
+  font-weight: 600;
+}
+
+/* An opener is 12 in the frame's tree, and a row with none keeps its room: a mark stands 18
+   after its row's start. */
+.column [role="listbox"] :global(svg[data-icon="cd"]),
+.column [role="listbox"] :global(svg[data-icon="cr"]),
+.column [role="listbox"] [data-opener-room] {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.list [data-verdict] {
+  display: inline-flex;
+  flex: none;
+}
+
+.list [data-verdict="ok"] {
+  color: var(--grn);
+}
+
+.list [data-verdict="bad"] {
+  color: var(--red);
+}
+
+/* What a row says at its right, in the code face: a scene's things. */
+.right {
+  margin-left: auto;
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+}
+
+/* The frame's tree of files: a kind at 8 from the column's edge, a file a level (14) in; a file
+   keeps the opener's room, so every mark lines up. */
+.list :global(button[data-kind]) {
+  padding-left: 8px;
+}
+
+.list .file {
+  padding-left: 8px;
+}
+
+.list .file.deep {
+  padding-left: 22px;
+}
+
+/* Whose change a file on trial is: the agent's name, 11 in its colour, before the lines. */
+.who {
+  flex: none;
+  margin-left: auto;
+  color: var(--blu);
+  font: 500 11px/16px var(--ui);
+}
+
+.who[data-tone="ag2"] {
+  color: var(--ag2);
+}
+
+.who[data-tone="ag3"] {
+  color: var(--ag3);
+}
+
+/* The row's own gap (6) stands between the name and its lines, as the frame's row has it. */
+.who + .right {
+  margin-left: 0;
+}
+
+.right + .trial,
+.right + .found,
+.trial + .found {
+  margin-left: var(--space-1-5);
+}
+
+/* A file on trial: the mark of a hand that is not the person's. */
+.trial {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  background: var(--blu);
+  transform: rotate(45deg);
+}
+
+/* What the last check found in a file: the caution's sign and how many. */
+.found {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-0-5);
+  margin-left: auto;
+  color: var(--amb);
+  font: 500 10.5px/16px var(--mn);
+}
+
+.found[data-found="error"] {
+  color: var(--red);
+}
+
+.found svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* How many are on trial, after "Changed": a number in the code face. */
+.n {
+  font: 400 11px/16px var(--mn);
+}
+
+.none {
+  margin: 0;
+  padding: var(--space-2) 12px;
+  color: var(--ink3);
+}

@@ -1,0 +1,163 @@
+/* Fusion in a C# script's text (fusionLens.ts). The mark on a class's line in the gutter's icon
+   area, in the kit's state colours: green compiled, red refused, the fourth ink while the check
+   runs. Under the mark, when asked, each loop of the class as the engine's inspector says it, in
+   the type and width of the check's own row under a line (CodeProblems.module.css). */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 100%;
+  color: var(--ink4);
+}
+
+.mark[data-fusion="compiled"],
+.mark[data-fusion="clear"] {
+  color: var(--grn);
+}
+
+.mark[data-fusion="refused"] {
+  color: var(--red);
+}
+
+.markIcon {
+  width: 12px;
+  height: 12px;
+}
+
+.loops {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--studio-trial-view, 560px) - var(--studio-trial-numbers, 58px) + 4px);
+  /* Room inside, not a margin: the editor measures a block's own box, and the numbers after it follow that. */
+  padding: 1px 0 5px;
+  font: 400 11.5px/18px var(--ui);
+  white-space: normal;
+  cursor: default;
+}
+
+.loop {
+  display: grid;
+  grid-template-columns: 40px auto minmax(0, 1fr);
+  column-gap: var(--space-1-5);
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.loop:hover {
+  background: var(--s3);
+}
+
+.loop:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}
+
+.at {
+  color: var(--ink3);
+  font: 400 11px/18px var(--mn);
+}
+
+.how {
+  white-space: nowrap;
+}
+
+.loop[data-wide="false"] .how {
+  color: var(--ink2);
+}
+
+.why {
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.said {
+  padding: 2px 4px 0;
+  color: var(--ink4);
+}
+
+/* The Inspector's line under a C# script (FusionRoute.tsx): where the recording's line under a
+   value goes (PartLook.module.css .recorded), in its type, with the kit's mark before it. */
+.route {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  margin: -2px 0 4px;
+  padding-left: calc(28px + 76px);
+  padding-right: 12px;
+  color: var(--ink3);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.route svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.routeOk {
+  color: var(--grn);
+}
+
+.routeQuiet {
+  color: var(--ink4);
+}
+
+.routeWarn {
+  color: var(--amb);
+}
+
+/* The refused lines in the export's Fusion check (FusionCheck.tsx): each a row, its place in the
+   values' face and what the engine refuses, one click from the line. */
+.places {
+  display: flex;
+  flex-direction: column;
+  margin: 6px -6px 0;
+}
+
+.place {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.place:hover {
+  background: var(--s3);
+}
+
+.place:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}
+
+.placeAt {
+  color: var(--ink);
+  font: 400 11px/16px var(--mn);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+}
+
+.placeWhat {
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

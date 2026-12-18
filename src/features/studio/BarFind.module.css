@@ -1,0 +1,70 @@
+/* The bar's find: a field in the middle of what the bar's two ends leave it (Header.tsx). */
+.findRow {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.findSpace {
+  flex: 1;
+  align-self: stretch;
+  min-width: 12px;
+}
+
+.find {
+  display: flex;
+  flex: 0 1 320px;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--ln);
+  border-radius: 6px;
+  background: var(--s0);
+  color: var(--ink4);
+  font: 400 12px/16px var(--ui);
+}
+
+.find:hover {
+  border-color: var(--ln3);
+}
+
+/* A centre column under 700: the mark and the key alone, as the frame's .vx-nar. */
+.find[data-narrow] {
+  flex: none;
+  min-width: 0;
+}
+
+.find[data-narrow] .findWords {
+  display: none;
+}
+
+.findWords {
+  flex: 1;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A window under 760 (make frame 10), in the Game layout: the find is its mark alone, as a key of the bar. */
+@media (width < 760px) {
+  :global(:root[data-studio-layout="studio"]) .find {
+    flex: none;
+    justify-content: center;
+    width: 24px;
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    color: var(--ink3);
+  }
+  :global(:root[data-studio-layout="studio"]) .find > span {
+    display: none;
+  }
+  /* At the bar's right, beside Undo (make frame 10: 457.5 and 485.5). */
+  :global(:root[data-studio-layout="studio"]) .findRow > .findSpace:last-child {
+    display: none;
+  }
+}

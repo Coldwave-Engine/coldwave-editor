@@ -1,0 +1,50 @@
+/* The left column folded to a rail of 36, 1 in from the window's edge as the frame's stands inside
+   its window's line, and the pane it slides over the picture. */
+.wrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 6;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0-5);
+  width: 37px;
+  height: 100%;
+  padding-top: 6px;
+  padding-left: 1px;
+  border-right: 1px solid var(--ln);
+  background: var(--s1);
+}
+
+.fly {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 37px;
+  width: 248px;
+  border-right: 1px solid var(--ln3);
+  background: var(--s1);
+  box-shadow: 12px 0 28px var(--sh);
+}
+
+/* A window under 760 (make frame 10): the pane is 190 wide over the picture alone, the transport,
+   the timeline and the dock in reach under it; its head is Things and Layers and their count (the
+   rail has its own mark for the assets), with no Find and no +. From 760 the main frame's
+   .vx-railed > .vx-left: 248, to the window's foot. */
+@media (width < 760px) {
+  :global(:root[data-studio-layout="studio"]) .fly {
+    bottom: var(--fly-foot, 0);
+    width: 190px;
+  }
+  :global(:root[data-studio-layout="studio"]) .fly [data-scene-tab="party"],
+  :global(:root[data-studio-layout="studio"]) .fly [data-scene-tab="assets"],
+  :global(:root[data-studio-layout="studio"]) .fly label:has(> input[type="search"]),
+  :global(:root[data-studio-layout="studio"]) .fly [data-testid="studio-add"] {
+    display: none;
+  }
+}

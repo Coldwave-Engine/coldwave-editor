@@ -1,0 +1,51 @@
+id = "coldwave.brief"
+name = "Brief"
+version = "0.1.0"
+description = "Review a ticket draft, create it explicitly, then hand it to an agent."
+authors = ["Coldwave"]
+license = "Apache-2.0"
+icon = "icon-theme.svg"
+engines.openidea = "^1.11"
+host-features = ["http.no-redirect", "agent-context"]
+wasm = "dist/plugin.wasm"
+activation = ["on-command:connect", "on-command:open", "on-command:draft.seed", "on-command:conversation.start", "on-command:conversation"]
+[capabilities]
+required = ["project.read", "storage", "secrets", "ide.commands", "net:ask"]
+[[contributes.secrets]]
+name = "access-token"
+label = "Brief access token"
+description = "Access token for your Brief server. Stored in the system keychain and never shown to the conversation."
+[contributes.settings]
+title = "Brief"
+schema = "settings.schema.json"
+[[contributes.agentContextProviders]]
+id = "coldwave.brief.draft"
+label = "Brief"
+triggers = ["@"]
+searchCommand = "mention.search"
+resolveCommand = "mention.resolve"
+submitCommand = "conversation.start"
+conversationCommand = "conversation"
+[[contributes.commands]]
+id = "open"
+title = "Open Brief"
+[[contributes.commands]]
+id = "mention.search"
+title = "Find Brief"
+[[contributes.commands]]
+id = "mention.resolve"
+title = "Mention Brief"
+[[contributes.commands]]
+id = "draft.seed"
+title = "Review draft with Brief"
+
+[[contributes.commands]]
+id = "conversation.start"
+title = "Draft a ticket with Brief"
+[[contributes.commands]]
+id = "conversation"
+title = "Continue a Brief conversation"
+
+[[contributes.commands]]
+id = "connect"
+title = "Check Brief Connection"

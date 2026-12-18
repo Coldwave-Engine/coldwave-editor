@@ -1,0 +1,240 @@
+/*
+ * Settings › Connections: a section a sort, each a quiet list; a row a connection, its mark on a
+ * tile, its name and what it makes, and one line under them of how it reaches the editor, when it
+ * asks and what it costs. No columns to read across, no red.
+ */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  max-width: 760px;
+}
+
+.intro {
+  margin: 0;
+  color: var(--ink2);
+  line-height: 18px;
+}
+
+.problem {
+  margin: 0;
+  color: var(--amb);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.group {
+  margin: 0;
+  color: var(--ink3);
+  font: 500 11.5px/16px var(--ui);
+}
+
+/* Its rows on the list's own ground, a hairline of the line's colour between each two. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--ln2);
+  border-radius: 8px;
+  background: var(--ln2);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  column-gap: var(--space-3);
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 12px;
+  background: var(--s1);
+  color: var(--ink2);
+}
+
+/* The mark: the service's or tool's own in ink, the editor's own for the stub, else a letter. */
+.tile {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 1px solid var(--ln2);
+  border-radius: 7px;
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.letter {
+  font: 600 12px/1 var(--ui);
+}
+
+.row[data-off] .tile {
+  color: var(--ink3);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.title > b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.row[data-off] .title > b {
+  color: var(--ink2);
+}
+
+.makes {
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details {
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.off {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  color: var(--ink3);
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+.offWhy,
+.tried {
+  margin: 4px 0 0;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.tried {
+  color: var(--ink2);
+  font-family: var(--mn);
+  font-size: 11px;
+}
+
+.tried[data-ok="false"] {
+  color: var(--amb);
+}
+
+.act {
+  justify-self: end;
+}
+
+/* The real-service switch, over the services it holds back. */
+.real {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--ln2);
+  border-radius: 8px;
+}
+
+.state {
+  color: var(--ink3);
+  font-size: 12px;
+}
+
+.real[data-on] .state {
+  color: var(--ink);
+}
+
+.words {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ink2);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.words[data-quiet] {
+  color: var(--ink3);
+}
+
+/* Why the services are off, said once under them. */
+.note {
+  margin: 0;
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+
+.none,
+.where {
+  margin: 0;
+  color: var(--ink3);
+  font-size: 12px;
+}
+
+.list > .none {
+  padding: 10px 12px;
+  background: var(--s1);
+}
+
+.where {
+  font-family: var(--mn);
+  font-size: 11px;
+}
+
+/* Add an MCP server: the last row of its list, and the form it opens into. */
+.add {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  background: var(--s1);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: var(--space-1-5) var(--space-2);
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--s1);
+}
+
+.formActs,
+.offers,
+.form > .problem {
+  grid-column: 1 / -1;
+}
+
+.formActs {
+  display: flex;
+  gap: var(--space-1-5);
+}
+
+.offers {
+  margin: 0;
+  color: var(--ink2);
+}

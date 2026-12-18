@@ -1,0 +1,90 @@
+[eye]
+Transform = { x = 4.5, y = 2.6, z = 6, turn = { x = -18, y = 38, z = 0 } }
+Camera = { fov = 60 }
+
+[sun]
+Transform = { x = 0, y = 10, z = 0, turn = { x = -60, y = 30, z = 0 } }
+Light = { kind = "sun", energy = 2 }
+
+[sky]
+Light = { kind = "ambient", energy = 0.4 }
+
+# A collider is as large as its thing's scale makes it (r191 on): a box scaled to its size is
+# one long each way.
+[ground]
+Transform = { x = 0, y = -0.5, z = 0, sx = 60, sy = 1, sz = 60 }
+Mesh = { file = "box.glb", tint = 0x3a3f4b }
+Collider = { shape = "box", w = 1, h = 1, d = 1 }
+Body = { kind = "static" }
+
+[car]
+Transform = { x = 0, y = 1.2, z = 0, turn = { x = 0, y = 20, z = 12 }, sx = 1.8, sy = 0.6, sz = 4 }
+Mesh = { file = "box.glb", tint = 0xd9b98a }
+Collider = { shape = "box", w = 1, h = 1, d = 1, density = 280 }
+Body = { kind = "dynamic" }
+Vehicle = { drive = "front" }
+
+[post]
+Transform = { x = 3, y = 2, z = -2, sx = 0.2, sy = 0.2, sz = 0.2 }
+Mesh = { file = "box.glb", tint = 0x8f939d }
+Collider = { shape = "box", w = 1, h = 1, d = 1 }
+Body = { kind = "static" }
+
+[door]
+Transform = { x = 3.6, y = 2, z = -2, sx = 1, sy = 1.6, sz = 0.1 }
+Mesh = { file = "box.glb", tint = 0x7fd6a4 }
+Collider = { shape = "box", w = 1, h = 1, d = 1 }
+Body = { kind = "dynamic" }
+Joint = { kind = "revolute", to = "post", x = -0.6, axis_y = 1 }
+
+[weight]
+Transform = { x = -3, y = 2, z = -1 }
+Collider = { shape = "sphere", w = 0.4 }
+Body = { kind = "dynamic" }
+Joint = { kind = "distance", to = "post", to_y = 0.5 }
+
+[bob]
+Transform = { x = -3, y = 3, z = 1 }
+Collider = { shape = "sphere", w = 0.4 }
+Body = { kind = "dynamic" }
+Joint = { kind = "ball", y = 1 }
+
+[slide]
+Transform = { x = -4, y = 0.3, z = 3, sx = 0.5, sy = 0.5, sz = 0.5 }
+Mesh = { file = "box.glb", tint = 0x8fb7ff }
+Collider = { shape = "box", w = 1, h = 1, d = 1 }
+Body = { kind = "dynamic" }
+Joint = { kind = "prismatic", axis_x = 1 }
+
+[stuck]
+Transform = { x = 3, y = 3, z = -2, sx = 0.3, sy = 0.3, sz = 0.3 }
+Mesh = { file = "box.glb", tint = 0xc9a6d6 }
+Collider = { shape = "box", w = 1, h = 1, d = 1 }
+Body = { kind = "dynamic" }
+Joint = { kind = "weld", to = "post" }
+
+# One collider of each shape a 3D game has beside the boxes, a zone the engine watches and a
+# body a script moves: what Bodies and zones outlines. They stand clear of the car's way.
+[xball]
+Transform = { x = 2.5, y = 1, z = -1 }
+Collider = { shape = "sphere", w = 0.6 }
+Body = { kind = "dynamic" }
+
+[xcap]
+Transform = { x = -2.5, y = 1.2, z = 1.5 }
+Collider = { shape = "capsule", w = 0.5, h = 1.4 }
+Body = { kind = "dynamic" }
+
+[xcyl]
+Transform = { x = 1.5, y = 1, z = -3 }
+Collider = { shape = "cylinder", w = 0.8, h = 0.6 }
+Body = { kind = "dynamic" }
+
+[xgate]
+Transform = { x = 0, y = 1, z = -4, turn = { x = 0, y = 30, z = 0 } }
+Collider = { shape = "box", w = 3, h = 2, d = 0.5, sensor = true }
+
+[xlift]
+Transform = { x = -2, y = 0.25, z = -3 }
+Collider = { shape = "box", w = 1, h = 0.5, d = 1 }
+Body = { kind = "kinematic" }

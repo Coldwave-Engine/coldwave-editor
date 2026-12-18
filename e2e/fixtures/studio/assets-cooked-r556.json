@@ -1,0 +1,681 @@
+{
+  "engine": "frost 0.5.0 r556 (commit 72e3d52d8764, source c6147a1ccfceb6c5) +csharp +dotnet",
+  "made": "scripts/record_assets.py repeats real_assets.rs's cooked recipe: car-3d models, ballast with hero.atlas.toml added to images, its atlas, tiles and jump sound. Unmodified assets.sources/assets.cooked answers over stdio; FROST_CACHE=off; no socket.",
+  "car": {
+    "sources": {
+      "files": [
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "game.toml",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "road.toml",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "drive.luau",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "wheel.glb",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "box.glb",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        }
+      ],
+      "unlicensed": []
+    },
+    "cooked": {
+      "box.glb": {
+        "bones": [],
+        "clips": [],
+        "frames": null,
+        "importer": "model",
+        "key": null,
+        "pages": null,
+        "parts": [
+          {
+            "left_out": 0,
+            "material": "material 0",
+            "mesh": "mesh 0",
+            "paint": {
+              "alpha_cutoff": 0.5,
+              "alpha_mode": "opaque",
+              "base_color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "base_color_texture": null,
+              "double_sided": false,
+              "emissive": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "emissive_texture": null,
+              "metallic": 0.0,
+              "metallic_roughness_texture": null,
+              "normal_scale": 1.0,
+              "normal_texture": null,
+              "occlusion_strength": 1.0,
+              "occlusion_texture": null,
+              "roughness": 0.800000011920929,
+              "uv": {
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              }
+            },
+            "part": 0,
+            "triangles": 12,
+            "vertices": 24
+          }
+        ],
+        "path": "box.glb",
+        "picture": null,
+        "problem": null
+      },
+      "wheel.glb": {
+        "bones": [],
+        "clips": [],
+        "frames": null,
+        "importer": "model",
+        "key": null,
+        "pages": null,
+        "parts": [
+          {
+            "left_out": 0,
+            "material": "material 0",
+            "mesh": "mesh 0",
+            "paint": {
+              "alpha_cutoff": 0.5,
+              "alpha_mode": "opaque",
+              "base_color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "base_color_texture": null,
+              "double_sided": false,
+              "emissive": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "emissive_texture": null,
+              "metallic": 0.0,
+              "metallic_roughness_texture": null,
+              "normal_scale": 1.0,
+              "normal_texture": null,
+              "occlusion_strength": 1.0,
+              "occlusion_texture": null,
+              "roughness": 0.800000011920929,
+              "uv": {
+                "offset": [
+                  0.0,
+                  0.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                  1.0,
+                  1.0
+                ]
+              }
+            },
+            "part": 0,
+            "triangles": 96,
+            "vertices": 98
+          }
+        ],
+        "path": "wheel.glb",
+        "picture": null,
+        "problem": null
+      }
+    }
+  },
+  "ballast": {
+    "sources": {
+      "files": [
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "game.toml",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "room1.toml",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "common.toml",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "room2.toml",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "room3.toml",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "main.luau",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "kit.luau",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/jump.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/land.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/switch.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/motor.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/thud.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/snap.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/dart.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/clang.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/hurt.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/door.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/win.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "sounds/theme.wav",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "art/things.png",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "art/hero.atlas.toml",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "art/glow.png",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "art/hold.png",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "art/logo.png",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "art/shade.png",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "art/hero.png",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "art/tiles.png",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        },
+        {
+          "by": "hand",
+          "changed": false,
+          "licence": "",
+          "model": "",
+          "noted": false,
+          "path": "bloom.wgsl",
+          "problem": null,
+          "service": "",
+          "terms": ""
+        }
+      ],
+      "unlicensed": []
+    },
+    "cooked": {
+      "art/hero.atlas.toml": {
+        "bones": null,
+        "clips": null,
+        "frames": [
+          {
+            "h": 24,
+            "name": "idle",
+            "page": 0,
+            "pivot": null,
+            "rotated": false,
+            "trim": {
+              "h": 24,
+              "w": 16,
+              "x": 0,
+              "y": 0
+            },
+            "w": 16,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 24,
+            "name": "run_0",
+            "page": 0,
+            "pivot": null,
+            "rotated": false,
+            "trim": {
+              "h": 24,
+              "w": 16,
+              "x": 0,
+              "y": 0
+            },
+            "w": 16,
+            "x": 16,
+            "y": 0
+          },
+          {
+            "h": 24,
+            "name": "run_1",
+            "page": 0,
+            "pivot": null,
+            "rotated": false,
+            "trim": {
+              "h": 24,
+              "w": 16,
+              "x": 0,
+              "y": 0
+            },
+            "w": 16,
+            "x": 32,
+            "y": 0
+          },
+          {
+            "h": 24,
+            "name": "run_2",
+            "page": 0,
+            "pivot": null,
+            "rotated": false,
+            "trim": {
+              "h": 24,
+              "w": 16,
+              "x": 0,
+              "y": 0
+            },
+            "w": 16,
+            "x": 48,
+            "y": 0
+          },
+          {
+            "h": 24,
+            "name": "run_3",
+            "page": 0,
+            "pivot": null,
+            "rotated": false,
+            "trim": {
+              "h": 24,
+              "w": 16,
+              "x": 0,
+              "y": 0
+            },
+            "w": 16,
+            "x": 64,
+            "y": 0
+          },
+          {
+            "h": 24,
+            "name": "jump",
+            "page": 0,
+            "pivot": null,
+            "rotated": false,
+            "trim": {
+              "h": 24,
+              "w": 16,
+              "x": 0,
+              "y": 0
+            },
+            "w": 16,
+            "x": 80,
+            "y": 0
+          },
+          {
+            "h": 24,
+            "name": "fall",
+            "page": 0,
+            "pivot": null,
+            "rotated": false,
+            "trim": {
+              "h": 24,
+              "w": 16,
+              "x": 0,
+              "y": 0
+            },
+            "w": 16,
+            "x": 96,
+            "y": 0
+          },
+          {
+            "h": 24,
+            "name": "hurt",
+            "page": 0,
+            "pivot": null,
+            "rotated": false,
+            "trim": {
+              "h": 24,
+              "w": 16,
+              "x": 0,
+              "y": 0
+            },
+            "w": 16,
+            "x": 112,
+            "y": 0
+          }
+        ],
+        "importer": "atlas",
+        "key": null,
+        "pages": [
+          {
+            "height": 24,
+            "levels": 1,
+            "srgb": true,
+            "width": 128
+          }
+        ],
+        "parts": null,
+        "path": "art/hero.atlas.toml",
+        "picture": {
+          "height": 24,
+          "levels": 1,
+          "srgb": true,
+          "width": 128
+        },
+        "problem": null
+      },
+      "art/tiles.png": {
+        "bones": null,
+        "clips": null,
+        "frames": null,
+        "importer": "image",
+        "key": null,
+        "pages": null,
+        "parts": null,
+        "path": "art/tiles.png",
+        "picture": {
+          "height": 16,
+          "levels": 1,
+          "srgb": true,
+          "width": 80
+        },
+        "problem": null
+      },
+      "sounds/jump.wav": {
+        "bones": null,
+        "clips": null,
+        "frames": null,
+        "importer": null,
+        "key": null,
+        "pages": null,
+        "parts": null,
+        "path": "sounds/jump.wav",
+        "picture": null,
+        "problem": null
+      }
+    }
+  }
+}

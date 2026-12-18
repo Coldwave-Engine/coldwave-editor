@@ -1,0 +1,288 @@
+{
+  "about": "What frost 0.0.1 r358 (commit 1ddd6724b8f3) answered over `frost mcp game.toml --tools all` on new games of the pong template, headless, 2 Dec 2026. proveFails: change_prove {says: [], edits: paddle_speed 330 to 300}. proveHoldsInCopy: change_prove {says: [], copy: slower}, a comment changed. summary: profile_summary after game_step 300. optimizeRejected: optimize_try {copy: slower, steps: 600}. optimizeAccepted: optimize_try {copy: thrift, steps: 600}, where the game was first given a loop of 4000 sines nothing reads and the copy has it taken out.",
+  "proveFails": {
+    "differs_all": [
+      {
+        "first": 61,
+        "part": "glow_0.Transform"
+      },
+      {
+        "first": 61,
+        "part": "paddle_0.Transform"
+      },
+      {
+        "first": 112,
+        "part": "ball.Ball"
+      },
+      {
+        "first": 113,
+        "part": "state:pong.luau"
+      }
+    ],
+    "expect": [],
+    "line": "The recorded run ends otherwise at step 2124: Match.score0 1 (was 5), Match.score1 5 (was 1), Match.serve_to 0 (was 1), Match.winner 1 (was 0). The test: at step 61 glow_0.Transform.y is 265.0 and was 264.5 (1 more value differs there); last written by script pong.luau:209 in look, called from pong.luau:263 in step. It differs where the change did not say (it said: ).",
+    "ms": 106.0,
+    "next": [
+      {
+        "args": {
+          "expect": [
+            {
+              "field": "Match.score0",
+              "value": 5
+            },
+            {
+              "field": "Match.score1",
+              "value": 1
+            },
+            {
+              "field": "Match.serve_to",
+              "value": 1
+            }
+          ],
+          "says": [
+            "glow_0.Transform",
+            "paddle_0.Transform",
+            "ball.Ball",
+            "state:pong.luau"
+          ]
+        },
+        "tool": "change_prove",
+        "why": "say what the change moves, and hold the run to the ending it had: it fails until the change keeps that ending (or its recording is played again for the new one)"
+      },
+      {
+        "args": {
+          "component": "Transform",
+          "entity": "glow_0",
+          "field": "y",
+          "step": 61
+        },
+        "tool": "blame_value",
+        "why": "who wrote the first value that differs"
+      }
+    ],
+    "outcome": [
+      {
+        "now": 1,
+        "thing": "match",
+        "was": 5,
+        "what": "Match.score0"
+      },
+      {
+        "now": 5,
+        "thing": "match",
+        "was": 1,
+        "what": "Match.score1"
+      },
+      {
+        "now": 0,
+        "thing": "match",
+        "was": 1,
+        "what": "Match.serve_to"
+      },
+      {
+        "now": 1,
+        "thing": "match",
+        "was": 0,
+        "what": "Match.winner"
+      }
+    ],
+    "passes": false,
+    "steps": 2124,
+    "test": {
+      "behind": null,
+      "differs": {
+        "component": "Transform",
+        "entity": "glow_0",
+        "field": "y",
+        "step": 61,
+        "value": 265.0,
+        "was": 264.5,
+        "writer": "script pong.luau:209 in look, called from pong.luau:263 in step"
+      },
+      "failed": "said",
+      "line": "at step 61 glow_0.Transform.y is 265.0 and was 264.5 (1 more value differs there); last written by script pong.luau:209 in look, called from pong.luau:263 in step. It differs where the change did not say (it said: ).",
+      "passes": false,
+      "said": [],
+      "shots": []
+    },
+    "why_no_outcome": null
+  },
+  "proveHoldsInCopy": {
+    "differs_all": null,
+    "expect": null,
+    "line": "The test: differs from the game as served nowhere; 2124 steps, 2 shots",
+    "ms": 230.0,
+    "next": [
+      {
+        "args": {
+          "copy": "slower",
+          "says": []
+        },
+        "tool": "copy_land",
+        "why": "it holds: land it (it reuses this test)"
+      }
+    ],
+    "outcome": null,
+    "passes": true,
+    "steps": null,
+    "test": {
+      "behind": null,
+      "differs": null,
+      "failed": null,
+      "line": "differs from the game as served nowhere; 2124 steps, 2 shots",
+      "passes": true,
+      "said": [],
+      "shots": []
+    },
+    "why_no_outcome": null
+  },
+  "summary": {
+    "bound": "cpu",
+    "counters": {
+      "draw_calls": 42,
+      "levels": {
+        "gpu.buffer_bytes": 32992,
+        "gpu.target_bytes": 8812800,
+        "gpu.texture_bytes": 41480
+      },
+      "script_work": 615856,
+      "triangles": 0
+    },
+    "frame": {
+      "cpu_ms": 7.149,
+      "gpu_ms": null,
+      "max_ms": 229.906,
+      "median_ms": 7.149,
+      "missed": 0,
+      "p99_ms": 229.906,
+      "period_ms": 16.666,
+      "present_ms": null
+    },
+    "frames": 5,
+    "from": 1,
+    "gpu_unavailable": "nothing is drawn in this session, so the graphics card does no work for it",
+    "load": {
+      "average": 23.05,
+      "cores": 14
+    },
+    "spikes": 0,
+    "text": "Frames 1–5 (5): median 7.15 ms, p99 229.9 ms, worst 229.9 ms. The processor takes 7.15 ms of the median frame; the graphics card's time is not known: nothing is drawn in this session, so the graphics card does no work for it. The largest costs a frame: step() 6.89 ms at pong.luau:260 (96%, cpu), scripts 1.56 ms (22%, cpu), each 0.20 ms at pong.luau:23 (3%, cpu), each 0.15 ms at pong.luau:94 (2%, cpu). A median frame drawn: 42 draw calls, 0 triangles; a median step: 615856 script work. The machine is busy (load 23.1 on 14 processors): a slow step may be the machine's, not the game's. Its work is the same in every run: game.seek to the step before and profile.frame {step} times it again, or profile.ab compares on the same steps.",
+    "to": 5,
+    "top": [
+      {
+        "at": "pong.luau:260",
+        "kind": "cpu",
+        "ms": 6.888,
+        "name": "step()",
+        "share": 0.964
+      },
+      {
+        "at": null,
+        "kind": "cpu",
+        "ms": 1.559,
+        "name": "scripts",
+        "share": 0.218
+      },
+      {
+        "at": "pong.luau:23",
+        "kind": "cpu",
+        "ms": 0.204,
+        "name": "each",
+        "share": 0.029
+      },
+      {
+        "at": "pong.luau:94",
+        "kind": "cpu",
+        "ms": 0.153,
+        "name": "each",
+        "share": 0.021
+      },
+      {
+        "at": "pong.luau:227",
+        "kind": "cpu",
+        "ms": 0.144,
+        "name": "find",
+        "share": 0.02
+      },
+      {
+        "at": null,
+        "kind": "cpu",
+        "ms": 0.124,
+        "name": "step",
+        "share": 0.017
+      },
+      {
+        "at": null,
+        "kind": "cpu",
+        "ms": 0.105,
+        "name": "animation",
+        "share": 0.015
+      },
+      {
+        "at": "pong.luau:207",
+        "kind": "cpu",
+        "ms": 0.083,
+        "name": "find",
+        "share": 0.012
+      }
+    ]
+  },
+  "optimizeRejected": {
+    "ab": {
+      "identical": true,
+      "timed": {
+        "ms": [
+          13.933,
+          13.819
+        ],
+        "quartiles": [
+          0.98,
+          1.006
+        ],
+        "ratio": 0.995,
+        "verdict": "within_noise"
+      },
+      "work": [
+        101251,
+        101251
+      ]
+    },
+    "says": [],
+    "test": {
+      "line": "differs from the game as served nowhere; 2124 steps, 2 shots",
+      "passes": true
+    },
+    "text": "REJECTED: the same game, but not faster beyond the noise by time. The game and copy slower play the same world at every one of 600 steps. The scripts' work is the same, step for step (101251 loop turns and calls). Time, each step against the same step, the fastest of 3 rounds each: copy slower is within noise (-0.5 % at the median, -2.0 % to +0.6 % between the quartiles; 13.8 ms against 13.9 ms in all).",
+    "verdict": "rejected",
+    "why": "the same game, but not faster beyond the noise by time."
+  },
+  "optimizeAccepted": {
+    "ab": {
+      "identical": true,
+      "timed": {
+        "ms": [
+          145.02,
+          14.205
+        ],
+        "quartiles": [
+          0.094,
+          0.1
+        ],
+        "ratio": 0.096,
+        "verdict": "faster"
+      },
+      "work": [
+        4901251,
+        101251
+      ]
+    },
+    "says": [],
+    "test": {
+      "line": "differs from the game as served nowhere; 2124 steps, 2 shots",
+      "passes": true
+    },
+    "text": "ACCEPTED: the same game, every shot as it was, and faster beyond the noise. The game and copy thrift play the same world at every one of 600 steps. The scripts' work is 4901251 against 101251 (-97.93 %), first different at step 1; by line (sampled): pong.luau:262 2407424 → 0, pong.luau:263 2393088 → 1024, pong.luau:213 6144 → 1024. Time, each step against the same step, the fastest of 3 rounds each: copy thrift is faster (-90.4 % at the median, -90.6 % to -90.0 % between the quartiles; 14.2 ms against 145.0 ms in all).",
+    "verdict": "accepted",
+    "why": "the same game, every shot as it was, and faster beyond the noise."
+  }
+}

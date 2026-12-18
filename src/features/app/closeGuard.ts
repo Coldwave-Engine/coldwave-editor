@@ -1,0 +1,495 @@
+/**
+ * Window close / quit flow.
+ *
+ * Closing a window (traffic light, Quit closing every window) runs
+ * the remote backend choice, if connected, then `decideClose`: confirm exit when this is the last window and
+ * `general.confirmExit` is on, then Terminate / Cancel when Run/Debug processes
+ * still run and `run.confirmTerminate` is on, then Save All / Don't Save / Cancel
+ * when documents have unsaved changes. Quit confirms once, then the backend
+ * closes every window, each of which runs its own checks.
+ *
+ * The last project or LightEdit window returns to the Welcome screen unless
+ * `general.closeWithoutWelcome` is on, in which case it closes. When
+ * `general.closeTabsWithWindow` is on, that close drops the saved editor tabs.
+ */
+import { onEditorEvent } from "@/editor/api";
+import { createElement } from "react";
+import { call, IpcError, commands, isCancelled, isTauri, onIdeEvent, type Settings } from "@/platform/ipc";
+import { t, tx } from "@/platform/i18n";
+import { closeProject, provideLeaveProjectGuard, useProject } from "@/platform/project";
+import { isRemoteWindow, shutdownRemoteBackend, useRemote } from "@/platform/remote";
+import { workflowSettings } from "@/platform/workflowSettings";
+import {
+  maybeEditorService,
+  notifications,
+  runningProcesses as liveProcesses,
+  stopRunningProcesses,
+  type EditorCloseSession,
+} from "@/workbench/contributions";
+import { beginTermination, endTermination } from "./termination";
+import { RemoteCloseMessage } from "./RemoteCloseMessage";
+import { ask, type Ask } from "@/workbench/messages";
+import { AUX_CLOSED, auxiliaryWindow, closeDocumentWindows, type AuxCloseResult } from "@/platform/auxWindow";
+
+/** Document ids the backend reports dirty in this window. */
+const dirtyDocs = new Set<number>();
+
+function dirtyDocumentIds(): number[] {
+  return [...new Set([...dirtyDocs, ...(maybeEditorService()?.dirtyDocumentIds?.() ?? [])])];
+}
+
+export function dirtyCount(): number {
+  return dirtyDocumentIds().length;
+}
+
+export function confirmExitEnabled(settings: Settings | null | undefined): boolean {
+  return settings?.general?.confirmExit === true;
+}
+
+/** Last window closes instead of showing Welcome. Only an explicit choice does. */
+export function closeWithoutWelcomeEnabled(settings: Settings | null | undefined): boolean {
+  return settings?.general?.closeWithoutWelcome === true;
+}
+
+/** A closed window does not restore its editor tabs next time. Only an explicit choice does. */
+export function closeTabsWithWindowEnabled(settings: Settings | null | undefined): boolean {
+  return settings?.general?.closeTabsWithWindow === true;
+}
+
+/** The last project or LightEdit window shows Welcome instead of closing. */
+export function returnsToWelcome(
+  quitting: boolean,
+  windows: number,
+  hasSession: boolean,
+  settings: Settings | null | undefined,
+): boolean {
+  return !quitting && windows <= 1 && hasSession && !closeWithoutWelcomeEnabled(settings);
+}
+
+export interface CloseInput {
+  quitting: boolean;
+  windows: number;
+  confirmExit: boolean;
+  confirmTerminate: boolean;
+  /** Running Run/Debug process names this close would terminate. */
+  processes: readonly string[];
+  dirty: number;
+  /** Shared document ids represented by dirty, when available. */
+  dirtyDocumentIds?: readonly number[];
+  project: string | null;
+}
+
+export interface CloseDeps {
+  ask: Ask;
+  saveAll: () => Promise<void>;
+  disableConfirmExit: () => Promise<void>;
+  disableConfirmTerminate: () => Promise<void>;
+  /** Running Run/Debug process names in this window. */
+  runningProcesses: () => Promise<readonly string[]>;
+  /** Stops them, gracefully first and SIGKILL when asked, as IDEA's close does. */
+  terminate?: (kill: boolean) => Promise<void>;
+  /** Resolves once no process of this window is left. */
+  waitForProcesses?: () => Promise<void>;
+  onSaveFailed: (e: unknown) => void;
+  /** Stops custom document edits/execution before reading their final dirty state. */
+  prepareClose?: () => Promise<EditorCloseSession | undefined>;
+  /** Applies a Don't Save decision when the document host outlives the window. */
+  discardChanges?: () => Promise<void>;
+}
+
+/** Asks whatever must be asked; resolves true when the window may close. */
+export async function decideClose(input: CloseInput, deps: CloseDeps): Promise<boolean> {
+  if (!input.quitting && input.windows <= 1 && input.confirmExit) {
+    const r = await deps.ask({
+      title: t("app.exit.title"),
+      body: t("app.exit.body"),
+      buttons: [{ id: "exit", label: t("app.exit.confirm"), primary: true }],
+      checkbox: t("app.exit.dontAsk"),
+    });
+    if (r.button !== "exit") return false;
+    if (r.checked) await deps.disableConfirmExit().catch(() => {});
+  }
+  let terminateNames: readonly string[] = [];
+  if (input.confirmTerminate && input.processes.length > 0) {
+    const names = input.processes;
+    const r = await deps.ask({
+      title:
+        names.length === 1
+          ? t("app.terminateProcesses.titleOne", { name: names[0]! })
+          : t("app.terminateProcesses.titleMany", { count: names.length }),
+      body:
+        names.length === 1
+          ? t("app.terminateProcesses.bodyOne", { name: names[0]! })
+          : t("app.terminateProcesses.bodyMany", { count: names.length, names: names.join(", ") }),
+      buttons: [{ id: "terminate", label: t("app.terminateProcesses.terminate"), primary: true }],
+      checkbox: t("app.terminateProcesses.dontAsk"),
+      icon: "warning",
+    });
+    if (r.button !== "terminate") return false;
+    if (r.checked) await deps.disableConfirmTerminate().catch(() => {});
+    // Terminated after the save question below, so cancelling that keeps the processes alive.
+    terminateNames = names;
+  }
+  let session: EditorCloseSession | undefined;
+  let authorized = false;
+  try {
+    session = await deps.prepareClose?.();
+    const dirtyIds = new Set(input.dirtyDocumentIds ?? []);
+    const overlap = [...new Set(session?.dirtyDocumentIds ?? [])].filter((id) => dirtyIds.has(id)).length;
+    const dirty = input.dirty + (session?.dirty ?? 0) - overlap;
+    if (dirty > 0) {
+      const r = await deps.ask({
+        title: t("app.unsaved.title"),
+        body: t("app.unsaved.body", { count: dirty, project: input.project ?? t("app.title.default") }),
+        buttons: [
+          { id: "discard", label: t("app.unsaved.discard") },
+          { id: "save", label: t("app.unsaved.save"), primary: true },
+        ],
+        icon: "warning",
+      });
+      if (r.button === "save") await deps.saveAll();
+      else if (r.button === "discard") {
+        await session?.discard();
+        await deps.discardChanges?.();
+      } else return false;
+    }
+    // IDEA asks, then shows "Terminating 'X'" while the graceful shutdown runs; a Kill button
+    // there kills the processes and the close finishes once none is left.
+    if (terminateNames.length > 0) await terminateForClose(terminateNames, deps);
+    session?.commit();
+    authorized = true;
+    return true;
+  } catch (e) {
+    deps.onSaveFailed(e);
+    return false;
+  } finally {
+    if (!authorized) session?.cancel();
+  }
+}
+
+const defaultDeps: CloseDeps = {
+  ask,
+  saveAll: async () => {
+    await maybeEditorService()?.saveAll();
+  },
+  prepareClose: async () => maybeEditorService()?.prepareClose?.(),
+  disableConfirmExit: async () => {
+    const r = await commands.settingsSet("global", "general.confirmExit", "false");
+    if (r.status === "ok") useProject.setState({ settings: r.data });
+  },
+  disableConfirmTerminate: async () => {
+    const r = await commands.settingsSet("global", "run.confirmTerminate", "false");
+    if (r.status === "ok") useProject.setState({ settings: r.data });
+  },
+  runningProcesses: async () => (await liveProcesses()).map((p) => p.name),
+  terminate: (kill) => stopRunningProcesses(kill),
+  waitForProcesses: async () => {
+    // oxlint-disable-next-line no-await-in-loop -- polling must finish one interval before checking processes again
+    while ((await liveProcesses()).length > 0) await new Promise((r) => setTimeout(r, 100));
+  },
+  onSaveFailed: (e) =>
+    !isCancelled(e) &&
+    notifications().notify({
+      level: "error",
+      title: t("app.unsaved.saveFailed"),
+      body: e instanceof Error ? e.message : String(e),
+    }),
+};
+
+/** The close waits for the processes, with the progress panel and a Kill escape hatch. */
+async function terminateForClose(names: readonly string[], deps: CloseDeps): Promise<void> {
+  if (!deps.terminate) return;
+  beginTermination(names, () => {
+    void deps.terminate?.(true).catch(() => undefined);
+  });
+  try {
+    await deps.terminate(false);
+    await deps.waitForProcesses?.();
+  } finally {
+    endTermination();
+  }
+}
+
+/** Process names this close would terminate; an unavailable feature list never blocks closing. */
+async function processNames(deps: CloseDeps): Promise<string[]> {
+  return [...new Set(await deps.runningProcesses().catch(() => []))].filter(Boolean);
+}
+
+let closing = false;
+
+/**
+ * A quit can start outside this window: the Dock or a logout on macOS, another window's action, a
+ * remote client. Every prompt of that flow is drawn inside the window, so a minimized or covered
+ * one asks without showing anything and the app looks stuck. Bring the window up before asking.
+ */
+async function raiseWindowForPrompts(): Promise<void> {
+  if (!isTauri()) return;
+  try {
+    const { getCurrentWindow } = await import("@tauri-apps/api/window");
+    const window = getCurrentWindow();
+    await Promise.allSettled([window.unminimize(), window.show(), window.setFocus()]);
+  } catch {
+    // A window that cannot be raised still asks; the prompts must not be lost to this.
+  }
+}
+
+/** `deps` whose prompts bring the window up first; a window with nothing to ask stays where it is. */
+function raisingBeforeAsk(deps: CloseDeps): CloseDeps {
+  return {
+    ...deps,
+    ask: async (request) => {
+      await raiseWindowForPrompts();
+      return deps.ask(request);
+    },
+  };
+}
+
+/** Drops saved tabs when that setting is on. The result says whether a cancelled close should put them back. */
+function forgetTabs(): boolean {
+  if (!closeTabsWithWindowEnabled(useProject.getState().settings)) return false;
+  maybeEditorService()?.forgetSavedTabs?.();
+  return true;
+}
+
+async function onCloseRequested(deps: CloseDeps): Promise<boolean> {
+  if (closing) return false;
+  closing = true;
+  let forgot = false;
+  let quitting = false;
+  let promptHeld = false;
+  let batchAborted = false;
+  const cancel = async () => {
+    if (!batchAborted) {
+      await (quitting ? commands.appCancelQuit() : commands.windowGroupCancelClose());
+    }
+    return false;
+  };
+  const undoForget = () => {
+    if (!forgot) return;
+    forgot = false;
+    maybeEditorService()?.keepSavedTabs?.();
+  };
+  try {
+    const ctx = await commands.windowCloseContext();
+    quitting = ctx.quitting;
+    // In a quit or multi-tab close, windows check in parallel; only a window that needs to ask
+    // acquires the prompt turn and comes forward so prompts still run one at a time.
+    if (quitting || ctx.batch) {
+      const baseAsk = deps.ask;
+      deps = {
+        ...deps,
+        ask: async (request) => {
+          if (!promptHeld) {
+            const proceed = await commands.windowBeginPrompt();
+            if (!proceed) {
+              batchAborted = true;
+              return { button: "cancel", checked: false };
+            }
+            promptHeld = true;
+          }
+          await raiseWindowForPrompts();
+          return baseAsk(request);
+        },
+      };
+    }
+    if (ctx.hasDocumentWindows !== false && !(await closeDocumentWindows())) return await cancel();
+    const s = useProject.getState();
+    const welcome = returnsToWelcome(quitting, ctx.windows, !!(s.project || s.lightEdit), s.settings);
+    const remote = useRemote.getState();
+    let stop = false;
+    if (remote.session && !remote.lost) {
+      const r = await deps.ask({
+        title: tx("Close Remote Development Window"),
+        body: createElement(RemoteCloseMessage, { session: remote.session }),
+        buttons: [
+          { id: "stop", label: tx("Stop Backend") },
+          { id: "keep", label: tx("Keep Backend Running"), primary: true },
+        ],
+      });
+      if (r.button !== "keep" && r.button !== "stop") return await cancel();
+      stop = r.button === "stop";
+    }
+    const confirmTerminate = !remote.session && workflowSettings().run.confirmTerminate;
+    const processes = confirmTerminate ? await processNames(deps) : [];
+    const dirtyIds = dirtyDocumentIds();
+    const ok = await decideClose(
+      {
+        quitting,
+        windows: ctx.windows,
+        confirmExit: !welcome && confirmExitEnabled(s.settings),
+        confirmTerminate,
+        processes,
+        dirty: dirtyIds.length,
+        dirtyDocumentIds: dirtyIds,
+        project: s.project?.displayName || s.project?.name || null,
+      },
+      savingUntitled({
+        ...deps,
+        discardChanges: remote.session && !remote.lost && !stop ? discardRemoteChanges : undefined,
+      }),
+    );
+    if (!ok) return await cancel();
+    if (stop) {
+      try {
+        await shutdownRemoteBackend();
+      } catch (e) {
+        maybeEditorService()?.cancelClose?.();
+        notifications().notify({
+          level: "error",
+          title: tx("Could not stop the remote backend"),
+          body: e instanceof Error ? e.message : String(e),
+        });
+        return await cancel();
+      }
+    }
+    forgot = forgetTabs();
+    if (!forgot && (!welcome || remote.session)) maybeEditorService()?.flushSession?.();
+    if (welcome) {
+      await closeProject();
+      forgot = false;
+      return await cancel();
+    }
+    if (!(await commands.windowReadyToClose())) {
+      batchAborted = true;
+      undoForget();
+      maybeEditorService()?.cancelClose?.();
+      return false;
+    }
+    return true;
+  } catch (e) {
+    undoForget();
+    maybeEditorService()?.cancelClose?.();
+    void cancel().catch(() => {});
+    deps.onSaveFailed(e);
+    return false;
+  } finally {
+    if (promptHeld) {
+      promptHeld = false;
+      void commands.windowEndPrompt().catch(() => {});
+    }
+    closing = false;
+  }
+}
+
+async function discardRemoteChanges() {
+  // Unlike an unexpected transport loss, Don't Save must not keep these buffers for reattachment.
+  await Promise.all([...dirtyDocumentIds()].map((doc) => call(commands.docClose(doc))));
+}
+
+/** Save asks for each untitled buffer's path; one left unsaved (Save As cancelled) keeps the window open. */
+function savingUntitled(deps: CloseDeps): CloseDeps {
+  return {
+    ...deps,
+    saveAll: async () => {
+      await deps.saveAll();
+      if (maybeEditorService()?.untitledDirtyDocumentIds?.().length)
+        throw new IpcError({ kind: "cancelled", message: "Untitled files were not saved" });
+    },
+  };
+}
+
+/**
+ * Unsaved changes before this window opens another project in place or closes it. `project` names
+ * the project in the prompt when this window doesn't hold it (a comparison window).
+ */
+export async function confirmLeave(
+  deps: CloseDeps = defaultDeps,
+  project = (useProject.getState().project?.displayName || useProject.getState().project?.name) ?? null,
+  keepUntitled = true,
+): Promise<boolean> {
+  if (!(await closeDocumentWindows())) return false;
+  const confirmTerminate = !isRemoteWindow() && workflowSettings().run.confirmTerminate;
+  // Untitled buffers follow the window into another project: they are neither counted nor
+  // saved then (the window keeps them open). Closing to Welcome drops them, so they count.
+  const untitled = new Set(keepUntitled ? (maybeEditorService()?.untitledDirtyDocumentIds?.() ?? []) : []);
+  const saveDeps: CloseDeps =
+    untitled.size > 0
+      ? { ...deps, saveAll: () => Promise.resolve(maybeEditorService()?.saveAll({ skipUntitled: true })) }
+      : keepUntitled
+        ? deps
+        : savingUntitled(deps);
+  const processes = confirmTerminate ? await processNames(deps) : [];
+  const dirtyIds = dirtyDocumentIds().filter((id) => !untitled.has(id));
+  return decideClose(
+    {
+      quitting: false,
+      windows: 2,
+      confirmExit: false,
+      confirmTerminate,
+      processes,
+      dirty: dirtyIds.length,
+      dirtyDocumentIds: dirtyIds,
+      project,
+    },
+    saveDeps,
+  );
+}
+
+/** Quit: confirm once (if enabled), then let the backend close every window. */
+export async function quitApp(deps: CloseDeps = defaultDeps): Promise<void> {
+  if (!isTauri()) return;
+  if (confirmExitEnabled(useProject.getState().settings)) {
+    // Each window asks about its own processes as the backend closes it.
+    const ok = await decideClose(
+      {
+        quitting: false,
+        windows: 1,
+        confirmExit: true,
+        confirmTerminate: false,
+        processes: [],
+        dirty: 0,
+        project: null,
+      },
+      { ...raisingBeforeAsk(deps), prepareClose: undefined },
+    );
+    if (!ok) return;
+  }
+  await commands.appQuit();
+}
+
+export function installCloseGuard(deps: CloseDeps = defaultDeps): () => void {
+  const unsubs = [
+    onIdeEvent("docDirty", (e) => {
+      if (e.dirty) dirtyDocs.add(e.doc);
+      else dirtyDocs.delete(e.doc);
+    }),
+    onEditorEvent((e) => {
+      if (e.type === "docClosed") dirtyDocs.delete(e.doc);
+    }),
+    useProject.subscribe((s, prev) => {
+      if (s.project?.root !== prev.project?.root || s.lightEdit !== prev.lightEdit) dirtyDocs.clear();
+    }),
+    provideLeaveProjectGuard((keepUntitled) => confirmLeave(deps, undefined, keepUntitled)),
+  ];
+  let unlisten: (() => void) | undefined;
+  let disposed = false;
+  if (isTauri()) {
+    void import("@tauri-apps/api/window").then(async ({ getCurrentWindow }) => {
+      // Documents an auxiliary window released are no longer dirty unless this window edits them too.
+      const offAux = await getCurrentWindow().listen<AuxCloseResult>(AUX_CLOSED, ({ payload }) => {
+        if (
+          !payload.closed ||
+          auxiliaryWindow(payload.label)?.parent !== getCurrentWindow().label ||
+          !Array.isArray(payload.documents)
+        )
+          return;
+        const own = new Set(maybeEditorService()?.dirtyDocumentIds?.() ?? []);
+        for (const doc of payload.documents) if (!own.has(doc)) dirtyDocs.delete(doc);
+      });
+      const off = await getCurrentWindow().onCloseRequested(async (event) => {
+        if (!(await onCloseRequested(deps))) event.preventDefault();
+      });
+      const stop = () => {
+        off();
+        offAux();
+      };
+      if (disposed) stop();
+      else unlisten = stop;
+    });
+  }
+  return () => {
+    disposed = true;
+    unlisten?.();
+    unsubs.forEach((u) => u());
+  };
+}

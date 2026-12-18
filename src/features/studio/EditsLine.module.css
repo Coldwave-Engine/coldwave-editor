@@ -1,0 +1,25 @@
+/* Time frame 4's .vxt-line: over the picture, at its bottom left. */
+.line {
+  position: absolute;
+  bottom: 12px;
+  left: 26px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 4px 0 10px;
+  border: 1px solid var(--ln3);
+  border-radius: 6px;
+  background: var(--s2);
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+  white-space: nowrap;
+}
+.line b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.held {
+  color: var(--grn);
+}

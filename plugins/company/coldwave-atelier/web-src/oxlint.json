@@ -1,0 +1,11 @@
+{
+  "plugins": ["typescript", "react"],
+  "categories": {
+    "correctness": "warn"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true
+  }
+}

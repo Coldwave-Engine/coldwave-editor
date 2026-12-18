@@ -1,0 +1,10 @@
+{
+  "properties": {
+    "server": {
+      "type": "string",
+      "title": "Brief server",
+      "default": "",
+      "description": "The https:// address of your Brief server. Empty means not connected."
+    }
+  }
+}

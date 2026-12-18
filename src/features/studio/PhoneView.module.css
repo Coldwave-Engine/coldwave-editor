@@ -1,0 +1,256 @@
+/*
+ * The phone in place of the game: one state line at the top, the device in the middle at the
+ * largest size that fits, its bezel the pit's colour with the kit's hairline round it, and a
+ * foot of plain buttons. Colour is spent on state alone: the line's mark.
+ */
+
+.view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--s0);
+  color: var(--ink2);
+  font: 400 12px/16px var(--ui);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 37px;
+  padding: var(--space-2) 12px;
+  border-bottom: 1px solid var(--ln2);
+  color: var(--ink);
+}
+
+.line[data-step="playing"] > svg {
+  color: var(--grn);
+}
+
+.line[data-step="failed"] > svg {
+  color: var(--red);
+}
+
+.line:is([data-step="booting"], [data-step="building"], [data-step="installing"], [data-step="starting"]) > svg {
+  color: var(--amb);
+  animation: breathe 1.2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line > svg {
+    animation: none !important;
+  }
+}
+
+.words {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A refusal is the engine's whole sentence, and what to install under it. */
+.line[data-step="failed"] > .words {
+  white-space: normal;
+}
+
+/* The engine's own sentence, under Details: the plain line above says what to do. */
+.details {
+  flex-basis: 100%;
+  padding-left: 22px;
+  color: var(--ink3);
+}
+.details > summary {
+  width: max-content;
+  color: var(--ink2);
+  cursor: default;
+}
+.details > summary:hover {
+  color: var(--ink);
+}
+.sentence {
+  display: block;
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.plain {
+  flex-basis: 100%;
+  padding-left: 22px;
+  color: var(--ink2);
+}
+
+.act {
+  flex: none;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s2);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.act:hover {
+  background: var(--s3);
+}
+
+.act:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+.stage {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 16px;
+}
+
+/* The bar's room, on the edge of the phone it stands at: its 42 and the 12 between. */
+.stage[data-bar="top"] {
+  padding-top: 70px;
+}
+.stage[data-bar="bottom"] {
+  padding-bottom: 70px;
+}
+.stage[data-bar="left"] {
+  padding-left: 70px;
+}
+.stage[data-bar="right"] {
+  padding-right: 70px;
+}
+
+/* The phone and its bar: the bar is placed against the phone's edge. */
+.dock {
+  position: relative;
+}
+
+/* A turn of the phone is drawn as one: its new shape starts where the old one stood. */
+.dock[data-turning="side"] > .device {
+  animation: to-side 200ms ease-out;
+}
+.dock[data-turning="upright"] > .device {
+  animation: to-upright 200ms ease-out;
+}
+@keyframes to-side {
+  from {
+    rotate: 90deg;
+  }
+}
+@keyframes to-upright {
+  from {
+    rotate: -90deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock[data-turning] > .device {
+    animation: none;
+  }
+}
+
+.device {
+  /* Its width, its short side and its bezel, from the stage's size and the screen's shape. */
+  --w: min(100cqw - 64px, (100cqh - 64px) * var(--ratio));
+  --short: min(var(--w), var(--w) / var(--ratio));
+  --bezel: max(6px, calc(var(--short) * 0.035));
+  width: var(--w);
+  height: calc(var(--w) / var(--ratio));
+  box-sizing: content-box;
+  padding: var(--bezel);
+  border: 1px solid var(--ln3);
+  border-radius: calc(var(--corner) * var(--short) + var(--bezel));
+  background: var(--pit);
+  container-type: size;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--corner) * 100cqmin);
+  background: var(--s1);
+  container-type: size;
+  touch-action: none;
+  user-select: none;
+}
+
+.screen[data-touch] {
+  cursor: pointer;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.waiting {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 12%;
+  color: var(--ink3);
+  text-align: center;
+  overflow-wrap: anywhere;
+  grid-auto-flow: row;
+  align-content: center;
+  gap: var(--space-2);
+}
+
+.waiting > svg {
+  justify-self: center;
+  color: var(--amb);
+}
+
+.cutout {
+  position: absolute;
+  background: var(--pit);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.cutout[data-island] {
+  /* A stadium: half its own height, which is --ih of the screen's. */
+  border-radius: calc(var(--ih) * 50cqh);
+}
+
+.safe {
+  position: absolute;
+  border: 1px dashed var(--ink3);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-height: 37px;
+  padding: 0 12px;
+  border-top: 1px solid var(--ln2);
+}
+
+.note {
+  flex: 1 1 240px;
+  margin-right: auto;
+  color: var(--ink3);
+}

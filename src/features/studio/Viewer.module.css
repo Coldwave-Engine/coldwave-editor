@@ -1,0 +1,426 @@
+/* The asset viewer, in the middle pane where the game is (viewer-work/frame/viewer.html). */
+
+.viewer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--s1);
+  color: var(--ink);
+  font-size: 12px;
+  outline: none;
+}
+
+/* The head: 28, the name, what it is and one quiet line of facts; the list's place and the arrows. */
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  height: 28px;
+  padding: 0 6px 0 10px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--s2);
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kind {
+  flex: none;
+  color: var(--ink3);
+}
+
+.facts,
+.nth {
+  overflow: hidden;
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nth {
+  flex: none;
+}
+
+.up {
+  transform: rotate(-90deg);
+}
+
+.grow {
+  flex: 1;
+}
+
+.quiet {
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Where the file is shown. */
+.room {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--s0);
+}
+
+.modelPicture {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* Clear pixels over a checker of the kit's two surfaces (ViewerPicture's Checker). */
+.checker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.zoomRoom {
+  display: flex;
+  overflow: auto;
+  padding: 16px;
+}
+
+/* Smaller than the room it stands in the middle; larger, the room scrolls over it. */
+.paper {
+  position: relative;
+  flex: none;
+  margin: auto;
+}
+
+.pixels {
+  position: relative;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.outline {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  font-style: normal;
+}
+
+.outline[data-on] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--s0);
+}
+
+.tagLeft,
+.tagRight {
+  position: absolute;
+  top: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--s1);
+  color: var(--ink2);
+  font: 400 11px/16px var(--mn);
+}
+
+.tagLeft {
+  left: 12px;
+}
+
+.tagRight {
+  right: 12px;
+}
+
+.say {
+  max-width: 460px;
+  margin: 0;
+  color: var(--ink3);
+  line-height: 18px;
+  text-align: center;
+}
+
+/* The column of animations or frames beside the picture. */
+.side {
+  flex: none;
+  width: 184px;
+  padding: 8px 0;
+  overflow: auto;
+  border-right: 1px solid var(--ln);
+  background: var(--s1);
+}
+
+.sideHead {
+  margin: 8px 12px 6px;
+  color: var(--ink3);
+  font: 500 11px/16px var(--ui);
+}
+
+.sideHead:first-child {
+  margin-top: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--s2);
+}
+
+.row[aria-selected="true"] {
+  background: var(--s3);
+  color: var(--ink);
+}
+
+.row:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}
+
+.rowName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowSays {
+  margin-left: auto;
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+  white-space: nowrap;
+}
+
+/* The clip's frames under the transport: pressed or dragged across, the clip is there. */
+.strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  height: 72px;
+  padding: 0 12px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ln);
+  background: var(--s1);
+  touch-action: none;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--ln2);
+  border-radius: 4px;
+  background: var(--s0);
+}
+
+.cell[aria-current="true"] {
+  border-color: var(--ink);
+}
+
+.cell small {
+  position: absolute;
+  right: 3px;
+  bottom: 0;
+  color: var(--ink4);
+  font: 400 10px/12px var(--mn);
+}
+
+/* A sound: its wave on the room, the played part in ink, the playhead in the kit's "now". */
+.soundRoom {
+  display: block;
+  padding: 24px 0;
+}
+
+.wave {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: text;
+  touch-action: none;
+}
+
+.waveAll,
+.waveLit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.waveAll {
+  color: var(--ink4);
+}
+
+.waveLit {
+  color: var(--ink);
+}
+
+.playhead {
+  position: absolute;
+  top: -24px;
+  bottom: -24px;
+  width: 1px;
+  background: var(--red);
+  pointer-events: none;
+}
+
+.foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  height: 25px;
+  padding: 0 12px;
+  color: var(--ink3);
+}
+
+.footPath {
+  font: 400 11px/16px var(--mn);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--amb);
+}
+
+/* A model's parts as the cook answers them. */
+.parts {
+  flex: none;
+  max-height: 40%;
+  overflow: auto;
+  background: var(--s1);
+}
+
+.parts > [role="row"] {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 80px 80px 80px;
+  align-items: center;
+  height: 26px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--ln2);
+}
+
+.parts [role="columnheader"] {
+  color: var(--ink3);
+}
+
+.parts b {
+  font-weight: 500;
+}
+
+.parts i {
+  font: 400 11px/16px var(--mn);
+}
+
+/* A font: its sample lines at the game's sizes and its glyphs. */
+.fontRoom {
+  flex: 1;
+  min-height: 0;
+  padding: 20px 24px;
+  overflow: auto;
+  background: var(--s1);
+}
+
+.sample {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-bottom: 14px;
+  white-space: nowrap;
+}
+
+.sampleSize {
+  flex: none;
+  width: 96px;
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+}
+
+.glyphs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 36px);
+  gap: 1px;
+  margin-top: 8px;
+  padding: 1px;
+}
+
+.glyphs span {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  outline: 1px solid var(--ln2);
+  background: var(--s1);
+  font-size: 18px;
+}
+
+.sample > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A file the editor does not show. */
+.other {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.otherSay {
+  margin: 0;
+  color: var(--ink2);
+}
+
+.otherFacts {
+  margin: 0 0 8px;
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+}
+
+.parts > .modelPaint {
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+}
+
+.viewer[data-kind="model"] .parts {
+  flex: 0 1 auto;
+  max-height: 45%;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: var(--space-4);
+}
+.viewer[data-kind="model"] {
+  overflow: hidden;
+}

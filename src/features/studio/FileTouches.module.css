@@ -1,0 +1,75 @@
+/* What the file in front touches (FileTouches.tsx), under Code's files as code frame 1 draws
+   it: a pane of 318 with a line over it at y 543, 1 clear of the window's foot where the
+   frame draws its 1 px edge, its head the file's name and its lines, its rows the
+   files' rows. */
+.pane {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  height: 318px;
+  margin-bottom: 1px;
+  max-height: 55%;
+  min-height: 0;
+  border-top: 1px solid var(--ln);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.about {
+  margin-right: 10px;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+.lines {
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.list .row {
+  padding-left: 8px;
+}
+
+.list .row.deep {
+  padding-left: 22px;
+}
+
+/* What a row says at its right, in the code face: where it is written, or what it is now. */
+.right {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+  white-space: nowrap;
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+/* A number set while the game runs, not the project file's: the mark of a value set by hand. */
+.value[data-set]::after {
+  width: 5px;
+  height: 5px;
+  background: var(--ink);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.none {
+  margin: 0;
+  padding: var(--space-1) 12px;
+  color: var(--ink3);
+}

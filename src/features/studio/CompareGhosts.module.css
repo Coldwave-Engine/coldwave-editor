@@ -1,0 +1,48 @@
+/* Compare (frame F7): a thing where it stood in the kept game, dashed in the stage's own ink,
+   named over it as "ball before". Over the picture, under its cards; the stage's tokens are the
+   dark room's in both themes (Surface.module.css, .stage). */
+.ghosts {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ghost {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed var(--stage-fg);
+  border-radius: 1px;
+}
+
+.tag {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  color: var(--stage-fg);
+  font: 400 11px/14px var(--ui);
+  white-space: nowrap;
+}
+
+/* The dock's moment where the two runs part (PartingLine.tsx): a press in the code face, as the
+   frame's links in the dock are, that goes back there. */
+.at {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-family: var(--mn);
+  text-decoration: underline dotted var(--ink4);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.at:hover {
+  color: var(--ink);
+}
+
+.at:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}

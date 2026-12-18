@@ -1,0 +1,197 @@
+/* A script held at a line: the dock's Stopped panel, and its marks over the picture. */
+
+.panel {
+  display: grid;
+  grid-template-columns: 236px 290px minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  background: var(--s1);
+}
+.panel[data-said] {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+/* What a script that raised an error says, across the panel's columns: the frame's sentence
+   of a stop (M7), in the first ink and heavier, over the call path and the values. */
+.said {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid var(--ln2);
+  color: var(--ink);
+  font: 600 12px/18px var(--ui);
+  overflow-wrap: anywhere;
+}
+
+.column {
+  min-width: 0;
+  overflow: auto;
+  border-right: 1px solid var(--ln2);
+}
+.column:last-child {
+  border-right: 0;
+}
+
+/* "Stopped at this line before", under the call path: a head of its own after a line. */
+.beforeHead {
+  margin-top: 6px;
+  border-top: 1px solid var(--ln2);
+}
+
+/* The watches (the card's own block) in the panel's third column: its head on one line with
+   "Call path" and "Values in …", at their inset; the card's line and space above it go. */
+.watchColumn > div {
+  padding: 0 6px 0 12px;
+  border-top: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 24px;
+  padding: 0 6px 0 12px;
+  color: var(--ink3);
+  font: 400 11px/16px var(--ui);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 20px;
+  padding: 0 10px 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 11px/16px var(--mn);
+  text-align: left;
+  white-space: nowrap;
+}
+button.row:hover {
+  background: var(--s2);
+}
+.row[aria-selected="true"] {
+  background: var(--s4);
+  color: var(--ink);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.value {
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+.quiet {
+  color: var(--ink3);
+  font-weight: 400;
+}
+
+.chevron {
+  position: absolute;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -12px;
+  fill: none;
+  stroke: var(--ink3);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Over the picture: the thing the held script ran for. */
+/* The thing a held script ran for, picked (the Debug layout picks it): its outline the ring's red. */
+:global([data-entity][data-held]) {
+  border-color: var(--red);
+}
+.ring {
+  position: absolute;
+  box-sizing: content-box;
+  margin: -3.5px;
+  padding: 2px;
+  border: 1.5px solid var(--red);
+  pointer-events: none;
+}
+.thing {
+  z-index: 2;
+  translate: -1px -100%;
+  margin-top: -5px;
+  background: var(--red);
+  color: var(--onred);
+}
+.tag {
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  pointer-events: none;
+}
+.tagName {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* The transport's step keys, after Go on. */
+.sep {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: var(--ln);
+}
+
+/* The dock line's words. */
+.line {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ask {
+  height: 20px;
+  margin-right: -6px;
+}
+
+/* Folded to its mark, where the stop's words would otherwise be cut. */
+.ask[data-folded] {
+  justify-content: center;
+  width: 20px;
+  margin-right: 0;
+  padding: 0;
+}
+
+/* At the right of the transport. */
+.at {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  color: var(--ink);
+  font: 500 12px/16px var(--ui);
+  white-space: nowrap;
+}
+/* The transport beside the code is about 340 wide: the place alone. */
+@container transport (max-width: 480px) {
+  .atWords {
+    display: none;
+  }
+}
+
+.square {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--red);
+}

@@ -1,0 +1,98 @@
+/* The question over the start screen for a folder that is not a game: wider than the trust question, for the games' paths. */
+.dialog {
+  width: 520px;
+}
+
+/* The games inside, one button each: its path, then what it is. */
+.games {
+  display: grid;
+  gap: var(--space-0-5);
+  max-height: min(360px, 50vh);
+  margin: 0 8px;
+  overflow: auto;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 30px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.game b {
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game span {
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+.game:hover,
+.game[aria-selected="true"] {
+  background: var(--s4);
+}
+
+.game:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* A folder's games under its name; what it holds besides folded under a quiet button. */
+.group {
+  display: grid;
+  gap: var(--space-0-5);
+}
+
+.groupHead {
+  padding: var(--space-1) var(--space-2) 0;
+  color: var(--ink4);
+  font: 400 10.5px/16px var(--mn);
+}
+
+.more {
+  justify-self: start;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--ink3);
+  font: inherit;
+  cursor: pointer;
+}
+
+.more:hover {
+  color: var(--ink);
+}
+
+.find {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  height: 26px;
+  margin: 0 16px var(--space-2);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--ln3);
+  border-radius: 5px;
+  background: var(--s0);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* What to do with a folder that holds no game: the two ways on, as buttons. */
+.go {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0 16px;
+}

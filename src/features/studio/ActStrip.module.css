@@ -1,0 +1,93 @@
+/* The whole of a long run, over the ruler. */
+
+.row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 30px;
+  padding: 0 8px 0 12px;
+  border-right: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+  gap: var(--space-0-5);
+  background: var(--s2);
+  white-space: nowrap;
+}
+/* The frame's two-line row head: the name 12/16, the steps 10.5/14 under it, 2 apart. */
+.name b {
+  overflow: hidden;
+  color: var(--ink2);
+  font: 500 12px/16px var(--ui);
+  text-overflow: ellipsis;
+}
+.name small {
+  color: var(--ink3);
+  font: 400 10.5px/14px var(--mn);
+}
+
+.track {
+  position: relative;
+  height: 30px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--s2);
+  touch-action: none;
+}
+.track svg {
+  display: block;
+}
+
+.bracket {
+  fill: var(--s4);
+  stroke: var(--ln3);
+}
+.base {
+  stroke: var(--ln3);
+}
+.spike {
+  stroke: var(--amb);
+}
+.tick {
+  stroke: var(--ink3);
+  opacity: 0.55;
+}
+.now {
+  stroke: var(--red);
+}
+
+/* The step under the pointer, over the strip. */
+.hover {
+  position: absolute;
+  top: -21px;
+  z-index: 2;
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--ln3);
+  border-radius: 4px;
+  background: var(--s2);
+  color: var(--ink2);
+  font: 400 10.5px/16px var(--mn);
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+}
+.hover b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* A moment kept to go back by, hanging under the ruler of a window. */
+.keyMark {
+  position: absolute;
+  top: 100%;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  border-top: 4px solid var(--ink4);
+  border-right: 3px solid transparent;
+  border-left: 3px solid transparent;
+  translate: -3px 0;
+}

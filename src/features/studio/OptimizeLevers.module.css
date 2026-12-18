@@ -1,0 +1,78 @@
+/* "What to try" (OptimizeLevers.tsx): a lever a row, its tools on the right of its line, and a
+   copy's verdict as a card edged by its word: accepted green, a trade amber, rejected red. */
+
+.levers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: 8px;
+}
+
+.head {
+  margin-left: 6px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.lever {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-left: 6px;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.lever > b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-0-5) var(--space-2);
+}
+
+.share {
+  color: var(--ink2);
+  font-family: var(--mn);
+  font-size: 10.5px;
+}
+
+.copies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5) var(--space-2);
+  margin-top: 2px;
+}
+
+.verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-left: 6px;
+  padding: 4px 6px;
+  border: 1px solid var(--ln2);
+  border-radius: 5px;
+  background: var(--s2);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.verdict > b {
+  font-weight: 600;
+}
+
+.verdict[data-verdict="accepted"] > b {
+  color: var(--grn);
+}
+
+.verdict[data-verdict="trade"] > b {
+  color: var(--amb);
+}
+
+.verdict[data-verdict="rejected"] > b {
+  color: var(--red);
+}

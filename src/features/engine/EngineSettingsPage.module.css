@@ -1,0 +1,61 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 640px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+
+.row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.label {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.path {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.path input {
+  flex: 1;
+  min-width: 0;
+}
+
+.rate {
+  width: 96px;
+}
+
+.name {
+  width: 200px;
+}
+
+.hint,
+.found,
+.problem {
+  margin: 0;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+
+.found code {
+  color: var(--fg);
+  font-family: var(--font-mono);
+}
+
+.problem {
+  color: var(--danger);
+}

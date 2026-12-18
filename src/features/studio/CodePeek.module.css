@@ -1,0 +1,149 @@
+/* Why? under a line of the text (codePeek.tsx, CodePeekValue.tsx), as code frame 1 hangs it: from
+   the text's left edge to 8 from the column's right (the widths the change on trial's box reads,
+   trialLines.ts), on the second surface with a line of the third, corners of 4; a head of 26,
+   rows of 18 with their word in a column of 72 in the fourth ink; the interface's type. */
+.peek {
+  box-sizing: border-box;
+  width: calc(var(--studio-trial-view, 560px) - var(--studio-trial-numbers, 58px) + 4px);
+  margin: 2px 0 4px;
+  font-family: var(--ui);
+  white-space: normal;
+  cursor: default;
+}
+
+.peek > section {
+  margin: 0;
+}
+
+.card,
+.reason {
+  background: var(--s2);
+  border: 1px solid var(--ln3);
+  border-radius: 4px;
+  color: var(--ink2);
+  font: 400 11.5px/18px var(--ui);
+}
+
+.card {
+  padding-bottom: 4px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 26px;
+  padding: 0 4px 0 10px;
+  border-bottom: 1px solid var(--ln2);
+  margin-bottom: 3px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.mono {
+  font: 500 11px/18px var(--mn);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-2);
+  min-height: 18px;
+  padding: 0 10px;
+}
+
+.label {
+  flex: none;
+  width: 72px;
+  color: var(--ink4);
+}
+
+.says {
+  flex: 1;
+  min-width: 0;
+}
+
+.says b {
+  color: var(--ink);
+}
+
+.end {
+  flex: none;
+  color: var(--ink4);
+}
+
+.note {
+  margin: 0;
+  padding: 0 10px;
+  color: var(--ink4);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 11px/18px var(--mn);
+  text-decoration: underline dotted var(--ink4);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+.link:focus-visible,
+.close:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+
+/* Nothing to ask here, or no thing to ask it of: one line in the third ink, and Close. */
+.reason {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 28px;
+  padding: 0 4px 0 10px;
+  color: var(--ink3);
+}
+
+.reason > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink3);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--s3);
+  color: var(--ink);
+}

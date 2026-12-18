@@ -1,0 +1,281 @@
+{
+  "engine": "frost 0.0.1 r251 (commit 3c5ba2ca1c1d, source 84a289f9d32a7832)",
+  "transport": "stdio; no listening socket",
+  "list": {
+    "copies": [
+      {
+        "about": "A lip on the ledge, 4 px",
+        "base": {
+          "checksum": "e1aa154fa801bcbf",
+          "landing": 0,
+          "step": 0
+        },
+        "behind": 0,
+        "busy": false,
+        "bytes": 5310,
+        "checksum": "e1aa154fa801bcbf",
+        "claims": null,
+        "copy": "lip",
+        "files": [
+          {
+            "added": 1,
+            "line": 22,
+            "path": "game.toml",
+            "removed": 1
+          }
+        ],
+        "folder": "{root}/.frost/copies/lip",
+        "hand": null,
+        "held": null,
+        "idle_s": 0.008468125,
+        "last_change": null,
+        "last_run": null,
+        "mode": null,
+        "moment": null,
+        "of": null,
+        "says": [],
+        "shared": null,
+        "state": "live",
+        "step": 0,
+        "test": null,
+        "tests": {
+          "failed": 0,
+          "run": 0
+        },
+        "who": null
+      },
+      {
+        "about": "The hero falls faster by the ledge",
+        "base": {
+          "checksum": "e1aa154fa801bcbf",
+          "landing": 0,
+          "step": 0
+        },
+        "behind": 0,
+        "busy": false,
+        "bytes": 5368,
+        "checksum": "e1aa154fa801bcbf",
+        "claims": null,
+        "copy": "thud",
+        "files": [
+          {
+            "added": 1,
+            "line": 30,
+            "path": "demo.luau",
+            "removed": 0
+          }
+        ],
+        "folder": "{root}/.frost/copies/thud",
+        "hand": null,
+        "held": null,
+        "idle_s": 0.003847417,
+        "last_change": null,
+        "last_run": null,
+        "mode": null,
+        "moment": null,
+        "of": null,
+        "says": [],
+        "shared": null,
+        "state": "live",
+        "step": 0,
+        "test": null,
+        "tests": {
+          "failed": 0,
+          "run": 0
+        },
+        "who": null
+      }
+    ],
+    "landing": 0,
+    "next": null,
+    "queued": []
+  },
+  "alone": {
+    "lip": {
+      "differs": null,
+      "game": "{root}/game.toml",
+      "hands": [
+        {
+          "copy": "lip",
+          "lines": [
+            {
+              "from": 22,
+              "path": "game.toml",
+              "to": 22
+            }
+          ],
+          "who": null
+        }
+      ],
+      "line": "differs from the game as served nowhere; 360 steps, 0 shots",
+      "ms": 22.370375000000003,
+      "on": {
+        "landing": 0,
+        "with": []
+      },
+      "passes": true,
+      "said": [],
+      "shots": [],
+      "stages": [
+        {
+          "line": "the change loads",
+          "name": "loads",
+          "passes": true
+        },
+        {
+          "line": "360 steps, none failed",
+          "name": "plays",
+          "passes": true
+        },
+        {
+          "line": "it differs only where it said",
+          "name": "said",
+          "passes": true
+        },
+        {
+          "line": "0 shots, each as said",
+          "name": "pictures",
+          "passes": true
+        },
+        {
+          "line": "steps 256 to 316 played twice, put back at step 256 between: the same",
+          "name": "put_back",
+          "passes": true
+        }
+      ],
+      "steps": 360,
+      "warnings": []
+    },
+    "thud": {
+      "differs": null,
+      "game": "{root}/game.toml",
+      "hands": [
+        {
+          "copy": "thud",
+          "lines": [
+            {
+              "from": 30,
+              "path": "demo.luau",
+              "to": 30
+            }
+          ],
+          "who": null
+        }
+      ],
+      "line": "differs from the game as served nowhere; 360 steps, 0 shots",
+      "ms": 23.774875,
+      "on": {
+        "landing": 0,
+        "with": []
+      },
+      "passes": true,
+      "said": [],
+      "shots": [],
+      "stages": [
+        {
+          "line": "the change loads",
+          "name": "loads",
+          "passes": true
+        },
+        {
+          "line": "360 steps, none failed",
+          "name": "plays",
+          "passes": true
+        },
+        {
+          "line": "it differs only where it said",
+          "name": "said",
+          "passes": true
+        },
+        {
+          "line": "0 shots, each as said",
+          "name": "pictures",
+          "passes": true
+        },
+        {
+          "line": "steps 256 to 316 played twice, put back at step 256 between: the same",
+          "name": "put_back",
+          "passes": true
+        }
+      ],
+      "steps": 360,
+      "warnings": []
+    }
+  },
+  "together": {
+    "differs": {
+      "component": "Player",
+      "entity": "player",
+      "field": "vy",
+      "step": 76,
+      "value": "586.0",
+      "was": "590.0",
+      "writer": "script demo.luau:52 in move, called from demo.luau:71 in step"
+    },
+    "game": "{root}/game.toml",
+    "hands": [
+      {
+        "copy": "lip",
+        "lines": [
+          {
+            "from": 22,
+            "path": "game.toml",
+            "to": 22
+          }
+        ],
+        "who": null
+      },
+      {
+        "copy": "thud",
+        "lines": [
+          {
+            "from": 30,
+            "path": "demo.luau",
+            "to": 30
+          }
+        ],
+        "who": null
+      }
+    ],
+    "line": "at step 76 player.Player.vy is 586.0 and was 590.0 (1 more value differs there); last written by script demo.luau:52 in move, called from demo.luau:71 in step. It differs where the change did not say (it said: ).",
+    "ms": 17.239666,
+    "on": {
+      "landing": 0,
+      "with": [
+        "lip"
+      ]
+    },
+    "passes": false,
+    "said": [],
+    "shots": [],
+    "stages": [
+      {
+        "line": "the change loads",
+        "name": "loads",
+        "passes": true
+      },
+      {
+        "line": "no step of the change failed before the test stopped",
+        "name": "plays",
+        "passes": true
+      },
+      {
+        "line": "at step 76 player.Player.vy is 586.0 and was 590.0 (1 more value differs there); last written by script demo.luau:52 in move, called from demo.luau:71 in step. It differs where the change did not say (it said: ).",
+        "name": "said",
+        "passes": false
+      },
+      {
+        "line": null,
+        "name": "pictures",
+        "passes": null
+      },
+      {
+        "line": null,
+        "name": "put_back",
+        "passes": null
+      }
+    ],
+    "steps": 360,
+    "warnings": []
+  }
+}

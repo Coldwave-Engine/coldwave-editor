@@ -1,0 +1,44 @@
+/* Time frame 4's Edits lane (SeekLine.tsx): a 10 px diamond 8 under the row's top, its words 9 right of its middle. */
+.mark {
+  position: absolute;
+  top: 0;
+  height: 25px;
+  pointer-events: auto;
+}
+
+.diamond {
+  position: absolute;
+  top: 8px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  /* A square of 7.07 turned a quarter is 10 across, as the frame's path. */
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: var(--ink);
+}
+
+/* Not held: the frame's open mark, the lane's ground inside a line of --ink. */
+.diamond::after {
+  position: absolute;
+  inset: 1.4px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: var(--s1);
+  content: "";
+}
+
+.mark[data-held] .diamond::after {
+  content: none;
+}
+
+.label {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  color: var(--ink3);
+  font: 400 10.5px/13px var(--ui);
+  white-space: nowrap;
+}
+
+.mark[data-held] .label {
+  color: var(--ink2);
+}

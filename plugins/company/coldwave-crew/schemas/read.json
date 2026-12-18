@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "path": {
+      "type": "string",
+      "maxLength": 2048
+    }
+  },
+  "required": ["path"],
+  "additionalProperties": false
+}

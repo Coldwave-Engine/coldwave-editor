@@ -1,0 +1,568 @@
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useReducer,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import type { NotebookCell, NotebookCellDoc } from "@/bindings";
+import { tx } from "@/platform/i18n";
+import { isTauri } from "@/platform/ipc";
+import { useMarkdownPreviewFontSize } from "@/platform/languageSettings";
+import { useProject } from "@/platform/project";
+import { Button, Dialog, EmptyState, IconButton, Select, Spinner } from "@/ui";
+import type { EditorInput } from "@/workbench/contributions";
+import { CellEditor } from "./CellEditor";
+import { CellOutputs, MarkdownCell } from "./OutputView";
+import { notebookSession, type CellReveal, type NotebookSession } from "./session";
+import { KernelErrorMessage, NotebookInterpreter, PythonPathDialog } from "./KernelRecovery";
+import styles from "./Notebook.module.css";
+
+export function NotebookEditor({ input }: { input: EditorInput }) {
+  if (!input.path) return <EmptyState title="Notebook path is missing" />;
+  return <NotebookDocument key={input.path} session={notebookSession(input.path)} />;
+}
+
+function NotebookDocument({ session }: { session: NotebookSession }) {
+  const state = useSyncExternalStore(session.subscribe, session.getState);
+  const root = useRef<HTMLDivElement>(null);
+  const scroll = useRef<HTMLDivElement>(null);
+  const [selected, select] = useState<string | null>(session.selectedCell);
+  const [reloadOpen, setReloadOpen] = useState(false);
+  const [interpreterOpen, setInterpreterOpen] = useState(false);
+  // Fold state lives in the session (it outlives scrolled-away cells); this re-renders on a change.
+  const [, refold] = useReducer((n: number) => n + 1, 0);
+  const toggle = (folds: Set<string>, id: string) => {
+    if (!folds.delete(id)) folds.add(id);
+    refold();
+  };
+  const foldAll = (folded: boolean) => {
+    for (const cell of session.cells()) {
+      if (folded) session.collapsedCells.add(cell.id);
+      else session.collapsedCells.delete(cell.id);
+    }
+    refold();
+  };
+  const cells = session.cells();
+  const active = cells.find((cell) => cell.id === selected) ?? cells.find((cell) => cell.cellType === "code");
+  const invoke = useCallback(
+    (work: Promise<unknown>) => {
+      void work.catch((error) => session.report(error));
+    },
+    [session],
+  );
+  const choose = (id: string) => {
+    session.selectedCell = id;
+    select(id);
+  };
+  const virtualizer = useVirtualizer({
+    count: cells.length,
+    getScrollElement: () => scroll.current,
+    getItemKey: (index) => cells[index]!.id,
+    estimateSize: () => 220,
+    overscan: 3,
+    initialOffset: session.scrollTop,
+  });
+  useEffect(() => {
+    invoke(session.load());
+  }, [session, invoke]);
+  const reveal = state.reveal;
+  useEffect(() => {
+    if (!reveal) return;
+    const index = session.cells().findIndex((cell) => cell.id === reveal.cell);
+    if (index < 0) return;
+    session.selectedCell = reveal.cell;
+    select(reveal.cell);
+    virtualizer.scrollToIndex(index, { align: reveal.align ?? "start" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per request; the virtualizer is a new object each render
+  }, [reveal, session]);
+  useLayoutEffect(() => {
+    const element = root.current;
+    if (!element) return;
+    const history = (event: InputEvent) => {
+      if (event.inputType !== "historyUndo" && event.inputType !== "historyRedo") return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      invoke(event.inputType === "historyUndo" ? session.undo() : session.redo());
+    };
+    element.addEventListener("beforeinput", history, true);
+    return () => element.removeEventListener("beforeinput", history, true);
+  }, [session, invoke]);
+
+  // Markdown cells follow the Markdown preview size, code cells and outputs the editor font, not the UI font.
+  const markdownFontSize = useMarkdownPreviewFontSize();
+  const editor = useProject((s) => s.settings?.editor as { fontSize?: number; lineHeight?: number } | undefined);
+  const fontVars = {
+    "--markdown-preview-font-size": `${markdownFontSize}px`,
+    ...(editor?.fontSize ? { "--openidea-editor-font-size": `${editor.fontSize}px` } : {}),
+    ...(editor?.lineHeight ? { "--openidea-editor-line-height": `${editor.lineHeight}px` } : {}),
+  } as CSSProperties;
+  const disabled = state.frozen || !state.snapshot;
+  const historyDisabled = disabled || state.running;
+  return (
+    <div
+      ref={root}
+      className={styles.root}
+      style={fontVars}
+      tabIndex={-1}
+      onKeyDownCapture={(event) => {
+        if (event.nativeEvent.isComposing || event.defaultPrevented) return;
+        if (event.metaKey || event.ctrlKey) {
+          const key = event.key.toLowerCase();
+          if (key === "s") {
+            event.preventDefault();
+            event.stopPropagation();
+            invoke(session.save());
+          }
+          if (key === "z" || key === "y") {
+            event.preventDefault();
+            event.stopPropagation();
+            invoke(event.shiftKey || key === "y" ? session.redo() : session.undo());
+          }
+        }
+        if (event.key === "Enter" && (event.shiftKey || event.ctrlKey) && active?.cellType === "code") {
+          event.preventDefault();
+          event.stopPropagation();
+          invoke(session.execute([active.id]));
+        }
+      }}
+    >
+      <div className={styles.toolbar} role="toolbar" aria-label={tx("Notebook toolbar")}>
+        <Button
+          size="small"
+          variant="secondary"
+          icon="run"
+          disabled={disabled || state.running || active?.cellType !== "code"}
+          onClick={() => active && invoke(session.execute([active.id]))}
+        >
+          Run Cell
+        </Button>
+        <Button
+          size="small"
+          icon="run"
+          disabled={disabled || state.running || !cells.some((cell) => cell.cellType === "code")}
+          onClick={() => invoke(session.execute())}
+        >
+          Run All
+        </Button>
+        <IconButton
+          icon="stop"
+          title="Interrupt Kernel"
+          disabled={disabled || !state.running}
+          onClick={() => invoke(session.interrupt())}
+        />
+        <IconButton
+          icon="refresh"
+          title="Restart Kernel"
+          disabled={disabled}
+          onClick={() => invoke(session.restart())}
+        />
+        <span className={styles.separator} />
+        <NotebookInterpreter
+          python={state.python}
+          environments={state.environments}
+          disabled={disabled || state.running}
+          onSelect={(value) => session.selectPython(value)}
+          onChoose={() => setInterpreterOpen(true)}
+          onRefresh={() => invoke(session.detectEnvironments())}
+        />
+        <span className={styles.kernel} role="status" title={state.error ?? undefined}>
+          {state.running && <Spinner size={12} />}
+          {tx(state.running ? "busy" : state.kernel)}
+        </span>
+        <span className={styles.spacer} />
+        <IconButton
+          icon="collapse-all"
+          title="Collapse All Cells"
+          disabled={!cells.length}
+          onClick={() => foldAll(true)}
+        />
+        <IconButton
+          icon="expand-all"
+          title="Expand All Cells"
+          disabled={!cells.length}
+          onClick={() => foldAll(false)}
+        />
+        <span className={styles.separator} />
+        <IconButton
+          icon="undo"
+          title="Undo"
+          disabled={historyDisabled || (!state.snapshot?.canUndo && !state.pending)}
+          onClick={() => invoke(session.undo())}
+        />
+        <IconButton
+          icon="redo"
+          title="Redo"
+          disabled={historyDisabled || !state.snapshot?.canRedo}
+          onClick={() => invoke(session.redo())}
+        />
+        <IconButton icon="save" title="Save" disabled={disabled} onClick={() => invoke(session.save())} />
+        <IconButton
+          icon="refresh"
+          title="Reload Notebook from Disk"
+          disabled={disabled}
+          onClick={() => setReloadOpen(true)}
+        />
+      </div>
+      {state.error && (
+        <div role="alert" className={styles.error}>
+          <div className={styles.errorMessage}>
+            <KernelErrorMessage
+              error={state.error}
+              disabled={disabled || state.running}
+              onChoose={() => setInterpreterOpen(true)}
+            />
+            {state.pending > 0 && (
+              <details>
+                <summary>{tx("Uncommitted source edits")}</summary>
+                {session.pendingSources().map(({ cell, source }) => (
+                  <pre key={cell}>{source}</pre>
+                ))}
+              </details>
+            )}
+          </div>
+          {state.pending > 0 && (
+            <Button size="small" onClick={() => invoke(session.flush())}>
+              Retry Pending Edits
+            </Button>
+          )}
+          {!state.snapshot && (
+            <Button size="small" onClick={() => invoke(session.load())}>
+              Retry
+            </Button>
+          )}
+        </div>
+      )}
+      {state.loading && !state.snapshot ? (
+        <EmptyState title="Loading notebook…">
+          <Spinner />
+        </EmptyState>
+      ) : !state.snapshot ? (
+        <EmptyState title="Notebook unavailable">
+          {!isTauri() && tx("Notebook editing and execution require the desktop app.")}
+        </EmptyState>
+      ) : (
+        <div
+          ref={scroll}
+          className={styles.scroll}
+          onScroll={(event) => {
+            session.scrollTop = event.currentTarget.scrollTop;
+          }}
+        >
+          {cells.length === 0 ? (
+            <EmptyState
+              title="This notebook has no cells"
+              actions={
+                <Button
+                  icon="plus"
+                  disabled={disabled}
+                  onClick={() => session.edit({ type: "insertCell", after: null, cellType: "code" })}
+                >
+                  Add Code Cell
+                </Button>
+              }
+            />
+          ) : (
+            <div className={styles.cellList} style={{ height: virtualizer.getTotalSize() }}>
+              {virtualizer.getVirtualItems().map((item) => {
+                const cell = cells[item.index]!;
+                return (
+                  <div
+                    key={cell.id}
+                    ref={virtualizer.measureElement}
+                    data-index={item.index}
+                    className={styles.virtualCell}
+                    style={{ transform: `translateY(${item.start}px)` }}
+                  >
+                    <NotebookCellView
+                      session={session}
+                      cell={cell}
+                      index={item.index}
+                      cells={cells}
+                      selected={active?.id === cell.id}
+                      frozen={disabled}
+                      running={state.running}
+                      doc={state.cellDocs.get(cell.id)}
+                      reveal={reveal?.cell === cell.id ? reveal : null}
+                      collapsed={session.collapsedCells.has(cell.id)}
+                      outputsHidden={session.hiddenOutputs.has(cell.id)}
+                      onSelect={() => choose(cell.id)}
+                      onToggleCollapsed={() => toggle(session.collapsedCells, cell.id)}
+                      onToggleOutputs={() => toggle(session.hiddenOutputs, cell.id)}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          <div className={styles.addBar}>
+            <Button
+              size="small"
+              icon="plus"
+              disabled={disabled || state.running}
+              onClick={() => session.edit({ type: "insertCell", after: cells.at(-1)?.id ?? null, cellType: "code" })}
+            >
+              Add Code Cell
+            </Button>
+            <Button
+              size="small"
+              icon="plus"
+              disabled={disabled || state.running}
+              onClick={() =>
+                session.edit({ type: "insertCell", after: cells.at(-1)?.id ?? null, cellType: "markdown" })
+              }
+            >
+              Add Markdown Cell
+            </Button>
+          </div>
+        </div>
+      )}
+      {interpreterOpen && (
+        <PythonPathDialog
+          python={state.python}
+          disabled={disabled || state.running}
+          onSelect={(value) => session.selectPython(value)}
+          onClose={() => setInterpreterOpen(false)}
+        />
+      )}
+      <Dialog
+        open={reloadOpen}
+        onClose={() => setReloadOpen(false)}
+        title={tx("Reload Notebook from Disk")}
+        icon="warning"
+        buttons={[
+          { label: "Cancel", role: "cancel" },
+          {
+            label: "Discard Changes and Reload",
+            role: "default",
+            onClick: () => {
+              setReloadOpen(false);
+              invoke(session.discard().finally(() => session.cancelClose()));
+            },
+          },
+        ]}
+      >
+        {tx("Discard all unsaved notebook changes and stop execution? This cannot be undone.")}
+      </Dialog>
+    </div>
+  );
+}
+
+function NotebookCellView({
+  session,
+  cell,
+  index,
+  cells,
+  selected,
+  frozen,
+  running,
+  doc,
+  reveal,
+  collapsed,
+  outputsHidden,
+  onSelect,
+  onToggleCollapsed,
+  onToggleOutputs,
+}: {
+  session: NotebookSession;
+  cell: NotebookCell;
+  index: number;
+  cells: NotebookCell[];
+  selected: boolean;
+  frozen: boolean;
+  running: boolean;
+  doc?: NotebookCellDoc;
+  reveal: CellReveal | null;
+  collapsed: boolean;
+  outputsHidden: boolean;
+  onSelect: () => void;
+  onToggleCollapsed: () => void;
+  onToggleOutputs: () => void;
+}) {
+  const [editing, setEditing] = useState(session.markdownEditing.has(cell.id));
+  const known = cell.cellType === "code" || cell.cellType === "markdown";
+  const structuralDisabled = frozen || running;
+  return (
+    <section
+      className={`${styles.cell} ${selected ? styles.selected : ""}`}
+      onFocusCapture={onSelect}
+      onClick={onSelect}
+      aria-label={`${tx("Cell")} ${index + 1}: ${cell.cellType}`}
+    >
+      <div className={styles.cellToolbar}>
+        <IconButton
+          icon={collapsed ? "chevron-right" : "chevron-down"}
+          size="small"
+          title={collapsed ? "Expand Cell" : "Collapse Cell"}
+          aria-expanded={!collapsed}
+          onClick={onToggleCollapsed}
+        />
+        <span className={styles.executionCount}>
+          {cell.cellType === "code" ? `[${cell.executionCount ?? " "}]` : `${index + 1}`}
+        </span>
+        <Select
+          aria-label={tx("Cell type")}
+          variant="ghost"
+          value={cell.cellType}
+          disabled={structuralDisabled || (!known && cell.cellType !== "raw")}
+          options={[
+            { value: "code", label: "Code" },
+            { value: "markdown", label: "Markdown" },
+            { value: "raw", label: "Raw" },
+            ...(!["code", "markdown", "raw"].includes(cell.cellType)
+              ? [{ value: cell.cellType, label: cell.cellType }]
+              : []),
+          ]}
+          onChange={(value) => session.edit({ type: "setCellType", cell: cell.id, cellType: value })}
+        />
+        {cell.cellType === "code" && (
+          <IconButton
+            icon="run"
+            size="small"
+            title="Run Cell"
+            disabled={frozen || running}
+            onClick={() => {
+              void session.execute([cell.id]).catch((error) => session.report(error));
+            }}
+          />
+        )}
+        {cell.cellType === "markdown" && (
+          <IconButton
+            icon={editing ? "eye" : "edit"}
+            size="small"
+            title={editing ? "Preview Markdown" : "Edit Markdown"}
+            disabled={frozen}
+            onClick={() => {
+              if (editing) session.markdownEditing.delete(cell.id);
+              else session.markdownEditing.add(cell.id);
+              setEditing(!editing);
+            }}
+          />
+        )}
+        {cell.cellType === "code" && cell.outputs.length > 0 && !collapsed && (
+          <IconButton
+            icon={outputsHidden ? "eye" : "hide"}
+            size="small"
+            title={outputsHidden ? "Show Output" : "Hide Output"}
+            onClick={onToggleOutputs}
+          />
+        )}
+        <span className={styles.spacer} />
+        <IconButton
+          icon="arrow-up"
+          size="small"
+          title="Move Cell Up"
+          disabled={structuralDisabled || index === 0}
+          onClick={() => session.edit({ type: "moveCell", cell: cell.id, before: cells[index - 1]!.id })}
+        />
+        <IconButton
+          icon="arrow-down"
+          size="small"
+          title="Move Cell Down"
+          disabled={structuralDisabled || index === cells.length - 1}
+          onClick={() => session.edit({ type: "moveCell", cell: cell.id, before: cells[index + 2]?.id ?? null })}
+        />
+        <IconButton
+          icon="plus"
+          size="small"
+          title="Insert Code Cell Below"
+          disabled={structuralDisabled}
+          onClick={() => session.edit({ type: "insertCell", after: cell.id, cellType: "code" })}
+        />
+        <IconButton
+          icon="trash"
+          size="small"
+          title="Delete Cell"
+          disabled={structuralDisabled}
+          onClick={() => session.edit({ type: "deleteCell", cell: cell.id })}
+        />
+      </div>
+      {collapsed ? (
+        <CollapsedCell cell={cell} onExpand={onToggleCollapsed} />
+      ) : !known ? (
+        <div className={styles.rawCell}>
+          <p className={styles.notice}>{tx("Raw or unknown cell; original content is preserved read-only.")}</p>
+          <pre>{cell.source}</pre>
+        </div>
+      ) : cell.cellType === "markdown" && !editing ? (
+        <div
+          onDoubleClick={() => {
+            if (!frozen) {
+              session.markdownEditing.add(cell.id);
+              setEditing(true);
+            }
+          }}
+        >
+          {cell.source ? (
+            <MarkdownCell source={cell.source} attachments={cell.attachments} path={session.path} />
+          ) : (
+            <Button
+              variant="ghost"
+              disabled={frozen}
+              onClick={() => {
+                session.markdownEditing.add(cell.id);
+                setEditing(true);
+              }}
+            >
+              Edit Markdown
+            </Button>
+          )}
+        </div>
+      ) : (
+        <CellEditor
+          session={session}
+          id={cell.id}
+          source={cell.source}
+          type={cell.cellType}
+          frozen={frozen}
+          doc={doc}
+          reveal={reveal}
+        />
+      )}
+      {collapsed || cell.cellType !== "code" ? null : outputsHidden && cell.outputs.length > 0 ? (
+        <button type="button" className={styles.hiddenOutputs} onClick={onToggleOutputs}>
+          {cell.outputs.length === 1 ? tx("1 output hidden") : tx`${cell.outputs.length} outputs hidden`}
+        </button>
+      ) : (
+        <CellOutputs outputs={cell.outputs} />
+      )}
+    </section>
+  );
+}
+
+/** What a folded cell shows: its first non-blank line (a Markdown heading without its marks) and its output count. */
+export function collapsedSummary(cell: Pick<NotebookCell, "cellType" | "source" | "outputs">): {
+  text: string;
+  outputs: number;
+} {
+  const line =
+    cell.source
+      .split("\n")
+      .find((l) => l.trim())
+      ?.trim() ?? "";
+  return {
+    text: cell.cellType === "markdown" ? line.replace(/^#+\s*/, "") : line,
+    outputs: cell.cellType === "code" ? cell.outputs.length : 0,
+  };
+}
+
+/** A folded cell: its first line and what it hides. */
+function CollapsedCell({ cell, onExpand }: { cell: NotebookCell; onExpand: () => void }) {
+  const { text, outputs } = collapsedSummary(cell);
+  return (
+    <button
+      type="button"
+      className={`${styles.collapsedCell} ${cell.cellType === "markdown" ? styles.collapsedMarkdown : ""}`}
+      onClick={onExpand}
+    >
+      <span className={styles.collapsedText}>{text || tx("Empty cell")}</span>
+      {outputs > 0 && (
+        <span className={styles.collapsedOutputs}>{outputs === 1 ? tx("1 output") : tx`${outputs} outputs`}</span>
+      )}
+    </button>
+  );
+}

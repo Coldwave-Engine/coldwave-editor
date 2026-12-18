@@ -1,0 +1,23 @@
+/* The Top view's light pools (TopView.tsx), as frame D9 draws them: dashed to where a light
+   reaches, its mark a small ring at its middle, in the stage's faint ink over the picture. */
+.pools {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.reach {
+  fill: none;
+  stroke: var(--stage-faint);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.mark {
+  fill: var(--stage);
+  stroke: var(--stage-fg);
+  stroke-width: 1.2;
+}

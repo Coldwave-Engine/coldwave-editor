@@ -1,0 +1,302 @@
+/* The dock's Fusion panel (FusionCode.tsx): a head in the dock panels' shape (Saves.module.css),
+   then three columns, the methods, the script and the listing, each its own scroller, and a foot
+   that says what the listing is. The code is in the editor's own look; the kit's surfaces, lines
+   and ink around it. Green is a loop that runs four rows at a time, amber one that runs one. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  font: 400 12px/16px var(--ui);
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  min-width: 0;
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid var(--ln2);
+  white-space: nowrap;
+}
+
+.head b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.head > button:last-child {
+  width: 22px;
+  height: 22px;
+}
+
+.method {
+  flex: none;
+  overflow: hidden;
+  color: var(--ink);
+  font: 500 12px/16px var(--mn);
+  text-overflow: ellipsis;
+}
+
+.where,
+.bytes {
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+  font-variant-numeric: tabular-nums;
+}
+
+.compiling {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink3);
+}
+
+.compiling svg {
+  color: var(--ink4);
+}
+
+.engine {
+  overflow: hidden;
+  color: var(--ink4);
+  font: 400 11px/16px var(--mn);
+  text-overflow: ellipsis;
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 188px minmax(0, 1fr) minmax(0, 1.25fr);
+  min-height: 0;
+  transition: opacity var(--dur, 140ms) var(--ease, ease);
+}
+
+/* The engine is compiling again after a save: what shows is the answer before it. */
+.stale {
+  opacity: 0.55;
+}
+
+.methods {
+  overflow: auto;
+  padding: 4px 6px 8px;
+  border-right: 1px solid var(--ln2);
+}
+
+.group {
+  padding: 8px 6px 2px;
+  overflow: hidden;
+  color: var(--ink3);
+  font: 400 11px/16px var(--mn);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--space-1-5);
+  width: 100%;
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--s3);
+}
+
+.row[aria-current="true"] {
+  background: var(--s4);
+  color: var(--ink);
+}
+
+.row:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: -1px;
+}
+
+.rowName {
+  overflow: hidden;
+  font: 400 12px/16px var(--mn);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowTag {
+  color: var(--ink4);
+  font-size: 11px;
+}
+
+.rowBytes {
+  min-width: 40px;
+  color: var(--ink4);
+  font: 400 11px/16px var(--mn);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.source,
+.right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.source {
+  border-right: 1px solid var(--ln2);
+}
+
+.listing {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.code {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.code :global(.cm-editor) {
+  height: 100%;
+}
+
+/* The numbers a step apart from the code, as in an editor tab. */
+.code :global(.cm-gutters) {
+  padding-right: var(--space-2);
+}
+
+/* The picked method's lines: the kit's raised surface (a stripe is not the kit's way, design.test.ts). */
+.band {
+  background: var(--s3);
+}
+
+/* What the inspector says of a loop, under its line, in the type of the check's row under a line. */
+.loopRow {
+  display: flex;
+  gap: var(--space-1-5);
+  min-width: 0;
+  padding: 0 8px 2px 6px;
+  font: 400 11.5px/18px var(--ui);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.loopHow {
+  flex: none;
+}
+
+.loopRow[data-wide="true"] .loopHow {
+  color: var(--grn);
+}
+
+.loopRow[data-wide="false"] .loopHow {
+  color: var(--amb);
+}
+
+.loopWhy {
+  overflow: hidden;
+  color: var(--ink3);
+  text-overflow: ellipsis;
+}
+
+.foot {
+  flex: none;
+  height: 24px;
+  padding: 0 12px;
+  overflow: hidden;
+  border-top: 1px solid var(--ln2);
+  color: var(--ink3);
+  font: 400 11px/24px var(--ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.none {
+  margin: 12px;
+  color: var(--ink3);
+}
+
+.refused {
+  padding: 10px 12px;
+}
+
+.refusedSays {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  margin: 0;
+  color: var(--ink2);
+}
+
+.refusedSays svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.fail {
+  color: var(--red);
+}
+
+.folded {
+  padding: 12px;
+}
+
+.foldedSays {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--ink2);
+}
+
+.wayIn {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.wayHead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  height: 26px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--ln2);
+  color: var(--ink3);
+  font-size: 11px;
+}
+
+.back {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Over the script, when the picked method has no line of it. */
+.note {
+  flex: none;
+  margin: 0;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--ln2);
+  color: var(--ink3);
+  font-size: 11px;
+}

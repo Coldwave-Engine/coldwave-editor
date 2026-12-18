@@ -1,0 +1,175 @@
+/*
+ * The dock's Landing tab (LandingPanel.tsx), as agents frame 7 draws it: a head of 22, rows of
+ * 24 in six columns (62 the state or time, 70 who, what, 132 the files, 81 the cells, 196 the
+ * word at the end), and "Landed and held today" between, in a band of 20.
+ */
+.panel {
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+/* Over the lanes the panel takes the time's whole place, the ruler's too, as the frame's. */
+div.whole {
+  top: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 22px;
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--s2);
+  color: var(--ink3);
+  white-space: nowrap;
+}
+.head > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.head > b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.head > .mono {
+  flex: none;
+  margin-left: auto;
+}
+
+.mono {
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 62px 70px minmax(0, 1fr) 132px 81px 196px;
+  align-items: center;
+  column-gap: var(--space-2);
+  height: 24px;
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid var(--ln2);
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.row:hover {
+  background: var(--s2);
+}
+.row > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row > b,
+.who {
+  color: var(--ink);
+  font-weight: 500;
+}
+.who {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 11.5px/16px var(--ui);
+  text-align: left;
+}
+.who:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+}
+.who:focus-visible,
+.undo:focus-visible {
+  outline: 1px solid var(--ink2);
+  outline-offset: 1px;
+}
+.row[data-row="now"] {
+  background: var(--s4);
+  color: var(--ink);
+}
+.landing {
+  color: var(--grn);
+}
+
+/* The word at a row's end: who landed it, why it was held (in red), or that it was taken back. */
+.end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink3);
+  font: 400 10.5px/16px var(--mn);
+}
+.said {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.end[data-state="held"] {
+  color: var(--red);
+}
+.undo {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 400 11px/16px var(--ui);
+  text-decoration: underline;
+  text-decoration-color: var(--ln3);
+}
+.undo:hover:not(:disabled) {
+  color: var(--ink);
+}
+.undo:disabled {
+  color: var(--ink4);
+}
+
+/* The seven cells of a test: passed filled green, failed red, under way ringed, not run an outline. */
+.cells {
+  display: flex;
+  gap: 3px;
+}
+.cells > i {
+  flex: none;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--ln3);
+  border-radius: 2px;
+}
+.cells > i[data-state="ok"] {
+  border-color: var(--grn);
+  background: var(--grn);
+}
+.cells > i[data-state="no"] {
+  border-color: var(--red);
+  background: var(--red);
+}
+/* Under way, as the frame's 1.5 ring: green, and inside it a ring of half green; not filled. */
+.cells > i[data-state="run"] {
+  border-color: var(--grn);
+  outline: 1px solid color-mix(in srgb, var(--grn) 50%, transparent);
+  outline-offset: -2px;
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  margin: 0;
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid var(--ln2);
+  color: var(--ink4);
+  font-size: 11px;
+}
+
+.quiet {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin: 0;
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid var(--ln2);
+  color: var(--ink3);
+}
